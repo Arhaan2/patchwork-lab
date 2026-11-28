@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf2ef">
+  <meta name="description" content="Explore a defensive code-repair study across 3,000 generated systems. Replay one policy failure from its first check to the verified source edit.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Patchwork Lab · An EvalSim study">
+  <meta property="og:description" content="A request to keep a record for zero days returned 13 days. Follow the evidence and the repair in a reproducible simulation.">
+  <meta property="og:url" content="https://arhaan2.github.io/patchwork-lab/">
+  <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/">
+  <title>Patchwork Lab · An EvalSim study</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="replay.js" defer></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#episode">Skip to episode replay</a>
+  <header class="masthead study-only">
+    <a class="brand" href="https://arhaan2.github.io/evalsim-site/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>EvalSim</a>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#episode">Replay</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="study-intro study-only" aria-labelledby="study-title">
+      <div class="study-copy">
+        <h1 id="study-title">Patchwork Lab</h1>
+        <p>A defensive code-repair study. Trace a failed check through layers of inherited policy, edit the source that governs it, and verify the fix across the system.</p>
+        <a href="#episode" class="study-action">Replay the episode</a>
+      </div>
+      <figure class="distribution">
+        <figcaption><h2>Actions per verified repair</h2><p>The scripted reference solved all 3,000 generated episodes.</p></figcaption>
+        <ol class="histogram" aria-label="Episode counts by number of actions">
+          <li style="--height:93.2%"><span class="bar" aria-hidden="true"><b>466</b></span><span aria-hidden="true">4</span><span class="sr-only">4 actions, 466 episodes</span></li>
+          <li style="--height:92.4%"><span class="bar" aria-hidden="true"><b>462</b></span><span aria-hidden="true">5</span><span class="sr-only">5 actions, 462 episodes</span></li>
+          <li style="--height:96.6%"><span class="bar" aria-hidden="true"><b>483</b></span><span aria-hidden="true">6</span><span class="sr-only">6 actions, 483 episodes</span></li>
+          <li style="--height:96.2%"><span class="bar" aria-hidden="true"><b>481</b></span><span aria-hidden="true">7</span><span class="sr-only">7 actions, 481 episodes</span></li>
+          <li style="--height:93.4%"><span class="bar" aria-hidden="true"><b>467</b></span><span aria-hidden="true">8</span><span class="sr-only">8 actions, 467 episodes</span></li>
+          <li style="--height:91%"><span class="bar" aria-hidden="true"><b>455</b></span><span aria-hidden="true">9</span><span class="sr-only">9 actions, 455 episodes</span></li>
+          <li style="--height:37.2%"><span class="bar" aria-hidden="true"><b>186</b></span><span aria-hidden="true">10</span><span class="sr-only">10 actions, 186 episodes</span></li>
+        </ol>
+        <p class="axis">Agent actions per episode</p>
+      </figure>
+    </section>
+    <section id="episode" class="layout" aria-labelledby="replay-heading" tabindex="-1">
+      <aside class="rail" aria-label="Replay navigation">
+        <nav aria-labelledby="events-heading">
+          <h2 id="events-heading">Episode events</h2>
+          <ol id="events" class="event-list"></ol>
+        </nav>
+      </aside>
+      <div class="sheet">
+        <header class="intro">
+          <div>
+            <h2 id="replay-heading">Episode replay</h2>
+            <p>Follow the recorded observations, source edit, and regression verdict. Each event exposes its underlying data.</p>
+          </div>
+          <p class="record" id="outcome" hidden></p>
+        </header>
+        <noscript><p class="notice">Enable JavaScript to step through this recorded episode.</p></noscript>
+        <p id="error" class="notice" hidden>This recording could not be loaded. Keep replay.js beside this page, then reopen it.</p>
+        <div id="viewer" hidden>
+          <dl class="metrics">
+            <div><dt>Episode seed</dt><dd id="seed"></dd></div>
+            <div><dt>Leaf components</dt><dd id="leaves"></dd></div>
+            <div><dt>Hierarchy levels</dt><dd id="depth"></dd></div>
+            <div><dt>Recorded events</dt><dd id="count"></dd></div>
+          </dl>
+          <div class="mobile-picker">
+            <label for="pick">Episode event</label>
+            <select id="pick"></select>
+          </div>
+          <section class="reader" aria-labelledby="event-title">
+            <div class="reader-bar">
+              <div class="stage"><span id="kind-mark" class="kind-mark" aria-hidden="true"></span><span id="kind"></span></div>
+              <span id="position"></span>
+            </div>
+            <div class="reader-main">
+              <h3 id="event-title"></h3>
+              <p id="detail"></p>
+              <div id="evidence"></div>
+            </div>
+            <div class="transport">
+              <button id="prev" class="secondary" type="button">Previous</button>
+              <button id="next" class="primary" type="button">Next event</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <article class="study-notes study-only" id="method" aria-label="Study method and reproduction">
+      <section aria-labelledby="method-title">
+        <h2 id="method-title">How a repair earns a pass</h2>
+        <p>Each system has 1,000 leaf components arranged across seven or eight levels. A failure names one leaf and shows the expected and observed output. The governing module’s location stays hidden until the agent inspects the ownership records.</p>
+        <p>The agent can preview a correction on the reported fixture. To earn a pass, it submits revised policy source and cites the inspected chain from the leaf to the edited module. The grader checks inherited behavior at every distinct policy boundary.</p>
+        <p>In the recorded seed 17 run, requesting zero days of retention returned 13 days. The agent traced the fault through eight records, changed <code>max</code> to <code>min</code>, and passed all 178 regression checks.</p>
+      </section>
+      <section aria-labelledby="scope-title">
+        <h2 id="scope-title">What the results establish</h2>
+        <p>All 3,000 reference runs finished in 4–10 actions against a 24-action budget. The reference has a scripted rule for translating the public contract into the supported policy language. Its result establishes that these episodes can be solved. Performance with a learned agent remains unmeasured.</p>
+        <p>The 2,403 training, 309 validation, and 288 test seeds vary the hierarchy, governing module, and contract parameters. Each split covers retention caps, review age, evidence quorum, and label redaction.</p>
+        <p class="study-links"><a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/reference-v1.json">Benchmark results</a><a href="https://github.com/Arhaan2/patchwork-lab/tree/main/corpus">Corpus and demonstrations</a></p>
+      </section>
+      <section id="reproduce" class="local" aria-labelledby="local-heading">
+        <h2 id="local-heading">Reproduce the episode</h2>
+        <p>With Git and Python 3.12 installed, clone the repository and run the same seed. The simulator uses the Python standard library.</p>
+        <pre><code>git clone https://github.com/Arhaan2/patchwork-lab.git
+cd patchwork-lab
+<span id="command">python3.12 -m patchwork_lab demo --seed 17</span></code></pre>
+        <p><a href="https://github.com/Arhaan2/patchwork-lab#readme">Read the agent interface and setup guide</a></p>
+      </section>
+    </article>
+  </main>
+  <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

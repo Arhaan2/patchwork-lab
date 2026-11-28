@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patchwork-lab"
+version = "0.1.0"
+description = "Seeded offline training environments for evidence-based policy code repair"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.scripts]
+patchwork-lab = "patchwork_lab.__main__:cli"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "build"]
+
+[tool.uv]
+prerelease = "disallow"
+
+[tool.setuptools.packages.find]
+include = ["patchwork_lab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]

@@ -1,0 +1,50 @@
+{
+  "configuration": {
+    "budget": 24,
+    "start": 0,
+    "count": 3000,
+    "depth": "mixed",
+    "leaves": 1000,
+    "split": "all"
+  },
+  "corpus_version": 1,
+  "generator_version": "patchwork-1",
+  "policy": "public-contract reference",
+  "manifest_sha256": "7e9377a360d27565550de4e99b39ff1d9a8de09c140a8f6fc05134f26ee8e65d",
+  "episodes": 3000,
+  "repairs_verified": 3000,
+  "unsolved": 0,
+  "first_unsolved_seeds": [],
+  "action_budget": 24,
+  "action_count_histogram": {
+    "4": 466,
+    "5": 462,
+    "6": 483,
+    "7": 481,
+    "8": 467,
+    "9": 455,
+    "10": 186
+  },
+  "families": {
+    "evidence-quorum": 722,
+    "label-redaction": 733,
+    "retention": 793,
+    "review-age": 752
+  },
+  "splits": {
+    "test": 288,
+    "train": 2403,
+    "validation": 309
+  },
+  "depths": {
+    "7": 1545,
+    "8": 1455
+  },
+  "runtime": {
+    "python": "CPython 3.12.15",
+    "platform": "Darwin",
+    "architecture": "arm64",
+    "device": "cpu",
+    "package_version": "0.1.0"
+  }
+}

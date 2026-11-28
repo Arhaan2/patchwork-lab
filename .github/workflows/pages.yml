@@ -1,0 +1,51 @@
+name: Verify and publish the study
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: study-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce the published episode and corpus manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m patchwork_lab demo --seed 17 --format replay-js | cmp - site/replay.js
+          python -m patchwork_lab manifest --count 3000 | cmp - corpus/episodes-v1.jsonl
+          gzip -t corpus/train-demos-v1.jsonl.gz
+          node --check site/viewer.js
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish the verified study
+        id: publish
+        uses: actions/deploy-pages@v4
