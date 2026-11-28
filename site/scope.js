@@ -132,6 +132,7 @@
     id("scope-phase").textContent = frozen ? "Frozen" : model.episodes ? "Training" : "Ready";
     id("scope-status").textContent = message;
     id("scope-results").hidden = !frozen;
+    id("scope-work").toggleAttribute("data-frozen", Boolean(frozen));
   }
   function reset() {
     model = api.create();

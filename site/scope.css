@@ -94,10 +94,18 @@
   display: block;
   width: auto;
   padding: clamp(.75rem, 1.8vw, 1.5rem);
+  max-height: 100dvh;
+  overflow-y: auto;
 }
 [data-view][data-scope] .scope-heading h2 { font-size: clamp(1.45rem, 3vw, 2.25rem); }
 [data-view][data-scope] .scope-heading { margin-bottom: .6rem; }
 [data-view][data-scope] .scope-cases { max-height: clamp(12rem, 49vh, 26rem); overflow: auto; }
+[data-view] #investigation:has([data-frozen]) .scope-heading p,
+[data-view] .scope-work[data-frozen] :is(.batch-control, .training-progress, .session-status, #scope-train, #scope-test) { display: none; }
+[data-view] .scope-work[data-frozen] { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .5rem; }
+[data-view] .scope-work[data-frozen] :is(.training-fields, .training-actions) { margin: 0; }
+[data-view] .scope-work[data-frozen] .session-header { justify-content: start; }
+[data-view] .scope-work[data-frozen] .scope-results { grid-column: 1 / -1; margin-top: .45rem; }
 [data-view="replay"] .session-header .scope-switch { display: none; }
 @media (max-width: 43rem) {
   .scope-section { width: calc(100% - 1.5rem); }
