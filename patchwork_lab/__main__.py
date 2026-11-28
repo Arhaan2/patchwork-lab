@@ -5,10 +5,13 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from .baseline import run_baseline
 from .corpus import SPLITS, benchmark, json_line, specifications
 from .environment import RepairEnv
+from .experiment import ExperimentConfig, evaluate, fit, load_checkpoint, save_json, unpack
+from .learning import ACTION_LABELS, run_policy
 
 
 def replay(trace: dict) -> dict:
@@ -114,18 +117,90 @@ def cli(argv: list[str] | None = None) -> int:
         "demonstrations", help="stream graded reference trajectories as JSON Lines"
     )
     bench = sub.add_parser("benchmark", help="run the reference against a corpus and grade repairs")
+    train = sub.add_parser("train", help="learn a repair selection policy from training rewards")
+    train.add_argument("--policy-seed", type=int, default=17)
+    train.add_argument(
+        "--epsilon", type=float, default=0.15, help="probability of an exploratory choice"
+    )
+    train.add_argument("--budget", type=int, default=24)
+    train.add_argument("--output", type=Path, default=Path("outputs/policy.json"))
+    score = sub.add_parser("evaluate", help="score a frozen checkpoint against paired baselines")
+    score.add_argument("--checkpoint", type=Path, required=True)
+    score.add_argument("--split", choices=("validation", "test"), default="test")
+    score.add_argument(
+        "--cases", action="store_true", help="include decisions for individual seeds"
+    )
+    score.add_argument("--output", type=Path, help="write the scorecard to a file")
+    rollout = sub.add_parser("rollout", help="replay a single episode with a frozen checkpoint")
+    rollout.add_argument("--checkpoint", type=Path, required=True)
+    rollout.add_argument("--seed", type=int, required=True)
+    rollout.add_argument("--format", choices=("text", "json"), default="text")
     bench.add_argument("--budget", type=int, default=24)
-    for item in (manifest, bench, demos):
+    for item in (manifest, bench, demos, train):
         item.add_argument("--start", type=int, default=0)
         item.add_argument(
             "--count", type=int, default=3000, help="seed window before split filtering"
         )
         item.add_argument("--depth", choices=("mixed", "7", "8"), default="mixed")
         item.add_argument("--leaves", type=int, default=1000)
-        item.add_argument("--split", choices=("all", *SPLITS), default="all")
+        if item is not train:
+            item.add_argument("--split", choices=("all", *SPLITS), default="all")
     demos.set_defaults(split="train")
     args = parser.parse_args(argv)
     try:
+        if args.command == "train":
+            config = ExperimentConfig(
+                start=args.start,
+                count=args.count,
+                depth=args.depth,
+                leaves=args.leaves,
+                budget=args.budget,
+                policy_seed=args.policy_seed,
+                epsilon=args.epsilon,
+            )
+            checkpoint = fit(config)
+            save_json(args.output, checkpoint)
+            print(
+                json.dumps(
+                    {
+                        "checkpoint": str(args.output),
+                        "training": checkpoint["training"],
+                        "validation_curve": checkpoint["validation_curve"],
+                    },
+                    indent=2,
+                )
+            )
+            return 0
+        if args.command == "evaluate":
+            if args.output and args.output.resolve() == args.checkpoint.resolve():
+                raise ValueError("the scorecard output must differ from the checkpoint")
+            checkpoint = load_checkpoint(args.checkpoint)
+            scorecard = evaluate(checkpoint, args.split, include_cases=args.cases)
+            if args.output:
+                save_json(args.output, scorecard)
+            else:
+                print(json.dumps(scorecard, indent=2))
+            return 0
+        if args.command == "rollout":
+            config, policy = unpack(load_checkpoint(args.checkpoint))
+            spec = next(specifications(args.seed, 1, config.depth, config.leaves))
+            episode = run_policy(spec, policy, budget=config.budget, collect_trace=True)
+            if args.format == "json":
+                print(json.dumps(episode, indent=2))
+            else:
+                print(f"Seed {spec['seed']} | {spec['split']} | {episode['family']}")
+                for entry in episode["trace"]:
+                    action = entry["action"]
+                    print(f"  {action['type']} {action['component']}")
+                if episode["action"] is not None:
+                    print(ACTION_LABELS[episode["action"]])
+                    print(episode["edit"].rstrip())
+                verdict = "Verified" if episode["success"] else "Unsolved"
+                print(
+                    f"{verdict} in {episode['steps']} actions. "
+                    f"{episode['failures']} failures across {episode['checks']} grading checks."
+                )
+            return int(not episode["success"])
         if args.command in ("manifest", "benchmark", "demonstrations"):
             specs = specifications(args.start, args.count, args.depth, args.leaves, args.split)
             if args.command == "manifest":
@@ -172,7 +247,7 @@ def cli(argv: list[str] | None = None) -> int:
                 f"{'Verified' if result['success'] else 'Unsolved'} in {result['steps']} actions."
             )
         return int(not result["success"])
-    except ValueError as exc:
+    except (OSError, ValueError) as exc:
         parser.error(str(exc))
 
 

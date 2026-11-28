@@ -22,14 +22,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Reproduce the published episode and corpus manifest
+      - name: Reproduce the training experiment, held-out scores and replay
         shell: bash
         run: |
           set -euo pipefail
           python -m patchwork_lab demo --seed 17 --format replay-js | cmp - site/replay.js
           python -m patchwork_lab manifest --count 3000 | cmp - corpus/episodes-v1.jsonl
           gzip -t corpus/train-demos-v1.jsonl.gz
+          python -m patchwork_lab.study --check
           node --check site/viewer.js
+          node --test tests/browser-policy.test.cjs
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'
         with:
