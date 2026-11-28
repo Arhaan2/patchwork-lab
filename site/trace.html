@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf2ef">
+  <meta name="description" content="Train, freeze and replay one investigator that traces a retention failure, chooses its owner and repairs a wrong threshold or reversed bound.">
+  <meta property="og:title" content="End-to-end repair · Patchwork Lab">
+  <meta property="og:description" content="Four matched cases. One investigator chooses where to patch and what to change in the source.">
+  <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/trace.html">
+  <title>End-to-end repair · Patchwork Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="trace.css">
+  <script src="trace-data.js" defer></script>
+  <script src="trace-policy.js" defer></script>
+  <script src="trace-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip" id="jump" href="#training">Skip to training</a>
+  <header class="masthead">
+    <a class="brand" id="home" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#training" id="nav-train">Training</a><a href="#replay" id="nav-replay">Episode replay</a><a class="full-only" href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/trace-v1.json">Experiment record</a></nav>
+  </header>
+  <main class="trace-main">
+    <header class="trace-intro">
+      <h1>End-to-end repair</h1>
+      <p>A failing export leads to two decisions. Should the change apply to one component or its shared policy? Does the source need a new threshold or a corrected bound?</p>
+    </header>
+    <p class="notice" id="fallback">The workbench needs JavaScript and the study data. <a href="https://github.com/Arhaan2/patchwork-lab#readme">Read the results and reproduction instructions</a>.</p>
+    <section id="training" aria-labelledby="training-heading" class="trace-view" tabindex="-1">
+      <div class="study-grid">
+        <div class="training-panel trace-panel" id="session">
+          <h2 id="training-heading">Train the investigator</h2>
+          <p>The agent learns from its repairs. Freeze the policy at any point to test it on fresh layouts.</p>
+          <div id="controls" hidden>
+            <div class="training-fields">
+              <div class="batch-control"><label for="batch">Training batch</label>
+                <select id="batch"><option value="16">16 episodes</option><option value="128">128 episodes</option><option value="all" selected>All remaining</option></select></div>
+              <div class="training-actions">
+                <button type="button" id="train" class="lab-primary">Train batch</button>
+                <button type="button" id="freeze">Freeze and test</button>
+                <button type="button" id="reset" class="lab-reset">Reset</button>
+              </div>
+            </div>
+            <div class="training-progress"><span id="count"></span><progress id="progress" aria-labelledby="count"></progress></div>
+            <p id="status" class="session-status" role="status"></p>
+          </div>
+        </div>
+        <aside class="published" aria-labelledby="published-heading">
+          <h2 id="published-heading">Published investigator</h2>
+          <p id="published-metric">Held-out layouts</p><p>All four repairs must pass their fixtures and preserve sibling behavior for a layout to count.</p>
+          <a href="#replay">Replay the four cases</a>
+        </aside>
+      </div>
+      <section id="scorecard" aria-labelledby="result-title" class="trace-panel" hidden data-ui>
+        <div class="result-head"><div><h2 id="result-title" tabindex="-1">Your frozen scorecard</h2><p id="result-note"></p></div><a href="#my-replay" class="study-action">Replay my investigator</a></div>
+        <div class="result-grid">
+          <div>
+            <h3>Cases repaired</h3>
+            <table id="case-scores"><caption class="sr-only">Verified cases by repair owner and edit</caption>
+              <thead><tr><th scope="col">Owner</th><th scope="col">Threshold</th><th scope="col">Bound</th></tr></thead><tbody></tbody>
+            </table>
+            <p id="errors"></p>
+          </div>
+          <div>
+            <h3>Whole layouts</h3>
+            <table id="scores"><caption class="sr-only">Frozen policies on identical test layouts</caption>
+              <thead><tr><th scope="col">Policy</th><th scope="col">All four repaired</th></tr></thead><tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="export-actions"><button id="save-policy" type="button">Download policy</button><button id="save-score" type="button">Download scorecard</button></div>
+      </section>
+    </section>
+    <section id="replay" class="trace-view" aria-labelledby="replay-heading" tabindex="-1" hidden>
+      <div class="replay-head"><div><h2 id="replay-heading">Episode replay</h2><p id="replay-note">Follow the recorded evidence from the export to the grader.</p></div>
+        <div><a id="alternate" href="#my-replay" hidden>View my investigator</a><a href="#training">Training session</a></div>
+      </div>
+      <div class="trace-reader" id="reader" data-ui hidden>
+        <div class="play-controls">
+          <div><label for="case-picker">Matched case</label><select id="case-picker"></select></div>
+          <div><label for="event-picker">Replay event</label><select id="event-picker"></select></div>
+        </div>
+        <div class="play-grid">
+          <nav class="trace-rail" aria-label="Recorded events"><ol id="events" class="event-list"></ol></nav>
+          <article class="event-content" aria-labelledby="event-title" id="event-pane" tabindex="0">
+            <h3 id="event-title"></h3><p id="event-body"></p><div id="evidence"></div>
+            <details id="raw"><summary>View recorded data</summary><pre id="record"></pre></details>
+          </article>
+        </div>
+        <div class="transport"><button type="button" class="secondary" id="previous">Previous</button><span id="position" aria-live="polite"></span><button type="button" class="primary" id="next">Next event</button></div>
+      </div>
+    </section>
+    <footer>
+      <a id="legacy" href="./">Other Patchwork Lab studies</a>
+      <details class="full-only"><summary>Reproduce this study in Python</summary>
+        <p>From the repository root, train the policy or use the checkpoint you downloaded. The replay command returns all four cases from the selected layout.</p>
+        <pre><code>python3.12 -m patchwork_lab trace train --output patchwork-trace-policy.json
+python3.12 -m patchwork_lab trace evaluate --checkpoint patchwork-trace-policy.json
+python3.12 -m patchwork_lab trace replay --checkpoint patchwork-trace-policy.json --seed <span id="repro-seed">27</span></code></pre>
+        <a href="https://github.com/Arhaan2/patchwork-lab">Source and experiment record</a>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>

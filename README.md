@@ -1,10 +1,10 @@
 # Patchwork Lab
 
-[Train an investigator](https://arhaan2.github.io/patchwork-lab/#investigation) · [Replay a shared and a local repair](https://arhaan2.github.io/patchwork-lab/#scope-replay) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
+[Train the four-case investigator](https://arhaan2.github.io/patchwork-lab/trace.html#training) · [Replay its decisions](https://arhaan2.github.io/patchwork-lab/trace.html#replay) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
 
 Patchwork Lab is an offline environment for training and evaluating defensive code-repair agents. Each episode opens with a failed policy check, its input, the observed output, and the expected output. The agent inspects a generated software ownership tree, finds the Python policy function that governs the affected component, and submits corrected source with the records that justify the edit.
 
-The original edit-selection study has 3,000 seeded systems with 1,000 leaf components each and seven or eight levels including the root and leaves. A second study uses matched pairs to ask where a repair belongs. Both studies run locally on CPU.
+The original edit-selection study has 3,000 seeded systems with 1,000 leaf components each and seven or eight levels including the root and leaves. A second study uses matched pairs to ask where a repair belongs. The four-case study asks one investigator to trace the report, choose the owner and correct the source. All three run locally on CPU.
 
 ## Run an episode
 
@@ -25,6 +25,40 @@ In a local checkout, open `site/index.html` in a browser to inspect the recordin
 ```sh
 patchwork-lab demo --seed 17 --format replay-js > site/replay.js
 ```
+
+## Trace and repair all four cases
+
+Each layout generates four systems with the same opening retention failure. A shared module or a local override can be at fault. In either location, a cap can fail because the threshold is too high or because the function treats the cap as a minimum. The reported fixture alone cannot distinguish those possibilities.
+
+The investigator follows the export's configuration to the policy binding. A sibling's contract supplies evidence about ownership. The effective source supplies evidence about the edit. Submitting a repair requires choosing the destination and the change and citing the records inspected. The grader checks behavior at the target and across its siblings. A layout counts as solved only if **all four repairs** pass with supporting evidence.
+
+```sh
+patchwork-lab trace train --policy-seed 17 --output outputs/trace-policy.json
+patchwork-lab trace evaluate --checkpoint outputs/trace-policy.json --cases --output outputs/trace-test.json
+patchwork-lab trace replay --checkpoint outputs/trace-policy.json --seed 27 --output outputs/trace-replay.json
+```
+
+An external agent can use the same budget and observation interface over JSON Lines. The caller selects the case at launch. The agent receives the opening report and learns about the case by inspecting the records it references.
+
+```sh
+patchwork-lab trace agent --seed 27 --member shared-threshold
+```
+
+The supported members are `shared-threshold`, `shared-bound`, `local-threshold`, and `local-bound`. Both training and testing use `TraceEnv.reset` and `step`. The five-action budget allows four inspections and one edit. One learned policy decides whether to spend inspections on the archive or audit records, which records to inspect at the binding, which owner to change, and which source transformation to apply. Following the selected references and collecting their IDs for the submission are deterministic. A threshold edit replaces the numeric cap. A bound edit changes the aggregation to `min`, preserving the literal. Every inspected record has a cost, and the submission reward comes from the evidence and behavioral grader.
+
+All four cases for a layout stay in one split. The study trains once through 801 layouts (3,204 episodes), validates on 113, and tests on 86. The three exploration seeds (17, 61 and 109) gave the same held-out scores on CPU using CPython 3.12.15 on Apple silicon. The evidence controls freeze the trained policy and mask just one cue at decision time. An incorrect owner and an incorrect edit are counted separately and can occur in the same episode. [Experiment record](benchmarks/trace-v1.json)
+
+| Frozen policy | Layouts with all four repaired | Individual cases verified | Wrong owner | Wrong edit | Healthy sibling regressions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Trained | 86 / 86 | 344 / 344 | 0 | 0 | 0 / 1,364 |
+| Untrained | 0 / 86 | 0 / 344 | 172 | 172 | 476 / 1,364 |
+| Sibling evidence masked | 0 / 86 | 172 / 344 | 172 | 0 | 476 / 1,364 |
+| Source evidence masked | 0 / 86 | 172 / 344 | 0 | 172 | 0 / 1,364 |
+| Scripted reference | 86 / 86 | 344 / 344 | 0 | 0 | 0 / 1,364 |
+
+In held-out layout 27, every export reports 67 days against a 22-day cap. The sibling's own 22- or 67-day contract distinguishes a shared fix from a local one. Reading `min(requested_days, 67)` points to the wrong literal. Reading `max(requested_days, 22)` points to the wrong operator. The replay shows the inspected records, selected destination, source before and after, and the grader's sibling checks.
+
+The browser can freeze before training, after a batch, or after all 3,204 episodes. Replay that checkpoint from the scorecard or download it for Python. To reproduce a partial run from scratch, pass its episode count to `trace train --episodes`. To reproduce the published scores and browser assets from the repository root, run `python -m patchwork_lab.trace_study --check`.
 
 ## Investigate a shared policy or a local override
 

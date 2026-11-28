@@ -1,0 +1,964 @@
+{
+  "study_version": 1,
+  "generator_version": "patchwork-trace-1",
+  "config": {
+    "layouts": 1000,
+    "policy_seed": 17,
+    "budget": 5,
+    "epsilon": 0.2,
+    "warmup": 256
+  },
+  "runtime": {
+    "interpreter": "CPython 3.12",
+    "device": "CPU",
+    "dependencies": "standard library"
+  },
+  "selection": "Freeze after one pass through the training split. Each layout and its four members stay together.",
+  "metric": "A layout passes if all four repairs satisfy the target and sibling contracts and cite the complete trace.",
+  "policy": "A single reward-trained table chooses whether to read each optional side record, which records to inspect at the binding, the repair owner, and the source edit. Following the selected links and citing inspected IDs are deterministic. Credit selected navigation actions with episode return and selected repair actions with the submission reward.",
+  "controls": "Mask the sibling or source observation in the frozen policy immediately before its corresponding repair decision. All policies use identical layouts and budgets.",
+  "runs": [
+    {
+      "policy_seed": 17,
+      "training": {
+        "episodes": 3204,
+        "layouts": 801,
+        "split": "train"
+      },
+      "validation": {
+        "split": "validation",
+        "manifest_sha256": "94a4e725f4ab7f7fbc9d6e045d82b9640d6734a00f3b8e5e1d321b32f8816ff3",
+        "policy_seed": 17,
+        "training_episodes": 3204,
+        "policies": {
+          "trained": {
+            "layouts": 113,
+            "all_four": 113,
+            "episodes": 452,
+            "verified": 452,
+            "wrong_owner": 0,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 113,
+                "episodes": 113
+              }
+            }
+          },
+          "untrained": {
+            "layouts": 113,
+            "all_four": 0,
+            "episodes": 452,
+            "verified": 0,
+            "wrong_owner": 226,
+            "wrong_edit": 226,
+            "unsupported_evidence": 452,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 674,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 113
+              }
+            }
+          },
+          "no_owner_evidence": {
+            "layouts": 113,
+            "all_four": 0,
+            "episodes": 452,
+            "verified": 226,
+            "wrong_owner": 226,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 674,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 113
+              }
+            }
+          },
+          "no_source_evidence": {
+            "layouts": 113,
+            "all_four": 0,
+            "episodes": 452,
+            "verified": 226,
+            "wrong_owner": 0,
+            "wrong_edit": 226,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 113
+              }
+            }
+          },
+          "reference": {
+            "layouts": 113,
+            "all_four": 113,
+            "episodes": 452,
+            "verified": 452,
+            "wrong_owner": 0,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 113,
+                "episodes": 113
+              }
+            }
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "manifest_sha256": "9be787299a601226c4bd08f84890ef2a3f600868b9720aff59e22e5eeb70985a",
+        "policy_seed": 17,
+        "training_episodes": 3204,
+        "policies": {
+          "trained": {
+            "layouts": 86,
+            "all_four": 86,
+            "episodes": 344,
+            "verified": 344,
+            "wrong_owner": 0,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 86,
+                "episodes": 86
+              }
+            }
+          },
+          "untrained": {
+            "layouts": 86,
+            "all_four": 0,
+            "episodes": 344,
+            "verified": 0,
+            "wrong_owner": 172,
+            "wrong_edit": 172,
+            "unsupported_evidence": 344,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 476,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 86
+              }
+            }
+          },
+          "no_owner_evidence": {
+            "layouts": 86,
+            "all_four": 0,
+            "episodes": 344,
+            "verified": 172,
+            "wrong_owner": 172,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 476,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 86
+              }
+            }
+          },
+          "no_source_evidence": {
+            "layouts": 86,
+            "all_four": 0,
+            "episodes": 344,
+            "verified": 172,
+            "wrong_owner": 0,
+            "wrong_edit": 172,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 86
+              }
+            }
+          },
+          "reference": {
+            "layouts": 86,
+            "all_four": 86,
+            "episodes": 344,
+            "verified": 344,
+            "wrong_owner": 0,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 86,
+                "episodes": 86
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "policy_seed": 61,
+      "training": {
+        "episodes": 3204,
+        "layouts": 801,
+        "split": "train"
+      },
+      "validation": {
+        "split": "validation",
+        "manifest_sha256": "94a4e725f4ab7f7fbc9d6e045d82b9640d6734a00f3b8e5e1d321b32f8816ff3",
+        "policy_seed": 61,
+        "training_episodes": 3204,
+        "policies": {
+          "trained": {
+            "layouts": 113,
+            "all_four": 113,
+            "episodes": 452,
+            "verified": 452,
+            "wrong_owner": 0,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 113,
+                "episodes": 113
+              }
+            }
+          },
+          "untrained": {
+            "layouts": 113,
+            "all_four": 0,
+            "episodes": 452,
+            "verified": 0,
+            "wrong_owner": 226,
+            "wrong_edit": 226,
+            "unsupported_evidence": 452,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 674,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 113
+              }
+            }
+          },
+          "no_owner_evidence": {
+            "layouts": 113,
+            "all_four": 0,
+            "episodes": 452,
+            "verified": 226,
+            "wrong_owner": 226,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 674,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 113
+              }
+            }
+          },
+          "no_source_evidence": {
+            "layouts": 113,
+            "all_four": 0,
+            "episodes": 452,
+            "verified": 226,
+            "wrong_owner": 0,
+            "wrong_edit": 226,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 113
+              }
+            }
+          },
+          "reference": {
+            "layouts": 113,
+            "all_four": 113,
+            "episodes": 452,
+            "verified": 452,
+            "wrong_owner": 0,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 113,
+                "episodes": 113
+              }
+            }
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "manifest_sha256": "9be787299a601226c4bd08f84890ef2a3f600868b9720aff59e22e5eeb70985a",
+        "policy_seed": 61,
+        "training_episodes": 3204,
+        "policies": {
+          "trained": {
+            "layouts": 86,
+            "all_four": 86,
+            "episodes": 344,
+            "verified": 344,
+            "wrong_owner": 0,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 86,
+                "episodes": 86
+              }
+            }
+          },
+          "untrained": {
+            "layouts": 86,
+            "all_four": 0,
+            "episodes": 344,
+            "verified": 0,
+            "wrong_owner": 172,
+            "wrong_edit": 172,
+            "unsupported_evidence": 344,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 476,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 86
+              }
+            }
+          },
+          "no_owner_evidence": {
+            "layouts": 86,
+            "all_four": 0,
+            "episodes": 344,
+            "verified": 172,
+            "wrong_owner": 172,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 476,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 86
+              }
+            }
+          },
+          "no_source_evidence": {
+            "layouts": 86,
+            "all_four": 0,
+            "episodes": 344,
+            "verified": 172,
+            "wrong_owner": 0,
+            "wrong_edit": 172,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 86
+              }
+            }
+          },
+          "reference": {
+            "layouts": 86,
+            "all_four": 86,
+            "episodes": 344,
+            "verified": 344,
+            "wrong_owner": 0,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 86,
+                "episodes": 86
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "policy_seed": 109,
+      "training": {
+        "episodes": 3204,
+        "layouts": 801,
+        "split": "train"
+      },
+      "validation": {
+        "split": "validation",
+        "manifest_sha256": "94a4e725f4ab7f7fbc9d6e045d82b9640d6734a00f3b8e5e1d321b32f8816ff3",
+        "policy_seed": 109,
+        "training_episodes": 3204,
+        "policies": {
+          "trained": {
+            "layouts": 113,
+            "all_four": 113,
+            "episodes": 452,
+            "verified": 452,
+            "wrong_owner": 0,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 113,
+                "episodes": 113
+              }
+            }
+          },
+          "untrained": {
+            "layouts": 113,
+            "all_four": 0,
+            "episodes": 452,
+            "verified": 0,
+            "wrong_owner": 226,
+            "wrong_edit": 226,
+            "unsupported_evidence": 452,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 674,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 113
+              }
+            }
+          },
+          "no_owner_evidence": {
+            "layouts": 113,
+            "all_four": 0,
+            "episodes": 452,
+            "verified": 226,
+            "wrong_owner": 226,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 674,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 113
+              }
+            }
+          },
+          "no_source_evidence": {
+            "layouts": 113,
+            "all_four": 0,
+            "episodes": 452,
+            "verified": 226,
+            "wrong_owner": 0,
+            "wrong_edit": 226,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 0,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 113
+              }
+            }
+          },
+          "reference": {
+            "layouts": 113,
+            "all_four": 113,
+            "episodes": 452,
+            "verified": 452,
+            "wrong_owner": 0,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1834,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "shared-bound": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-threshold": {
+                "verified": 113,
+                "episodes": 113
+              },
+              "local-bound": {
+                "verified": 113,
+                "episodes": 113
+              }
+            }
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "manifest_sha256": "9be787299a601226c4bd08f84890ef2a3f600868b9720aff59e22e5eeb70985a",
+        "policy_seed": 109,
+        "training_episodes": 3204,
+        "policies": {
+          "trained": {
+            "layouts": 86,
+            "all_four": 86,
+            "episodes": 344,
+            "verified": 344,
+            "wrong_owner": 0,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 86,
+                "episodes": 86
+              }
+            }
+          },
+          "untrained": {
+            "layouts": 86,
+            "all_four": 0,
+            "episodes": 344,
+            "verified": 0,
+            "wrong_owner": 172,
+            "wrong_edit": 172,
+            "unsupported_evidence": 344,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 476,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 86
+              }
+            }
+          },
+          "no_owner_evidence": {
+            "layouts": 86,
+            "all_four": 0,
+            "episodes": 344,
+            "verified": 172,
+            "wrong_owner": 172,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 476,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 86
+              }
+            }
+          },
+          "no_source_evidence": {
+            "layouts": 86,
+            "all_four": 0,
+            "episodes": 344,
+            "verified": 172,
+            "wrong_owner": 0,
+            "wrong_edit": 172,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 0,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 0,
+                "episodes": 86
+              }
+            }
+          },
+          "reference": {
+            "layouts": 86,
+            "all_four": 86,
+            "episodes": 344,
+            "verified": 344,
+            "wrong_owner": 0,
+            "wrong_edit": 0,
+            "unsupported_evidence": 0,
+            "healthy_siblings": 1364,
+            "healthy_regressions": 0,
+            "per_case": {
+              "shared-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "shared-bound": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-threshold": {
+                "verified": 86,
+                "episodes": 86
+              },
+              "local-bound": {
+                "verified": 86,
+                "episodes": 86
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
