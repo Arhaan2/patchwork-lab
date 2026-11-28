@@ -1,10 +1,10 @@
 # Patchwork Lab
 
-[Train the four-case investigator](https://arhaan2.github.io/patchwork-lab/trace.html#training) · [Replay its decisions](https://arhaan2.github.io/patchwork-lab/trace.html#replay) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
+[Train the five-level investigator](https://arhaan2.github.io/patchwork-lab/revision.html#training) · [Replay the first divergence](https://arhaan2.github.io/patchwork-lab/revision.html#divergence) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
 
 Patchwork Lab is an offline environment for training and evaluating defensive code-repair agents. Each episode opens with a failed policy check, its input, the observed output, and the expected output. The agent inspects a generated software ownership tree, finds the Python policy function that governs the affected component, and submits corrected source with the records that justify the edit.
 
-The original edit-selection study has 3,000 seeded systems with 1,000 leaf components each and seven or eight levels including the root and leaves. A second study uses matched pairs to ask where a repair belongs. The four-case study asks one investigator to trace the report, choose the owner and correct the source. All three run locally on CPU.
+The original edit-selection study has 3,000 seeded systems with 1,000 leaf components each and seven or eight levels including the root and leaves. A second study uses matched pairs to ask where a repair belongs. The four-case study asks one investigator to trace the report, choose the owner and correct the source. The active-revision study adds five levels of record selection before the repair. All four studies run locally on CPU.
 
 ## Run an episode
 
@@ -25,6 +25,42 @@ In a local checkout, open `site/index.html` in a browser to inspect the recordin
 ```sh
 patchwork-lab demo --seed 17 --format replay-js > site/replay.js
 ```
+
+## Follow the active revision through five records
+
+Two exports report the same retention failure. Their records use the same IDs and contain the same candidate revisions, including the archived policy. Only the run manifest's active-revision value changes. An agent that makes the same choices in both episodes can reach plausible source code in both and still repair the wrong revision.
+
+| Record inspected | Evidence available for the next decision |
+| --- | --- |
+| 1. Run manifest | Which exporter revision processed this run |
+| 2. Exporter revision | Which configuration applies to this revision |
+| 3. Effective configuration | Which binding governs this export |
+| 4. Policy binding | Which source to read and what a sibling's contract requires |
+| 5. Governing source | Whether to correct the numeric threshold or the bound operation |
+
+The opening report supplies the reference for finding the run manifest. The investigator selects each inspection by record ID. It then chooses a shared repair or a local override, chooses the edit and submits the evidence it gathered. The seven-action budget allows one extra inspection beyond the five records and the submission. The grader checks the evidence chain, the target's behavior and the effect on siblings.
+
+```sh
+patchwork-lab revision train --policy-seed 17 --output outputs/revision-policy.json
+patchwork-lab revision evaluate --checkpoint outputs/revision-policy.json --cases --output outputs/revision-test.json
+patchwork-lab revision replay --checkpoint outputs/revision-policy.json --seed 27 --output outputs/revision-replay.json
+patchwork-lab revision agent --seed 27 --member a
+```
+
+Use `--member b` to investigate the paired case over JSON Lines. Training and evaluation use the same observation and action interface. Run `python -m patchwork_lab.revision_study --check` to reproduce the published experiment and browser assets.
+
+At each level the investigator can see whether a candidate's key matches the selector on the current record. It learns how to rank candidates with that feature, where to patch and which edit to make from the submission reward. The published policy follows one path through the records. An external agent can use the spare inspection to backtrack.
+
+Every pair stays together in its split. Among layout seeds 0–999, training uses 801 layouts (1,602 episodes) with zero or one three-way choice per route. Validation uses 113 layouts with two three-way choices. The 86 held-out test layouts each have three. Each case still presents the same kinds of records and the same two possible edits. All three training seeds (17, 61 and 109) repaired both members of every held-out pair on CPU. [Experiment record](benchmarks/revision-v1.json)
+
+| Frozen investigator, training seed 17 | Cases with a complete active route | Cases with a verified repair | Pairs with both repairs |
+| --- | ---: | ---: | ---: |
+| Trained | 172 / 172 | 172 / 172 | 86 / 86 |
+| Before training | 1 / 172 | 1 / 172 | 0 / 86 |
+| Active revision hidden from the trained investigator | 86 / 172 | 86 / 172 | 0 / 86 |
+| Trained investigator forced onto the inactive revision | 0 / 172 | 0 / 172 | 0 / 86 |
+
+In held-out layout 27, both exports retain data for 67 days against a 22-day cap. The first difference appears when the investigator opens the same manifest. Its active-revision field changes, and at the second inspection the investigator selects a different exporter record. One path leads to a shared threshold of 67 that should be 22. The other leads to a local function that applies `max` where it needs `min`. [Compare the two recorded paths](https://arhaan2.github.io/patchwork-lab/revision.html#divergence)
 
 ## Trace and repair all four cases
 

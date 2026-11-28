@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#edf2ef">
-  <meta name="description" content="Train a repair agent to trace a retention failure, choose the owner and correct its code. Test all four repairs on unseen layouts and replay each decision.">
+  <meta name="description" content="Train a repair agent to trace a retention failure through five records, choose the owner and correct its code. Replay the active-revision pair on a held-out layout.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Patchwork Lab · An EvalSim study">
   <meta property="og:description" content="Follow an investigator from a failing export to the evidence, policy owner and source edit that repair it.">
@@ -24,18 +24,18 @@
   <a class="skip" href="#training" id="skip-lab">Skip to training lab</a>
   <header class="masthead study-only">
     <a class="brand" href="https://arhaan2.github.io/evalsim-site/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>EvalSim</a>
-    <nav class="study-nav" aria-label="Study navigation"><a href="trace.html#training">End-to-end repair</a><a href="#investigation">Repair scope</a><a href="#training">Source edits</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="revision.html#training">Five-level investigation</a><a href="trace.html#training">End-to-end repair</a><a href="#investigation">Repair scope</a><a href="#training">Source edits</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
   </header>
   <main>
     <section class="study-intro study-only" aria-labelledby="study-title">
       <div class="study-copy">
         <h1 id="study-title">Patchwork Lab</h1>
-        <p>Four systems report the same failure. Train one agent to trace the export, find where the repair belongs and correct the faulty code.</p>
-        <a href="trace.html#training" class="study-action">Train the investigator</a>
-        <a href="trace.html#replay" class="scope-link hero-replay">Replay the four cases</a>
+        <p>Two systems report the same retention failure. Train one agent to follow five records, find the active revision and repair the code. Compare the paths on an unseen layout.</p>
+        <a href="revision.html#training" class="study-action">Train the five-level investigator</a>
+        <a href="revision.html#divergence" class="scope-link hero-replay">See where the paths diverge</a>
       </div>
       <figure class="distribution">
-        <figcaption><h2>Four cases per layout</h2><p>Open a case in the published replay.</p></figcaption>
+        <figcaption><h2>Four-case repair study</h2><p>Replay each repair from the preceding study.</p></figcaption>
         <table class="case-map"><thead><tr><th scope="col">Owner</th><th scope="col">Wrong threshold</th><th scope="col">Reversed bound</th></tr></thead>
           <tbody><tr><th scope="row">Shared policy</th><td><a href="trace.html#replay/shared-threshold" aria-label="Replay shared threshold case">Replay</a></td><td><a href="trace.html#replay/shared-bound" aria-label="Replay shared bound case">Replay</a></td></tr>
           <tr><th scope="row">Local override</th><td><a href="trace.html#replay/local-threshold" aria-label="Replay local threshold case">Replay</a></td><td><a href="trace.html#replay/local-bound" aria-label="Replay local bound case">Replay</a></td></tr></tbody></table>
@@ -105,7 +105,8 @@
         <header class="training-heading">
           <h2 id="training-title">Training lab</h2>
           <p>Train a policy to choose one of three source edits. Freeze its choices and score them on a separate set of systems.</p>
-          <a class="scope-link trace-entry" href="trace.html?view=lab#training">Train the end-to-end investigator</a>
+          <a class="scope-link trace-entry revision-entry" href="revision.html?view=lab#training">Train the five-level investigator</a>
+          <a class="scope-link trace-entry" href="trace.html?view=lab#training">Train the four-case investigator</a>
         </header>
         <noscript><p class="notice">Enable JavaScript to train and test a policy in your browser. The experiment record and reproduction instructions are available below.</p></noscript>
         <p id="lab-error" class="notice" hidden>The training trials could not load. Keep training-data.js beside this page or reload the study.</p>
@@ -155,6 +156,7 @@
             <h2 id="replay-heading">Episode replay</h2>
             <p>Follow the recorded observations, source edit, and regression verdict. Each event exposes its underlying data.</p>
             <a class="scope-link scope-switch" href="#scope-replay">Compare shared and local repairs</a>
+            <a class="scope-link trace-entry revision-entry" href="revision.html?view=replay#divergence">Replay the first different choice</a>
             <a class="scope-link trace-entry" href="trace.html?view=replay#replay">Replay the four-case investigation</a>
           </div>
           <p class="record" id="outcome" hidden></p>
@@ -191,8 +193,13 @@
       </div>
     </section>
     <article class="study-notes study-only" id="method" aria-label="Study method and reproduction">
+      <section aria-labelledby="revision-method-title">
+        <h2 id="revision-method-title">The five-level investigation</h2>
+        <p>The investigator uses the export’s run ID to choose a manifest, then follows its active revision through the configuration, binding and source. The grader checks the cited records, the repair and sibling behavior. Each held-out layout has two episodes with a different active revision.</p>
+        <p class="study-links"><a href="revision.html#training">Train on the active-revision pair</a><a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/revision-v1.json">Five-level experiment record</a></p>
+      </section>
       <section aria-labelledby="method-title">
-        <h2 id="method-title">How a repair earns a pass</h2>
+        <h2 id="method-title">The original source-edit environment</h2>
         <p>Each system has 1,000 leaf components arranged across seven or eight levels. A failure names one leaf and shows the expected and observed output. The governing module’s location stays hidden until the agent inspects the ownership records.</p>
         <p>The agent can preview a correction on the reported fixture. To earn a pass, it submits revised policy source and cites the inspected chain from the leaf to the edited module. The grader checks inherited behavior at every distinct policy boundary.</p>
         <p>In the recorded seed 17 run, requesting zero days of retention returned 13 days. The agent traced the fault through eight records, changed <code>max</code> to <code>min</code>, and passed all 178 regression checks.</p>
