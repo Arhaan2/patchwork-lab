@@ -7,12 +7,14 @@ import json
 import sys
 from pathlib import Path
 
-from . import scope_learning, trace_learning
+from . import revision_learning, scope_learning, trace_learning
 from .baseline import run_baseline
 from .corpus import SPLITS, benchmark, json_line, specifications
 from .environment import RepairEnv
 from .experiment import ExperimentConfig, evaluate, fit, load_checkpoint, save_json, unpack
 from .learning import ACTION_LABELS, run_policy
+from .revision_env import MEMBERS as REVISION_MEMBERS
+from .revision_env import RevisionEnv
 from .scope_env import ScopeEnv
 from .trace_env import MEMBERS as TRACE_MEMBERS
 from .trace_env import TraceEnv
@@ -73,7 +75,9 @@ def replay(trace: dict) -> dict:
     }
 
 
-def session(env: RepairEnv | ScopeEnv | TraceEnv, seed: int, **reset_options: str) -> int:
+def session(
+    env: RepairEnv | ScopeEnv | TraceEnv | RevisionEnv, seed: int, **reset_options: str
+) -> int:
     """A single episode over stdin/stdout. Flush each response for pipe clients."""
     observation, info = env.reset(seed=seed, **reset_options)
 
@@ -123,6 +127,13 @@ def cli(argv: list[str] | None = None) -> int:
             trace_learning,
             TRACE_MEMBERS,
         ),
+        (
+            "revision",
+            "follow the active export revision through five records and repair its policy",
+            RevisionEnv,
+            revision_learning,
+            REVISION_MEMBERS,
+        ),
     )
     for name, description, environment, learning, members in studies:
         study = sub.add_parser(name, help=description)
@@ -146,7 +157,7 @@ def cli(argv: list[str] | None = None) -> int:
             help="number of layout seeds before the whole-layout split",
         )
         fit_cmd.add_argument("--policy-seed", type=int, default=17)
-        if name == "trace":
+        if name in {"trace", "revision"}:
             fit_cmd.add_argument(
                 "--episodes",
                 type=int,
@@ -213,13 +224,13 @@ def cli(argv: list[str] | None = None) -> int:
     demos.set_defaults(split="train")
     args = parser.parse_args(argv)
     try:
-        if args.command in {"scope", "trace"}:
+        if hasattr(args, "study_command"):
             if args.study_command == "agent":
                 return session(
                     args.environment(budget=args.learning.BUDGET), args.seed, member=args.member
                 )
             if args.study_command == "train":
-                prefix = {"episodes": args.episodes} if args.command == "trace" else {}
+                prefix = {"episodes": args.episodes} if hasattr(args, "episodes") else {}
                 checkpoint = args.learning.fit(
                     policy_seed=args.policy_seed, layouts=args.layouts, **prefix
                 )

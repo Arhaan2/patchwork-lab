@@ -37,9 +37,11 @@ jobs:
           python -m patchwork_lab.study --check
           python -m patchwork_lab.scope_study --check
           python -m patchwork_lab.trace_study --check
+          python -m patchwork_lab.revision_study --check
           node --check site/viewer.js
           node --check site/scope.js
           node --check site/trace-ui.js
+          node --check site/revision-ui.js
           node --test tests/*.test.cjs
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'

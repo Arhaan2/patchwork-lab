@@ -1,0 +1,39 @@
+.pair-body { padding: clamp(.9rem, 2.25vw, 1.8rem); overflow-wrap: anywhere; }
+[data-replaying] .trace-intro p { display: none; }
+.pair-body #event-title { font-size: clamp(1.25rem, 2.3vw, 1.85rem); }
+#event-note { margin: .25rem 0 1rem; max-width: 73ch; color: var(--secondary); }
+#choice { table-layout: fixed; margin: .6rem 0 .9rem; }
+#choice th, #choice td { text-align: left; }
+#choice thead th:first-child { width: 21%; }
+#choice td { font-family: var(--code); font-size: .9em; overflow-wrap: anywhere; }
+#choice tbody tr:last-child td { color: var(--accent); font-weight: 650; }
+.pair-members { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--rule); }
+.pair-member { min-width: 0; padding: 1rem 1.25rem 1.15rem 0; }
+.pair-member + .pair-member { border-inline-start: 1px solid var(--rule); padding-inline: 1.25rem 0; }
+.pair-member h4 { margin: 0 0 .6rem; font-size: 1.08rem; }
+.pair-member .trace-fields { grid-template-columns: minmax(6rem, .48fr) minmax(0, 1fr); margin: .6rem 0; }
+.pair-member h5 { margin: .85rem 0 .2rem; font-size: .93rem; font-weight: 600; }
+.pair-member ul { margin: 0; padding: 0; list-style: none; }
+.pair-member li { padding: .35rem .5rem; border-block-start: 1px solid var(--rule); }
+.pair-member li.chosen { background: #edf5ef; }
+.pair-member li small { display: block; color: var(--accent); font-weight: 600; }
+.pair-member code { font-family: var(--code); font-size: .86em; overflow-wrap: anywhere; }
+.pair-member pre, #raw pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.pair-member pre { padding: .6rem .75rem; border-radius: .3rem; background: var(--soft); font-size: .86rem; }
+#raw { margin-top: .45rem; }
+#raw summary, footer summary { min-height: 2.75rem; align-content: center; }
+#raw pre { max-height: 24rem; overflow: auto; background: var(--soft); padding: .7rem; font-size: .82rem; }
+.trace-main .play-controls > a { margin-inline-start: auto; }
+#position { text-align: center; }
+@media (max-width: 42rem) {
+  .pair-members { grid-template-columns: minmax(0, 1fr); }
+  .pair-member, .pair-member + .pair-member { padding: .75rem 0; border-inline-start: 0; }
+  .pair-member + .pair-member { border-block-start: 1px solid var(--rule); }
+  .trace-main .play-controls > a { margin-inline-start: 0; }
+}
+@media (max-width: 30rem) {
+  #choice thead th:first-child { width: 30%; }
+  .pair-member .trace-fields { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+  .trace-reader .transport { padding-inline: .65rem; }
+  .trace-reader .transport button { padding-inline: .65rem; }
+}
