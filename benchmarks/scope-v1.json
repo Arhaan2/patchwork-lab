@@ -1,0 +1,359 @@
+{
+  "study_version": 1,
+  "generator_version": "patchwork-scope-1",
+  "configuration": {
+    "policy_seed": 17,
+    "layouts": 1000,
+    "budget": 2,
+    "epsilon": 0.25
+  },
+  "device": "cpu",
+  "selection": "Freeze after one pass through training layouts. Validation and test layouts are disjoint from training.",
+  "task": "Both members of each matched layout have the same report. Choose one optional record to inspect, then submit the shared or local patch.",
+  "learning": "Two epsilon-greedy decisions. Credit the chosen inspection with the full episode return and the chosen scope with the submission reward.",
+  "metric": "Number of held-out pairs for which both repairs pass the target and every sibling fixture. Healthy regressions count previously passing sibling components that fail after the edit.",
+  "runs": [
+    {
+      "policy_seed": 17,
+      "training": {
+        "split": "train",
+        "episodes": 1602,
+        "layouts": 801
+      },
+      "validation": {
+        "split": "validation",
+        "manifest_sha256": "fe3fdd32ccdb1c3b36f9b98c2ea9d34e4eb220fb43bb5f22b711999432ca7138",
+        "policy_seed": 17,
+        "training_episodes": 1602,
+        "policies": {
+          "trained": {
+            "pairs": 113,
+            "both_repaired": 113,
+            "episodes": 226,
+            "verified": 226,
+            "healthy_regressions": 0,
+            "healthy_siblings": 1029,
+            "inspections": 226
+          },
+          "untrained": {
+            "pairs": 113,
+            "both_repaired": 0,
+            "episodes": 226,
+            "verified": 113,
+            "healthy_regressions": 331,
+            "healthy_siblings": 1029,
+            "inspections": 0
+          },
+          "blind": {
+            "pairs": 113,
+            "both_repaired": 0,
+            "episodes": 226,
+            "verified": 113,
+            "healthy_regressions": 331,
+            "healthy_siblings": 1029,
+            "inspections": 226
+          },
+          "shared": {
+            "pairs": 113,
+            "both_repaired": 0,
+            "episodes": 226,
+            "verified": 113,
+            "healthy_regressions": 331,
+            "healthy_siblings": 1029,
+            "inspections": 0
+          },
+          "reference": {
+            "pairs": 113,
+            "both_repaired": 113,
+            "episodes": 226,
+            "verified": 226,
+            "healthy_regressions": 0,
+            "healthy_siblings": 1029,
+            "inspections": 226
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "manifest_sha256": "14804bc135aa71773e9e65cc6571aae6d0f2e619fd580d737e390b75607afa81",
+        "policy_seed": 17,
+        "training_episodes": 1602,
+        "policies": {
+          "trained": {
+            "pairs": 86,
+            "both_repaired": 86,
+            "episodes": 172,
+            "verified": 172,
+            "healthy_regressions": 0,
+            "healthy_siblings": 685,
+            "inspections": 172
+          },
+          "untrained": {
+            "pairs": 86,
+            "both_repaired": 0,
+            "episodes": 172,
+            "verified": 86,
+            "healthy_regressions": 233,
+            "healthy_siblings": 685,
+            "inspections": 0
+          },
+          "blind": {
+            "pairs": 86,
+            "both_repaired": 0,
+            "episodes": 172,
+            "verified": 86,
+            "healthy_regressions": 233,
+            "healthy_siblings": 685,
+            "inspections": 172
+          },
+          "shared": {
+            "pairs": 86,
+            "both_repaired": 0,
+            "episodes": 172,
+            "verified": 86,
+            "healthy_regressions": 233,
+            "healthy_siblings": 685,
+            "inspections": 0
+          },
+          "reference": {
+            "pairs": 86,
+            "both_repaired": 86,
+            "episodes": 172,
+            "verified": 172,
+            "healthy_regressions": 0,
+            "healthy_siblings": 685,
+            "inspections": 172
+          }
+        }
+      }
+    },
+    {
+      "policy_seed": 61,
+      "training": {
+        "split": "train",
+        "episodes": 1602,
+        "layouts": 801
+      },
+      "validation": {
+        "split": "validation",
+        "manifest_sha256": "fe3fdd32ccdb1c3b36f9b98c2ea9d34e4eb220fb43bb5f22b711999432ca7138",
+        "policy_seed": 61,
+        "training_episodes": 1602,
+        "policies": {
+          "trained": {
+            "pairs": 113,
+            "both_repaired": 113,
+            "episodes": 226,
+            "verified": 226,
+            "healthy_regressions": 0,
+            "healthy_siblings": 1029,
+            "inspections": 226
+          },
+          "untrained": {
+            "pairs": 113,
+            "both_repaired": 0,
+            "episodes": 226,
+            "verified": 113,
+            "healthy_regressions": 331,
+            "healthy_siblings": 1029,
+            "inspections": 0
+          },
+          "blind": {
+            "pairs": 113,
+            "both_repaired": 0,
+            "episodes": 226,
+            "verified": 113,
+            "healthy_regressions": 331,
+            "healthy_siblings": 1029,
+            "inspections": 226
+          },
+          "shared": {
+            "pairs": 113,
+            "both_repaired": 0,
+            "episodes": 226,
+            "verified": 113,
+            "healthy_regressions": 331,
+            "healthy_siblings": 1029,
+            "inspections": 0
+          },
+          "reference": {
+            "pairs": 113,
+            "both_repaired": 113,
+            "episodes": 226,
+            "verified": 226,
+            "healthy_regressions": 0,
+            "healthy_siblings": 1029,
+            "inspections": 226
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "manifest_sha256": "14804bc135aa71773e9e65cc6571aae6d0f2e619fd580d737e390b75607afa81",
+        "policy_seed": 61,
+        "training_episodes": 1602,
+        "policies": {
+          "trained": {
+            "pairs": 86,
+            "both_repaired": 86,
+            "episodes": 172,
+            "verified": 172,
+            "healthy_regressions": 0,
+            "healthy_siblings": 685,
+            "inspections": 172
+          },
+          "untrained": {
+            "pairs": 86,
+            "both_repaired": 0,
+            "episodes": 172,
+            "verified": 86,
+            "healthy_regressions": 233,
+            "healthy_siblings": 685,
+            "inspections": 0
+          },
+          "blind": {
+            "pairs": 86,
+            "both_repaired": 0,
+            "episodes": 172,
+            "verified": 86,
+            "healthy_regressions": 233,
+            "healthy_siblings": 685,
+            "inspections": 172
+          },
+          "shared": {
+            "pairs": 86,
+            "both_repaired": 0,
+            "episodes": 172,
+            "verified": 86,
+            "healthy_regressions": 233,
+            "healthy_siblings": 685,
+            "inspections": 0
+          },
+          "reference": {
+            "pairs": 86,
+            "both_repaired": 86,
+            "episodes": 172,
+            "verified": 172,
+            "healthy_regressions": 0,
+            "healthy_siblings": 685,
+            "inspections": 172
+          }
+        }
+      }
+    },
+    {
+      "policy_seed": 109,
+      "training": {
+        "split": "train",
+        "episodes": 1602,
+        "layouts": 801
+      },
+      "validation": {
+        "split": "validation",
+        "manifest_sha256": "fe3fdd32ccdb1c3b36f9b98c2ea9d34e4eb220fb43bb5f22b711999432ca7138",
+        "policy_seed": 109,
+        "training_episodes": 1602,
+        "policies": {
+          "trained": {
+            "pairs": 113,
+            "both_repaired": 113,
+            "episodes": 226,
+            "verified": 226,
+            "healthy_regressions": 0,
+            "healthy_siblings": 1029,
+            "inspections": 226
+          },
+          "untrained": {
+            "pairs": 113,
+            "both_repaired": 0,
+            "episodes": 226,
+            "verified": 113,
+            "healthy_regressions": 331,
+            "healthy_siblings": 1029,
+            "inspections": 0
+          },
+          "blind": {
+            "pairs": 113,
+            "both_repaired": 0,
+            "episodes": 226,
+            "verified": 113,
+            "healthy_regressions": 331,
+            "healthy_siblings": 1029,
+            "inspections": 0
+          },
+          "shared": {
+            "pairs": 113,
+            "both_repaired": 0,
+            "episodes": 226,
+            "verified": 113,
+            "healthy_regressions": 331,
+            "healthy_siblings": 1029,
+            "inspections": 0
+          },
+          "reference": {
+            "pairs": 113,
+            "both_repaired": 113,
+            "episodes": 226,
+            "verified": 226,
+            "healthy_regressions": 0,
+            "healthy_siblings": 1029,
+            "inspections": 226
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "manifest_sha256": "14804bc135aa71773e9e65cc6571aae6d0f2e619fd580d737e390b75607afa81",
+        "policy_seed": 109,
+        "training_episodes": 1602,
+        "policies": {
+          "trained": {
+            "pairs": 86,
+            "both_repaired": 86,
+            "episodes": 172,
+            "verified": 172,
+            "healthy_regressions": 0,
+            "healthy_siblings": 685,
+            "inspections": 172
+          },
+          "untrained": {
+            "pairs": 86,
+            "both_repaired": 0,
+            "episodes": 172,
+            "verified": 86,
+            "healthy_regressions": 233,
+            "healthy_siblings": 685,
+            "inspections": 0
+          },
+          "blind": {
+            "pairs": 86,
+            "both_repaired": 0,
+            "episodes": 172,
+            "verified": 86,
+            "healthy_regressions": 233,
+            "healthy_siblings": 685,
+            "inspections": 0
+          },
+          "shared": {
+            "pairs": 86,
+            "both_repaired": 0,
+            "episodes": 172,
+            "verified": 86,
+            "healthy_regressions": 233,
+            "healthy_siblings": 685,
+            "inspections": 0
+          },
+          "reference": {
+            "pairs": 86,
+            "both_repaired": 86,
+            "episodes": 172,
+            "verified": 172,
+            "healthy_regressions": 0,
+            "healthy_siblings": 685,
+            "inspections": 172
+          }
+        }
+      }
+    }
+  ]
+}
