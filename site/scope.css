@@ -132,3 +132,10 @@
   .scope-reader .transport { padding-inline: .65rem; }
   .scope-reader .transport button { padding-inline: .55rem; }
 }
+.case-map { width: 100%; margin-top: .75rem; border-collapse: collapse; table-layout: fixed; }
+.case-map th, .case-map td { padding: .2rem .5rem .2rem 0; text-align: left; line-height: 1.3; }
+.case-map th { font-weight: 550; }
+.case-map thead th { color: #dbe7df; font-size: .9rem; }
+.case-map a { display: inline-flex; align-items: center; min-height: 2.75rem; text-underline-offset: .2em; }
+.trace-entry { display: none; }
+[data-view] .trace-entry { display: inline-flex; }

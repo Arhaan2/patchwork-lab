@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#edf2ef">
-  <meta name="description" content="Train a repair agent to investigate a failing policy, decide between a shared fix and a local override, and test both decisions on matched systems.">
+  <meta name="description" content="Train a repair agent to trace a retention failure, choose the owner and correct its code. Test all four repairs on unseen layouts and replay each decision.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Patchwork Lab · An EvalSim study">
-  <meta property="og:description" content="Two systems report the same failure. Replay the evidence that leads a trained agent to repair a shared policy in one and a local override in the other.">
+  <meta property="og:description" content="Follow an investigator from a failing export to the evidence, policy owner and source edit that repair it.">
   <meta property="og:url" content="https://arhaan2.github.io/patchwork-lab/">
   <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/">
   <title>Patchwork Lab · An EvalSim study</title>
@@ -24,20 +24,21 @@
   <a class="skip" href="#training" id="skip-lab">Skip to training lab</a>
   <header class="masthead study-only">
     <a class="brand" href="https://arhaan2.github.io/evalsim-site/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>EvalSim</a>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#investigation">Investigate</a><a href="#scope-replay">Paired replay</a><a href="#training">Source edits</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="trace.html#training">End-to-end repair</a><a href="#investigation">Repair scope</a><a href="#training">Source edits</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
   </header>
   <main>
     <section class="study-intro study-only" aria-labelledby="study-title">
       <div class="study-copy">
         <h1 id="study-title">Patchwork Lab</h1>
-        <p>Two systems report the same retention failure. Train an agent to inspect the evidence and decide whether the repair belongs in the shared policy or in one component.</p>
-        <a href="#investigation" class="study-action">Train the investigator</a>
-        <a href="#scope-replay" class="scope-link hero-replay">Replay the decision</a>
+        <p>Four systems report the same failure. Train one agent to trace the export, find where the repair belongs and correct the faulty code.</p>
+        <a href="trace.html#training" class="study-action">Train the investigator</a>
+        <a href="trace.html#replay" class="scope-link hero-replay">Replay the four cases</a>
       </div>
       <figure class="distribution">
-        <figcaption><h2>Matched pairs repaired</h2><p id="scope-published-note">Published repair-scope experiment</p></figcaption>
-        <div id="scope-published" class="published-scores"><p>Each pair contains a shared repair and a local override. The experiment record includes the frozen policies’ scores.</p></div>
-        <a class="report-link" href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/scope-v1.json">View the experiment record</a>
+        <figcaption><h2>Four cases per layout</h2><p>Open a case in the published replay.</p></figcaption>
+        <table class="case-map"><thead><tr><th scope="col">Owner</th><th scope="col">Wrong threshold</th><th scope="col">Reversed bound</th></tr></thead>
+          <tbody><tr><th scope="row">Shared policy</th><td><a href="trace.html#replay/shared-threshold" aria-label="Replay shared threshold case">Replay</a></td><td><a href="trace.html#replay/shared-bound" aria-label="Replay shared bound case">Replay</a></td></tr>
+          <tr><th scope="row">Local override</th><td><a href="trace.html#replay/local-threshold" aria-label="Replay local threshold case">Replay</a></td><td><a href="trace.html#replay/local-bound" aria-label="Replay local bound case">Replay</a></td></tr></tbody></table>
       </figure>
     </section>
     <section id="investigation" class="scope-section" aria-labelledby="investigation-title" tabindex="-1" data-ui>
@@ -104,6 +105,7 @@
         <header class="training-heading">
           <h2 id="training-title">Training lab</h2>
           <p>Train a policy to choose one of three source edits. Freeze its choices and score them on a separate set of systems.</p>
+          <a class="scope-link trace-entry" href="trace.html?view=lab#training">Train the end-to-end investigator</a>
         </header>
         <noscript><p class="notice">Enable JavaScript to train and test a policy in your browser. The experiment record and reproduction instructions are available below.</p></noscript>
         <p id="lab-error" class="notice" hidden>The training trials could not load. Keep training-data.js beside this page or reload the study.</p>
@@ -153,6 +155,7 @@
             <h2 id="replay-heading">Episode replay</h2>
             <p>Follow the recorded observations, source edit, and regression verdict. Each event exposes its underlying data.</p>
             <a class="scope-link scope-switch" href="#scope-replay">Compare shared and local repairs</a>
+            <a class="scope-link trace-entry" href="trace.html?view=replay#replay">Replay the four-case investigation</a>
           </div>
           <p class="record" id="outcome" hidden></p>
         </header>
@@ -204,6 +207,14 @@
           <div id="published-scores" class="published-scores"><p>Of 288 held-out systems, the trained policy repaired 288, the untrained policy repaired 146, and the scripted reference repaired 288.</p></div>
           <a class="report-link" href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/learning-v1.json">View the source-edit experiment</a>
         </figure>
+      </section>
+      <section aria-labelledby="scope-previous-title">
+        <figure class="distribution scope-prior">
+          <figcaption><h2 id="scope-previous-title">Matched pairs repaired</h2><p id="scope-published-note">Published repair-scope experiment</p></figcaption>
+          <div id="scope-published" class="published-scores"><p>Each pair contains a shared repair and a local override.</p></div>
+          <a class="report-link" href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/scope-v1.json">View the repair-scope experiment</a>
+        </figure>
+        <p><a href="#scope-replay">Replay both repair-scope cases</a></p>
       </section>
       <section id="reproduce" class="local" aria-labelledby="local-heading">
         <h2 id="local-heading">Run the environment locally</h2>
