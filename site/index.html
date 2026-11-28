@@ -4,36 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#edf2ef">
-  <meta name="description" content="Train and test a defensive code-repair policy on generated systems, compare it with a scripted reference, and inspect an episode from its failing check to the verified edit.">
+  <meta name="description" content="Train a repair agent to investigate a failing policy, decide between a shared fix and a local override, and test both decisions on matched systems.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Patchwork Lab · An EvalSim study">
-  <meta property="og:description" content="Train a repair policy on simulated code changes. Freeze it, test it on unseen systems, and inspect the decisions that changed.">
+  <meta property="og:description" content="Two systems report the same failure. Replay the evidence that leads a trained agent to repair a shared policy in one and a local override in the other.">
   <meta property="og:url" content="https://arhaan2.github.io/patchwork-lab/">
   <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/">
   <title>Patchwork Lab · An EvalSim study</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="scope.css">
   <script src="replay.js" defer></script>
   <script src="viewer.js" defer></script>
   <script src="training.js" defer></script>
+  <script src="scope-data.js" defer></script>
+  <script src="scope-policy.js" defer></script>
+  <script src="scope.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#training" id="skip-lab">Skip to training lab</a>
   <header class="masthead study-only">
     <a class="brand" href="https://arhaan2.github.io/evalsim-site/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>EvalSim</a>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#training">Training lab</a><a href="#episode">Replay</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#investigation">Investigate</a><a href="#scope-replay">Paired replay</a><a href="#training">Source edits</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
   </header>
   <main>
     <section class="study-intro study-only" aria-labelledby="study-title">
       <div class="study-copy">
         <h1 id="study-title">Patchwork Lab</h1>
-        <p>Can an agent learn which edit fixes an inherited policy? Train it on the outcomes of code changes, then test it against the same unseen systems as an untrained policy and a scripted reference.</p>
-        <a href="#training" class="study-action">Open the training lab</a>
+        <p>Two systems report the same retention failure. Train an agent to inspect the evidence and decide whether the repair belongs in the shared policy or in one component.</p>
+        <a href="#investigation" class="study-action">Train the investigator</a>
+        <a href="#scope-replay" class="scope-link hero-replay">Replay the decision</a>
       </div>
       <figure class="distribution">
-        <figcaption><h2>Held-out repairs</h2><p id="published-note">Published full-corpus experiment</p></figcaption>
-        <div id="published-scores" class="published-scores"><p>Of 288 held-out systems, the trained policy repaired 288, the untrained policy repaired 146, and the scripted reference repaired 288.</p></div>
-        <a class="report-link" href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/learning-v1.json">View the experiment record</a>
+        <figcaption><h2>Matched pairs repaired</h2><p id="scope-published-note">Published repair-scope experiment</p></figcaption>
+        <div id="scope-published" class="published-scores"><p>Each pair contains a shared repair and a local override. The experiment record includes the frozen policies’ scores.</p></div>
+        <a class="report-link" href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/scope-v1.json">View the experiment record</a>
       </figure>
+    </section>
+    <section id="investigation" class="scope-section" aria-labelledby="investigation-title" tabindex="-1" data-ui>
+      <header class="scope-heading">
+        <div><h2 id="investigation-title">Repair scope</h2>
+          <p>Train an investigator to choose a record to inspect and decide where to apply a retention rule. A pair earns a pass when both repairs satisfy every component’s contract.</p></div>
+        <a class="scope-link" href="#scope-replay">Watch the paired replay</a>
+      </header>
+      <div class="scope-work training-panel" id="scope-work" hidden>
+        <div class="session-header"><h3>Train the investigator</h3><span id="scope-phase"></span></div>
+        <div class="training-fields">
+          <div class="batch-control"><label for="scope-batch">Training batch</label>
+            <select id="scope-batch"><option value="16">16 episodes</option><option value="64">64 episodes</option><option value="all" selected>All remaining</option></select>
+          </div>
+          <div class="training-actions">
+            <button type="button" class="lab-primary" id="scope-train">Train batch</button>
+            <button type="button" id="scope-test">Freeze and test</button>
+            <button type="button" class="lab-reset" id="scope-reset">Reset session</button>
+          </div>
+        </div>
+        <div class="training-progress"><span id="scope-count"></span><progress id="scope-progress" aria-labelledby="scope-count"></progress></div>
+        <p class="session-status" id="scope-status" role="status"></p>
+        <section class="scope-results" id="scope-results" aria-labelledby="scope-results-title" hidden>
+          <h3 id="scope-results-title" tabindex="-1">Held-out pairs</h3>
+          <p id="scope-score-note"></p>
+          <table class="scope-table">
+            <caption class="sr-only">Frozen policies tested on the same matched pairs</caption>
+            <thead><tr><th scope="col">Policy</th><th scope="col">Both repaired</th><th scope="col">Sibling regressions</th></tr></thead>
+            <tbody id="scope-scores"></tbody>
+          </table>
+          <a class="scope-link" href="#my-scope-replay" id="scope-session-link">Replay my investigator</a>
+          <div class="export-actions"><button type="button" id="scope-checkpoint">Download policy</button><button type="button" id="scope-scorecard">Download scorecard</button></div>
+        </section>
+      </div>
+      <p class="notice scope-fallback">The interactive investigator needs JavaScript and the study data. <a href="https://github.com/Arhaan2/patchwork-lab#readme">Run the experiment locally</a>.</p>
+      <a class="scope-link scope-return" href="#training">Return to source-edit training</a>
+    </section>
+    <section id="scope-replay" class="scope-section" aria-labelledby="scope-replay-title" tabindex="-1" data-ui>
+      <span id="my-scope-replay"></span>
+      <header class="scope-heading">
+        <div><h2 id="scope-replay-title">Paired episode replay</h2>
+          <p id="scope-record-note">Follow the published investigator through the same failure in two systems. Step through both recordings together to see which sibling record changes the repair.</p></div>
+        <a class="scope-link" href="#investigation">Train an investigator</a>
+      </header>
+      <div id="scope-reader" class="scope-reader" hidden>
+        <div class="scope-reader-bar"><label for="scope-stage">Replay event</label><select id="scope-stage"></select><a class="scope-link" id="scope-alternate" href="#scope-replay" hidden>View published replay</a></div>
+        <div class="scope-cases" id="scope-cases"></div>
+        <div class="transport">
+          <button type="button" class="secondary" id="scope-prev">Previous</button>
+          <span id="scope-position"></span>
+          <button type="button" class="primary" id="scope-next">Next event</button>
+        </div>
+      </div>
+      <p class="notice scope-fallback">The paired replay needs JavaScript and the recorded episodes. <a href="https://github.com/Arhaan2/patchwork-lab#readme">Read the study and reproduction instructions</a>.</p>
+      <a class="scope-link scope-return" href="#episode">Return to the source-edit replay</a>
     </section>
     <section id="training" class="training-lab" aria-labelledby="training-title" tabindex="-1">
       <div class="training-inner">
@@ -44,7 +103,7 @@
         <noscript><p class="notice">Enable JavaScript to train and test a policy in your browser. The experiment record and reproduction instructions are available below.</p></noscript>
         <p id="lab-error" class="notice" hidden>The training trials could not load. Keep training-data.js beside this page or reload the study.</p>
         <div id="training-panel" class="training-panel" hidden>
-          <div class="session-header"><h3>Your session</h3><p id="phase"></p></div>
+          <div class="session-header"><h3>Your session</h3><p id="phase"></p><a class="scope-link scope-switch" href="#investigation">Train the scope investigator</a></div>
           <div class="training-fields">
             <div class="batch-control"><label for="train-batch">Training batch</label>
               <select id="train-batch"><option value="1">1 episode</option><option value="16" selected>16 episodes</option><option value="64">64 episodes</option><option value="all">All remaining</option></select>
@@ -88,6 +147,7 @@
           <div>
             <h2 id="replay-heading">Episode replay</h2>
             <p>Follow the recorded observations, source edit, and regression verdict. Each event exposes its underlying data.</p>
+            <a class="scope-link scope-switch" href="#scope-replay">Compare shared and local repairs</a>
           </div>
           <p class="record" id="outcome" hidden></p>
         </header>
@@ -130,20 +190,28 @@
         <p>In the recorded seed 17 run, requesting zero days of retention returned 13 days. The agent traced the fault through eight records, changed <code>max</code> to <code>min</code>, and passed all 178 regression checks.</p>
       </section>
       <section aria-labelledby="scope-title">
-        <h2 id="scope-title">What the results establish</h2>
+        <h2 id="scope-title">The source-edit experiment</h2>
         <p>The learned policy chooses among three local edits using the policy family and whether the current limit matches its contract. A fixed routine traces the affected component to its governing module. The experiment measures edit selection within that routine. The scripted reference reads the contract and completed all 3,000 episodes in 4–10 actions.</p>
         <p>The browser updates a fresh policy using the selected edit’s recorded simulator reward. Freezing stops updates. The published experiment uses the Python environment and the full split. Its 2,403 training, 309 validation, and 288 test seeds vary the hierarchy, governing module, and contract parameters. Each split covers retention caps, review age, evidence quorum, and label redaction.</p>
         <p class="study-links"><a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/reference-v1.json">Scripted benchmark</a><a href="https://github.com/Arhaan2/patchwork-lab/tree/main/corpus">Corpus and demonstrations</a></p>
+        <figure class="distribution scope-prior">
+          <figcaption><h3>Held-out source edits</h3><p id="published-note">Published full-corpus experiment</p></figcaption>
+          <div id="published-scores" class="published-scores"><p>Of 288 held-out systems, the trained policy repaired 288, the untrained policy repaired 146, and the scripted reference repaired 288.</p></div>
+          <a class="report-link" href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/learning-v1.json">View the source-edit experiment</a>
+        </figure>
       </section>
       <section id="reproduce" class="local" aria-labelledby="local-heading">
         <h2 id="local-heading">Run the environment locally</h2>
-        <p>With Git and Python 3.12 installed, clone the repository, train a policy, test its checkpoint, and replay seed 17. The simulator uses the Python standard library.</p>
+        <p>With Git and Python 3.12 installed, clone the repository and train the scope investigator. The simulator uses the Python standard library.</p>
         <pre><code>git clone https://github.com/Arhaan2/patchwork-lab.git
 cd patchwork-lab
-python3.12 -m patchwork_lab train --output policy.json
-python3.12 -m patchwork_lab evaluate --checkpoint policy.json
-<span id="command">python3.12 -m patchwork_lab demo --seed 17</span></code></pre>
-        <p>To score a policy downloaded from the browser session on the full test split, run <code>python3.12 -m patchwork_lab evaluate --checkpoint patchwork-policy.json</code>.</p>
+python3.12 -m patchwork_lab scope train --output outputs/scope-policy.json
+python3.12 -m patchwork_lab scope evaluate --checkpoint outputs/scope-policy.json
+python3.12 -m patchwork_lab scope replay --seed 27 --checkpoint outputs/scope-policy.json</code></pre>
+        <p>To reproduce your browser session, download its policy into the repository and run these commands.</p>
+        <pre><code>python3.12 -m patchwork_lab scope evaluate --checkpoint patchwork-scope-policy.json
+python3.12 -m patchwork_lab scope replay --seed 27 --checkpoint patchwork-scope-policy.json</code></pre>
+        <p>For the source-edit study, run <code id="command">python3.12 -m patchwork_lab demo --seed 17</code> to reproduce its original episode. Score a downloaded source-edit policy with <code>python3.12 -m patchwork_lab evaluate --checkpoint patchwork-policy.json</code>.</p>
         <p><a href="https://github.com/Arhaan2/patchwork-lab#readme">Read the agent interface and setup guide</a></p>
       </section>
     </article>

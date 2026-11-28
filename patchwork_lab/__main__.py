@@ -12,6 +12,12 @@ from .corpus import SPLITS, benchmark, json_line, specifications
 from .environment import RepairEnv
 from .experiment import ExperimentConfig, evaluate, fit, load_checkpoint, save_json, unpack
 from .learning import ACTION_LABELS, run_policy
+from .scope_env import ScopeEnv
+from .scope_learning import BUDGET as SCOPE_BUDGET
+from .scope_learning import DEFAULT_LAYOUTS
+from .scope_learning import evaluate as evaluate_scope
+from .scope_learning import fit as fit_scope
+from .scope_learning import replay as replay_scope
 
 
 def replay(trace: dict) -> dict:
@@ -69,9 +75,9 @@ def replay(trace: dict) -> dict:
     }
 
 
-def session(env: RepairEnv, seed: int) -> int:
+def session(env: RepairEnv | ScopeEnv, seed: int, **reset_options: str) -> int:
     """A single episode over stdin/stdout. Flush each response for pipe clients."""
-    observation, info = env.reset(seed=seed)
+    observation, info = env.reset(seed=seed, **reset_options)
 
     def respond(observation: dict, reward: float, terminated: bool, truncated: bool, info: dict):
         print(
@@ -104,6 +110,43 @@ def session(env: RepairEnv, seed: int) -> int:
 def cli(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="patchwork-lab", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    scope = sub.add_parser(
+        "scope", help="investigate whether a shared rule or local override needs repair"
+    )
+    scope_sub = scope.add_subparsers(dest="scope_command", required=True)
+    scope_agent = scope_sub.add_parser(
+        "agent", help="open one matched-case environment over JSON Lines"
+    )
+    scope_agent.add_argument("--seed", type=int, default=17, help="ownership layout seed")
+    scope_agent.add_argument(
+        "--member",
+        choices=("shared", "local"),
+        required=True,
+        help="select the paired case to launch (the agent sees only the report)",
+    )
+    scope_train = scope_sub.add_parser(
+        "train", help="learn inspection and repair choices from episode rewards"
+    )
+    scope_train.add_argument(
+        "--layouts",
+        type=int,
+        default=DEFAULT_LAYOUTS,
+        help="number of layout seeds in the window before splitting whole pairs",
+    )
+    scope_train.add_argument("--policy-seed", type=int, default=17)
+    scope_train.add_argument("--output", type=Path, default=Path("outputs/scope-policy.json"))
+    scope_test = scope_sub.add_parser(
+        "evaluate", help="compare frozen investigators on the same held-out pairs"
+    )
+    scope_test.add_argument("--split", choices=("validation", "test"), default="test")
+    scope_test.add_argument("--cases", action="store_true", help="include per-layout outcomes")
+    scope_replay = scope_sub.add_parser(
+        "replay", help="replay both members of one layout with a frozen investigator"
+    )
+    scope_replay.add_argument("--seed", type=int, required=True, help="ownership layout seed")
+    for cmd in (scope_test, scope_replay):
+        cmd.add_argument("--checkpoint", required=True, type=Path)
+        cmd.add_argument("--output", type=Path, help="write JSON to this file (defaults to stdout)")
     demo = sub.add_parser("demo", help="run the scripted reference and show its trace")
     demo.add_argument("--format", choices=("text", "json", "replay-js"), default="text")
     agent = sub.add_parser("agent", help="read one JSON action per line and return transitions")
@@ -148,6 +191,31 @@ def cli(argv: list[str] | None = None) -> int:
     demos.set_defaults(split="train")
     args = parser.parse_args(argv)
     try:
+        if args.command == "scope":
+            if args.scope_command == "agent":
+                return session(ScopeEnv(budget=SCOPE_BUDGET), args.seed, member=args.member)
+            if args.scope_command == "train":
+                checkpoint = fit_scope(policy_seed=args.policy_seed, layouts=args.layouts)
+                save_json(args.output, checkpoint)
+                print(
+                    json.dumps(
+                        {"checkpoint": str(args.output), "training": checkpoint["training"]},
+                        indent=2,
+                    )
+                )
+                return 0
+            if args.output and args.output.resolve() == args.checkpoint.resolve():
+                raise ValueError("the output must differ from the input checkpoint")
+            checkpoint = load_checkpoint(args.checkpoint)
+            if args.scope_command == "evaluate":
+                result = evaluate_scope(checkpoint, include_cases=args.cases, split=args.split)
+            else:
+                result = replay_scope(checkpoint, args.seed)
+            if args.output:
+                save_json(args.output, result)
+            else:
+                print(json.dumps(result, indent=2))
+            return 0
         if args.command == "train":
             config = ExperimentConfig(
                 start=args.start,
