@@ -4,43 +4,77 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#edf2ef">
-  <meta name="description" content="Explore a defensive code-repair study across 3,000 generated systems. Replay one policy failure from its first check to the verified source edit.">
+  <meta name="description" content="Train and test a defensive code-repair policy on generated systems, compare it with a scripted reference, and inspect an episode from its failing check to the verified edit.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Patchwork Lab · An EvalSim study">
-  <meta property="og:description" content="A request to keep a record for zero days returned 13 days. Follow the evidence and the repair in a reproducible simulation.">
+  <meta property="og:description" content="Train a repair policy on simulated code changes. Freeze it, test it on unseen systems, and inspect the decisions that changed.">
   <meta property="og:url" content="https://arhaan2.github.io/patchwork-lab/">
   <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/">
   <title>Patchwork Lab · An EvalSim study</title>
   <link rel="stylesheet" href="styles.css">
   <script src="replay.js" defer></script>
   <script src="viewer.js" defer></script>
+  <script src="training.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#episode">Skip to episode replay</a>
+  <a class="skip" href="#training" id="skip-lab">Skip to training lab</a>
   <header class="masthead study-only">
     <a class="brand" href="https://arhaan2.github.io/evalsim-site/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>EvalSim</a>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#episode">Replay</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#training">Training lab</a><a href="#episode">Replay</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
   </header>
   <main>
     <section class="study-intro study-only" aria-labelledby="study-title">
       <div class="study-copy">
         <h1 id="study-title">Patchwork Lab</h1>
-        <p>A defensive code-repair study. Trace a failed check through layers of inherited policy, edit the source that governs it, and verify the fix across the system.</p>
-        <a href="#episode" class="study-action">Replay the episode</a>
+        <p>Can an agent learn which edit fixes an inherited policy? Train it on the outcomes of code changes, then test it against the same unseen systems as an untrained policy and a scripted reference.</p>
+        <a href="#training" class="study-action">Open the training lab</a>
       </div>
       <figure class="distribution">
-        <figcaption><h2>Actions per verified repair</h2><p>The scripted reference solved all 3,000 generated episodes.</p></figcaption>
-        <ol class="histogram" aria-label="Episode counts by number of actions">
-          <li style="--height:93.2%"><span class="bar" aria-hidden="true"><b>466</b></span><span aria-hidden="true">4</span><span class="sr-only">4 actions, 466 episodes</span></li>
-          <li style="--height:92.4%"><span class="bar" aria-hidden="true"><b>462</b></span><span aria-hidden="true">5</span><span class="sr-only">5 actions, 462 episodes</span></li>
-          <li style="--height:96.6%"><span class="bar" aria-hidden="true"><b>483</b></span><span aria-hidden="true">6</span><span class="sr-only">6 actions, 483 episodes</span></li>
-          <li style="--height:96.2%"><span class="bar" aria-hidden="true"><b>481</b></span><span aria-hidden="true">7</span><span class="sr-only">7 actions, 481 episodes</span></li>
-          <li style="--height:93.4%"><span class="bar" aria-hidden="true"><b>467</b></span><span aria-hidden="true">8</span><span class="sr-only">8 actions, 467 episodes</span></li>
-          <li style="--height:91%"><span class="bar" aria-hidden="true"><b>455</b></span><span aria-hidden="true">9</span><span class="sr-only">9 actions, 455 episodes</span></li>
-          <li style="--height:37.2%"><span class="bar" aria-hidden="true"><b>186</b></span><span aria-hidden="true">10</span><span class="sr-only">10 actions, 186 episodes</span></li>
-        </ol>
-        <p class="axis">Agent actions per episode</p>
+        <figcaption><h2>Held-out repairs</h2><p id="published-note">Published full-corpus experiment</p></figcaption>
+        <div id="published-scores" class="published-scores"><p>Of 288 held-out systems, the trained policy repaired 288, the untrained policy repaired 146, and the scripted reference repaired 288.</p></div>
+        <a class="report-link" href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/learning-v1.json">View the experiment record</a>
       </figure>
+    </section>
+    <section id="training" class="training-lab" aria-labelledby="training-title" tabindex="-1">
+      <div class="training-inner">
+        <header class="training-heading">
+          <h2 id="training-title">Training lab</h2>
+          <p>Train a policy to choose one of three source edits. Freeze its choices and score them on a separate set of systems.</p>
+        </header>
+        <noscript><p class="notice">Enable JavaScript to train and test a policy in your browser. The experiment record and reproduction instructions are available below.</p></noscript>
+        <p id="lab-error" class="notice" hidden>The training trials could not load. Keep training-data.js beside this page or reload the study.</p>
+        <div id="training-panel" class="training-panel" hidden>
+          <div class="session-header"><h3>Your session</h3><p id="phase"></p></div>
+          <div class="training-fields">
+            <div class="batch-control"><label for="train-batch">Training batch</label>
+              <select id="train-batch"><option value="1">1 episode</option><option value="16" selected>16 episodes</option><option value="64">64 episodes</option><option value="all">All remaining</option></select>
+            </div>
+            <div class="training-actions">
+              <button type="button" id="train-run" class="lab-primary">Train batch</button>
+              <button type="button" id="test-run">Freeze and test</button>
+              <button type="button" id="session-reset" class="lab-reset">Reset session</button>
+            </div>
+          </div>
+          <div class="training-progress"><span id="train-count"></span><progress id="train-progress" aria-labelledby="train-count"></progress></div>
+          <p id="session-status" class="session-status" role="status" aria-live="polite"></p>
+          <section id="scoreboard" class="scoreboard" aria-labelledby="scores-title" hidden>
+            <h3 id="scores-title" tabindex="-1">Held-out test results</h3>
+            <dl class="score-grid">
+              <div><dt>Your frozen policy</dt><dd id="trained-count"></dd></div>
+              <div><dt>Untrained policy</dt><dd id="untrained-count"></dd></div>
+              <div><dt>Scripted reference</dt><dd id="reference-count"></dd></div>
+            </dl>
+            <div class="export-actions"><button type="button" id="download-policy">Download policy</button><button type="button" id="download-scorecard">Download scorecard</button></div>
+          </section>
+          <details id="trial-inspector" class="trial-inspector" hidden>
+            <summary id="trial-summary">Inspect a decision</summary>
+            <label for="trial-picker">Episode</label><select id="trial-picker"></select>
+            <p id="trial-subject"></p>
+            <dl id="decision-fields" class="decision-fields"></dl>
+            <div class="code-pair"><div><h4>Observed source</h4><pre id="trial-before"></pre></div><div><h4>Submitted edit</h4><pre id="trial-after"></pre></div></div>
+          </details>
+        </div>
+      </div>
     </section>
     <section id="episode" class="layout" aria-labelledby="replay-heading" tabindex="-1">
       <aside class="rail" aria-label="Replay navigation">
@@ -97,16 +131,19 @@
       </section>
       <section aria-labelledby="scope-title">
         <h2 id="scope-title">What the results establish</h2>
-        <p>All 3,000 reference runs finished in 4–10 actions against a 24-action budget. The reference has a scripted rule for translating the public contract into the supported policy language. Its result establishes that these episodes can be solved. Performance with a learned agent remains unmeasured.</p>
-        <p>The 2,403 training, 309 validation, and 288 test seeds vary the hierarchy, governing module, and contract parameters. Each split covers retention caps, review age, evidence quorum, and label redaction.</p>
-        <p class="study-links"><a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/reference-v1.json">Benchmark results</a><a href="https://github.com/Arhaan2/patchwork-lab/tree/main/corpus">Corpus and demonstrations</a></p>
+        <p>The learned policy chooses among three local edits using the policy family and whether the current limit matches its contract. A fixed routine traces the affected component to its governing module. The experiment measures edit selection within that routine. The scripted reference reads the contract and completed all 3,000 episodes in 4–10 actions.</p>
+        <p>The browser updates a fresh policy using the selected edit’s recorded simulator reward. Freezing stops updates. The published experiment uses the Python environment and the full split. Its 2,403 training, 309 validation, and 288 test seeds vary the hierarchy, governing module, and contract parameters. Each split covers retention caps, review age, evidence quorum, and label redaction.</p>
+        <p class="study-links"><a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/reference-v1.json">Scripted benchmark</a><a href="https://github.com/Arhaan2/patchwork-lab/tree/main/corpus">Corpus and demonstrations</a></p>
       </section>
       <section id="reproduce" class="local" aria-labelledby="local-heading">
-        <h2 id="local-heading">Reproduce the episode</h2>
-        <p>With Git and Python 3.12 installed, clone the repository and run the same seed. The simulator uses the Python standard library.</p>
+        <h2 id="local-heading">Run the environment locally</h2>
+        <p>With Git and Python 3.12 installed, clone the repository, train a policy, test its checkpoint, and replay seed 17. The simulator uses the Python standard library.</p>
         <pre><code>git clone https://github.com/Arhaan2/patchwork-lab.git
 cd patchwork-lab
+python3.12 -m patchwork_lab train --output policy.json
+python3.12 -m patchwork_lab evaluate --checkpoint policy.json
 <span id="command">python3.12 -m patchwork_lab demo --seed 17</span></code></pre>
+        <p>To score a policy downloaded from the browser session on the full test split, run <code>python3.12 -m patchwork_lab evaluate --checkpoint patchwork-policy.json</code>.</p>
         <p><a href="https://github.com/Arhaan2/patchwork-lab#readme">Read the agent interface and setup guide</a></p>
       </section>
     </article>

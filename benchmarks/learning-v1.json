@@ -1,0 +1,345 @@
+{
+  "study_version": 1,
+  "generator_version": "patchwork-1",
+  "corpus_version": 1,
+  "configuration": {
+    "start": 0,
+    "count": 3000,
+    "depth": "mixed",
+    "leaves": 1000,
+    "budget": 24,
+    "policy_seed": 17,
+    "epsilon": 0.15
+  },
+  "release_policy_seed": 17,
+  "device": "cpu",
+  "selection": "Freeze after one pass over training seeds in manifest order.",
+  "metric": "Verified repairs with one proposed edit, paired by seed and budget.",
+  "interval": "Percentile interval from 1,000 paired bootstrap resamples of test systems for each fixed policy, RNG seed 314159.",
+  "runs": [
+    {
+      "policy_seed": 17,
+      "training": {
+        "episodes": 2403,
+        "verified_during_training": 2140,
+        "manifest_sha256": "48b38844f677828bef21cb058a245c13fc0282f26cd1d8cee1a034aeeae1953a"
+      },
+      "validation_curve": [
+        {
+          "episodes_seen": 0,
+          "verified": 154,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 32,
+          "verified": 309,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 128,
+          "verified": 309,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 512,
+          "verified": 309,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 1024,
+          "verified": 309,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 2403,
+          "verified": 309,
+          "episodes": 309
+        }
+      ],
+      "test": {
+        "scorecard_version": 1,
+        "policy_sha256": "febab4f9eaa1a1a5a8ec854a7a31191a415f3692e103e09b395ff4f410413a73",
+        "configuration": {
+          "start": 0,
+          "count": 3000,
+          "depth": "mixed",
+          "leaves": 1000,
+          "budget": 24,
+          "policy_seed": 17,
+          "epsilon": 0.15
+        },
+        "split": "test",
+        "manifest_sha256": "ebba58767c2d6aa69a725346f3f01891d86d0f06ae8215d49e85e05fc1f6961e",
+        "policies": {
+          "trained": {
+            "verified": 288,
+            "total_actions": 1903,
+            "episodes": 288
+          },
+          "untrained": {
+            "verified": 146,
+            "total_actions": 1903,
+            "episodes": 288
+          },
+          "reference": {
+            "verified": 288,
+            "total_actions": 1903,
+            "episodes": 288
+          }
+        },
+        "families": {
+          "evidence-quorum": {
+            "episodes": 72,
+            "trained": 72,
+            "untrained": 33,
+            "reference": 72
+          },
+          "label-redaction": {
+            "episodes": 67,
+            "trained": 67,
+            "untrained": 30,
+            "reference": 67
+          },
+          "retention": {
+            "episodes": 80,
+            "trained": 80,
+            "untrained": 43,
+            "reference": 80
+          },
+          "review-age": {
+            "episodes": 69,
+            "trained": 69,
+            "untrained": 40,
+            "reference": 69
+          }
+        },
+        "trained_vs_untrained": {
+          "wins": 142,
+          "losses": 0,
+          "ties": 146,
+          "difference_pp": 49.31,
+          "bootstrap_95_pp": [
+            43.75,
+            55.56
+          ]
+        }
+      }
+    },
+    {
+      "policy_seed": 61,
+      "training": {
+        "episodes": 2403,
+        "verified_during_training": 2178,
+        "manifest_sha256": "48b38844f677828bef21cb058a245c13fc0282f26cd1d8cee1a034aeeae1953a"
+      },
+      "validation_curve": [
+        {
+          "episodes_seen": 0,
+          "verified": 154,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 32,
+          "verified": 309,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 128,
+          "verified": 309,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 512,
+          "verified": 309,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 1024,
+          "verified": 309,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 2403,
+          "verified": 309,
+          "episodes": 309
+        }
+      ],
+      "test": {
+        "scorecard_version": 1,
+        "policy_sha256": "1b12915aa21bceb303faa8b846fb68c09ad06558b22194317e62ac96579e152d",
+        "configuration": {
+          "start": 0,
+          "count": 3000,
+          "depth": "mixed",
+          "leaves": 1000,
+          "budget": 24,
+          "policy_seed": 61,
+          "epsilon": 0.15
+        },
+        "split": "test",
+        "manifest_sha256": "ebba58767c2d6aa69a725346f3f01891d86d0f06ae8215d49e85e05fc1f6961e",
+        "policies": {
+          "trained": {
+            "verified": 288,
+            "total_actions": 1903,
+            "episodes": 288
+          },
+          "untrained": {
+            "verified": 146,
+            "total_actions": 1903,
+            "episodes": 288
+          },
+          "reference": {
+            "verified": 288,
+            "total_actions": 1903,
+            "episodes": 288
+          }
+        },
+        "families": {
+          "evidence-quorum": {
+            "episodes": 72,
+            "trained": 72,
+            "untrained": 33,
+            "reference": 72
+          },
+          "label-redaction": {
+            "episodes": 67,
+            "trained": 67,
+            "untrained": 30,
+            "reference": 67
+          },
+          "retention": {
+            "episodes": 80,
+            "trained": 80,
+            "untrained": 43,
+            "reference": 80
+          },
+          "review-age": {
+            "episodes": 69,
+            "trained": 69,
+            "untrained": 40,
+            "reference": 69
+          }
+        },
+        "trained_vs_untrained": {
+          "wins": 142,
+          "losses": 0,
+          "ties": 146,
+          "difference_pp": 49.31,
+          "bootstrap_95_pp": [
+            43.75,
+            55.56
+          ]
+        }
+      }
+    },
+    {
+      "policy_seed": 109,
+      "training": {
+        "episodes": 2403,
+        "verified_during_training": 2150,
+        "manifest_sha256": "48b38844f677828bef21cb058a245c13fc0282f26cd1d8cee1a034aeeae1953a"
+      },
+      "validation_curve": [
+        {
+          "episodes_seen": 0,
+          "verified": 154,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 32,
+          "verified": 309,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 128,
+          "verified": 309,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 512,
+          "verified": 309,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 1024,
+          "verified": 309,
+          "episodes": 309
+        },
+        {
+          "episodes_seen": 2403,
+          "verified": 309,
+          "episodes": 309
+        }
+      ],
+      "test": {
+        "scorecard_version": 1,
+        "policy_sha256": "173b0dda25c604ac615d74bc38c70582a2c75e752381393afe8466933b3e499c",
+        "configuration": {
+          "start": 0,
+          "count": 3000,
+          "depth": "mixed",
+          "leaves": 1000,
+          "budget": 24,
+          "policy_seed": 109,
+          "epsilon": 0.15
+        },
+        "split": "test",
+        "manifest_sha256": "ebba58767c2d6aa69a725346f3f01891d86d0f06ae8215d49e85e05fc1f6961e",
+        "policies": {
+          "trained": {
+            "verified": 288,
+            "total_actions": 1903,
+            "episodes": 288
+          },
+          "untrained": {
+            "verified": 146,
+            "total_actions": 1903,
+            "episodes": 288
+          },
+          "reference": {
+            "verified": 288,
+            "total_actions": 1903,
+            "episodes": 288
+          }
+        },
+        "families": {
+          "evidence-quorum": {
+            "episodes": 72,
+            "trained": 72,
+            "untrained": 33,
+            "reference": 72
+          },
+          "label-redaction": {
+            "episodes": 67,
+            "trained": 67,
+            "untrained": 30,
+            "reference": 67
+          },
+          "retention": {
+            "episodes": 80,
+            "trained": 80,
+            "untrained": 43,
+            "reference": 80
+          },
+          "review-age": {
+            "episodes": 69,
+            "trained": 69,
+            "untrained": 40,
+            "reference": 69
+          }
+        },
+        "trained_vs_untrained": {
+          "wins": 142,
+          "losses": 0,
+          "ties": 146,
+          "difference_pp": 49.31,
+          "bootstrap_95_pp": [
+            43.75,
+            55.56
+          ]
+        }
+      }
+    }
+  ]
+}

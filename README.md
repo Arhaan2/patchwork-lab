@@ -1,6 +1,6 @@
 # Patchwork Lab
 
-[Open the independent study and episode replay](https://arhaan2.github.io/patchwork-lab/) · [Browse the EvalSim studies](https://arhaan2.github.io/evalsim-site/)
+[Train and test a policy](https://arhaan2.github.io/patchwork-lab/#training) · [Replay a repair](https://arhaan2.github.io/patchwork-lab/#episode) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
 
 Patchwork Lab is an offline environment for training and evaluating defensive code-repair agents. Each episode opens with a failed policy check, its input, the observed output, and the expected output. The agent inspects a generated software ownership tree, finds the Python policy function that governs the affected component, and submits corrected source with the records that justify the edit.
 
@@ -25,6 +25,30 @@ In a local checkout, open `site/index.html` in a browser to inspect the recordin
 ```sh
 patchwork-lab demo --seed 17 --format replay-js > site/replay.js
 ```
+
+## Train and test in the same environment
+
+Training and scoring both run through `RepairEnv.reset` and `step`. A fixed procedure follows the ownership records to the governing module. A contextual bandit learns which of three edits to submit: set the literal to the declared threshold, use an upper bound, or use a lower bound. Its inputs are the public policy family and whether the source threshold matches the contract. The policy gets one proposed edit per episode. A graded success earns +1 and a rejection earns −0.05.
+
+```sh
+patchwork-lab train --policy-seed 17 --output outputs/policy.json
+patchwork-lab evaluate --checkpoint outputs/policy.json --cases --output outputs/test.json
+patchwork-lab rollout --checkpoint outputs/policy.json --seed 72
+```
+
+Training visits the 2,403 training seeds once in manifest order. With probability 0.15 it samples an edit uniformly. Otherwise it chooses the edit with the highest mean observed submission reward for that context. Only the chosen edit receives an update. The validation curve uses 309 separate seeds. The final checkpoint is selected by a fixed training budget. Evaluation freezes the checkpoint and scores the trained policy, its untrained initialization, and the scripted reference on **the same 288 held-out systems**. The untrained policy breaks ties by choosing the first edit, which sets the threshold.
+
+| Frozen policy | Held-out repairs verified |
+| --- | ---: |
+| Untrained | 146 / 288 |
+| Trained | 288 / 288 |
+| Scripted reference | 288 / 288 |
+
+All three training seeds (17, 61, 109) produced those test totals. The trained policy solved 142 additional cases with zero paired losses. The paired difference was 49.31 percentage points, with a 95% bootstrap interval of 43.75 to 55.56 for a fixed policy over these test systems. On held-out seed 72, changing the threshold left the faulty 26-day minimum in place. The learned policy changed it to a maximum and passed all 173 grading checks. These scores measure edit selection within the four generated policy families. Evidence collection follows the same fixed procedure throughout.
+
+The full experiment ran on CPU with CPython 3.12.15 on macOS arm64. To reproduce its scorecards and the browser data from a source checkout, run `python -m patchwork_lab.study --check`. The [measured results](benchmarks/learning-v1.json) include validation curves, per-family test scores, paired outcomes, configuration, and split fingerprints.
+
+The browser workbench uses the first 256 training and 64 test systems from those same splits. It fits a new policy in the browser. Its three possible edit outcomes were recorded by running each edit through fresh Python environment instances. During training the browser reveals the reward for the chosen edit. A downloaded browser checkpoint works with the same `evaluate` and `rollout` commands above.
 
 ## What varies
 
