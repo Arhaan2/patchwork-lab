@@ -69,6 +69,9 @@
   border: 1px solid #aab9ae;
 }
 .scope-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.scope-member-controls { display: none; margin: 0; border: 0; padding: 0 1rem; }
+.scope-member-controls label { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.75rem; cursor: pointer; }
+.scope-member-controls input { accent-color: var(--accent); }
 .scope-case { min-width: 0; padding: clamp(1rem, 2.2vw, 2rem); overflow-wrap: anywhere; }
 .scope-case + .scope-case { background: #f6f8f6; }
 .scope-case h3 { color: var(--secondary); font-weight: 550; font-size: .92rem; }
@@ -111,6 +114,9 @@
   .scope-section { width: calc(100% - 1.5rem); }
   .scope-heading { display: block; }
   .scope-cases { grid-template-columns: minmax(0, 1fr); }
+  [data-view][data-scope="scope-replay"] .scope-member-controls { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  [data-view] .scope-cases[data-member="a"] .scope-case:nth-child(2),
+  [data-view] .scope-cases[data-member="b"] .scope-case:first-child { display: none; }
   .scope-case { padding: .85rem 1rem; }
   .scope-case h4 { margin-top: .2rem; }
   .scope-table { table-layout: fixed; font-size: .92rem; }

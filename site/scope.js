@@ -180,6 +180,13 @@
   const stage = id("scope-stage");
   const previous = id("scope-prev");
   const next = id("scope-next");
+  const members = document.querySelectorAll("input[name=scope-member]");
+  for (const option of members) {
+    option.addEventListener("change", () => {
+      id("scope-cases").dataset.member = option.value;
+      id("scope-cases").scrollTop = 0;
+    });
+  }
   const kindLabels = {report: "Reported failure", inspection: "Evidence inspection", submission: "Repair decision"};
   let current = 0;
   function frameAt(episode, position) {
@@ -189,6 +196,8 @@
   function showRecording(requestSession) {
     const sessionReplay = requestSession && Boolean(frozen);
     cases = sessionReplay ? api.replay(model) : data.replays;
+    members[0].checked = true;
+    id("scope-cases").dataset.member = members[0].value;
     lastStage = Math.max(...cases.map((episode) => episode.frames.length)) - 1;
     const provenance = sessionReplay ? "Your frozen investigator · " + model.episodes + " training episodes" : "Published investigator";
     id("scope-record-note").textContent = provenance + " · Held-out layout " + cases[0].seed +

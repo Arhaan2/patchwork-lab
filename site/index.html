@@ -84,7 +84,12 @@
       </header>
       <div id="scope-reader" class="scope-reader" hidden>
         <div class="scope-reader-bar"><label for="scope-stage">Replay event</label><select id="scope-stage"></select><a class="scope-link" id="scope-alternate" href="#scope-replay" hidden>View published replay</a></div>
-        <div class="scope-cases" id="scope-cases"></div>
+        <fieldset class="scope-member-controls">
+          <legend class="sr-only">Compare systems at this event</legend>
+          <label><input type="radio" name="scope-member" value="a" checked> System A</label>
+          <label><input type="radio" name="scope-member" value="b"> System B</label>
+        </fieldset>
+        <div class="scope-cases" id="scope-cases" data-member="a"></div>
         <div class="transport">
           <button type="button" class="secondary" id="scope-prev">Previous</button>
           <span id="scope-position"></span>
