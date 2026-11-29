@@ -172,8 +172,10 @@
     }
     return note;
   }
-  if (typeof module !== "undefined" && module.exports) module.exports = {frames, compare, lookupNote, contractNote};
-  if (typeof document === "undefined") return;
+  const presentation = {frames, compare, lookupNote, contractNote};
+  if (typeof module !== "undefined" && module.exports) module.exports = presentation;
+  if (typeof window !== "undefined") window.PairedReplay = presentation;
+  if (typeof document === "undefined" || document.documentElement.dataset.study === "scale") return;
 
   const id = (key) => document.getElementById(key);
   const make = (name, text) => {

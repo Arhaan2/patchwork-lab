@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#edf2ef">
-  <meta name="description" content="Follow a repair agent through eight records. See how one consumer’s contract determines whether to fix a shared retention rule or give the export a local override.">
+  <meta name="description" content="Compare two repair agents on 3,000 simulated layouts. Replay the eight records that determine whether a retention failure needs a shared fix or a local override.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Patchwork Lab · An EvalSim study">
   <meta property="og:description" content="Follow an investigator from a failing export to the evidence, policy owner and source edit that repair it.">
@@ -30,13 +30,13 @@
     <section class="study-intro study-only" aria-labelledby="study-title">
       <div class="study-copy">
         <h1 id="study-title">Patchwork Lab</h1>
-        <p>Two investigations follow the same eight records. One consumer needs the shorter retention period. The other must keep the original. See how its contract changes where the agent patches.</p>
-        <a href="consumer.html#training" class="study-action">Train the eight-level investigator</a>
-        <a href="consumer.html#divergence" class="scope-link hero-replay">Watch the patch decision</a>
+        <p>Can the eight-level investigator still repair the right rule among 1,000 endpoints? Compare the original agent with one trained on the new layouts, then follow their decisions on the same held-out pair.</p>
+        <a href="scale.html#study" class="study-action">Compare the two investigators</a>
+        <a href="scale.html#replay" class="scope-link hero-replay">Replay the held-out pair</a>
       </div>
-      <a class="episode-preview" href="consumer.html#divergence">
-        <h2>Where should the patch go? <span aria-hidden="true">↗</span></h2>
-        <img src="consumer-map-preview.webp" width="958" height="618" alt="The target requires 22 days. System A’s consumer needs 67 days, so the investigator chooses a local override. System B’s needs 22, so it fixes the shared rule.">
+      <a class="episode-preview" href="scale.html#replay">
+        <h2>The patch on layout 2500 <span aria-hidden="true">↗</span></h2>
+        <img src="scale-map-preview.webp" width="998" height="817" alt="Both agents trace the same eight records. System A’s 13-day contract permits a shared fix. System B’s 38-day contract requires a local override.">
       </a>
     </section>
     <section id="investigation" class="scope-section" aria-labelledby="investigation-title" tabindex="-1" data-ui>
@@ -103,6 +103,7 @@
         <header class="training-heading">
           <h2 id="training-title">Training lab</h2>
           <p>Train a policy to choose one of three source edits. Freeze its choices and score them on a separate set of systems.</p>
+          <a class="scope-link trace-entry" href="scale.html#study">Compare investigators across 3,000 layouts</a>
           <a class="scope-link trace-entry" href="consumer.html?view=lab#training">Train the eight-level investigator</a>
           <a class="scope-link trace-entry" href="consumer.html?view=lab#divergence">Replay the patch decision</a>
           <a class="scope-link trace-entry" href="profile.html?view=lab#training">Train the seven-level investigator</a>
@@ -160,6 +161,7 @@
             <h2 id="replay-heading">Episode replay</h2>
             <p>Follow the recorded observations, source edit, and regression verdict. Each event exposes its underlying data.</p>
             <a class="scope-link scope-switch" href="#scope-replay">Compare shared and local repairs</a>
+            <a class="scope-link trace-entry" href="scale.html#replay">Replay an investigation at 1,000 endpoints</a>
             <a class="scope-link trace-entry" href="consumer.html?view=replay#divergence">See how the consumer contract changes the patch</a>
             <a class="scope-link trace-entry" href="profile.html?view=replay#divergence">Compare the profile rule and handler default</a>
             <a class="scope-link trace-entry registry-entry" href="registry.html?view=replay#divergence">Replay the handler decision</a>
@@ -200,6 +202,11 @@
       </div>
     </section>
     <article class="study-notes study-only" id="method" aria-label="Study method and reproduction">
+      <section aria-labelledby="consumer-study-title">
+        <h2 id="consumer-study-title">Train the eight-level investigator</h2>
+        <p>Follow a retention rule to the consumer that inherits it. If that consumer needs the shorter period too, the agent can change the shared rule. If it needs the original period, the target needs a local override.</p>
+        <p class="study-links"><a href="consumer.html#training">Train in the original layouts</a><a href="consumer.html#divergence">Watch the patch decision</a></p>
+      </section>
       <section aria-labelledby="profile-method-title">
         <h2 id="profile-method-title">The seven-level investigation</h2>
         <p>The export profile determines whether the agent should open its retention rule or the handler default.</p>

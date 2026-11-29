@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-study="scale">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf2ef">
+  <meta name="description" content="Compare two retention-repair investigators on the same held-out systems and replay their decisions from failure report to patch verdict.">
+  <meta property="og:title" content="Retention repair at scale · Patchwork Lab">
+  <meta property="og:description" content="A paired study of how an eight-level investigator handles wider layouts. Inspect the recorded evidence and the patch each agent chose.">
+  <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/scale.html">
+  <title>Retention repair at scale · Patchwork Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="trace.css">
+  <link rel="stylesheet" href="registry-map.css">
+  <link rel="stylesheet" href="scale.css">
+  <script src="scale-data.js" defer></script>
+  <script src="profile-lookup.js" defer></script>
+  <script src="consumer-contract.js" defer></script>
+  <script src="registry-map.js" defer></script>
+  <script src="revision-ui.js" defer></script>
+  <script src="scale.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#study">Skip to study</a>
+  <header class="masthead">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#replay">Replay</a></nav>
+  </header>
+  <main class="trace-main">
+    <header class="trace-intro" id="study" tabindex="-1">
+      <h1>Retention repair at scale</h1>
+      <p>Two investigators trace the same failing export through eight levels. Can the original agent still choose a safe patch in a layout with a thousand consumer endpoints?</p>
+    </header>
+    <p class="notice" id="scale-fallback">The recorded comparison and replay require JavaScript and the study data. <a href="https://github.com/Arhaan2/patchwork-lab">Read the experiment in the repository</a>.</p>
+    <div id="scale-results" class="scale-grid" hidden>
+      <section class="scale-panel" aria-labelledby="score-title">
+        <div class="scale-heading"><h2 id="score-title">Paired repair results</h2>
+          <label class="scale-select">Split <select id="scale-split"><option value="test">Held-out test</option><option value="validation">Validation</option></select></label></div>
+        <p class="scale-note">A pair counts only when both systems pass. The consumer contract calls for a shared repair in one and a local override in the other.</p>
+        <div id="scale-pairs" class="scale-pairs"></div>
+        <table id="scale-scores"><caption class="sr-only">Investigation, patch and regression counts by agent</caption><thead><tr><th scope="col">Measure</th><th scope="col">Frozen</th><th scope="col">Fresh</th></tr></thead><tbody></tbody></table>
+        <p id="scale-matched" class="scale-note" role="status"></p>
+        <a class="study-action" id="scale-replay-link" href="#replay">Open episode replay</a>
+        <details><summary>First wrong choice by level</summary>
+          <label class="scale-select">Record <select id="scale-stage"></select></label>
+          <p class="scale-note">Counts show first mistakes among episodes that reached this choice on the correct path.</p>
+          <table id="scale-errors"><caption class="sr-only">First mistakes by number of candidate records</caption><thead><tr><th scope="col">Candidates</th><th scope="col">Frozen</th><th scope="col">Fresh</th></tr></thead><tbody></tbody></table>
+        </details>
+      </section>
+      <section class="scale-panel scale-inventory" aria-labelledby="layout-title"><h2 id="layout-title">Layout inventory</h2>
+        <p id="scale-endpoints"></p>
+        <div id="scale-layout-bar" class="scale-layout-bar" aria-hidden="true"></div>
+        <table id="scale-inventory"><caption class="sr-only">Layouts and reachable endpoints by split</caption><thead><tr><th scope="col">Split</th><th scope="col">Layouts</th><th scope="col">Endpoints</th></tr></thead><tbody></tbody></table>
+        <h3>Candidate records per level</h3><p id="scale-width-note"></p><dl class="scale-widths" id="scale-widths"></dl>
+        <h3>Pilot checks</h3><p id="scale-pilot"></p>
+        <details><summary>Training and checkpoints</summary><p id="scale-method"></p><dl id="scale-digests" class="scale-fields"></dl>
+          <a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/scale-v1.json">Full experiment record</a></details>
+      </section>
+    </div>
+    <section id="replay" class="scale-replay" aria-labelledby="replay-heading" tabindex="-1" hidden>
+      <header class="scale-heading"><div><h2 id="replay-heading">Episode replay</h2><p id="scale-selection"></p></div>
+        <a id="scale-permalink" href="#replay">Link to this event</a></header>
+      <div class="scale-panel scale-reader">
+        <div class="scale-filters">
+          <label class="scale-select">Agent <select id="scale-policy"><option value="frozen">Frozen level 8</option><option value="fresh">Freshly trained</option></select></label>
+          <label class="scale-select">Episode <select id="scale-member"><option value="a">System A</option><option value="b">System B</option></select></label>
+          <label class="scale-select scale-event">Event <select id="scale-frame"></select></label>
+        </div>
+        <div id="scale-map"></div>
+        <div class="scale-transport" aria-label="Replay controls"><button type="button" id="scale-back">Previous</button><span id="scale-position" aria-live="polite"></span><button type="button" id="scale-next">Next</button><button type="button" id="scale-play">Play</button></div>
+        <article class="scale-detail" aria-labelledby="scale-event-title">
+          <h3 id="scale-event-title"></h3><p id="scale-event-note"></p>
+          <dl id="scale-evidence" class="scale-fields"></dl>
+          <details id="scale-options"><summary>Candidate records</summary><ul></ul></details>
+          <div id="scale-source" class="scale-code"></div>
+          <details><summary>Recorded event</summary><pre id="scale-raw" tabindex="0"></pre></details>
+        </article>
+      </div>
+    </section>
+    <footer class="scale-footer"><a href="consumer.html">Original level-eight study</a><a href="./">All Patchwork Lab studies</a><a href="https://github.com/Arhaan2/patchwork-lab">Source and experiment record</a></footer>
+  </main>
+</body>
+</html>

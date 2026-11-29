@@ -1,0 +1,15 @@
+{
+  "format": "patchwork-scale-study-v1",
+  "interpreter": "CPython",
+  "python": "3.12.15",
+  "operating_system": "Darwin",
+  "os_release": "25.6.0",
+  "machine": "arm64",
+  "device": "CPU",
+  "dependencies": "Python standard library",
+  "elapsed_seconds": 6.269,
+  "artifact_sha256": {
+    "benchmarks/scale-v1.json": "154192a622a702303ef97e35731b4fed7ea8fb3d0b1a6f391427f618df7227c0",
+    "site/scale-data.js": "404653119a8adaeecd2ec11183e693ec83c2cf74fc99179a0a180ce8b1148c47"
+  }
+}
