@@ -115,10 +115,11 @@
   }
   const ready = api && data?.replay?.members?.length === 2;
   let model, score, ownPair, pair, comparison, own = false, current = 0;
-  let playbackTimer = null;
+  let playbackTimer = null, previewTarget = null;
   const hasMap = registryStudy && ready && window.RegistryMap;
   const replayMap = hasMap && window.RegistryMap.mount(id("registry-map"), seek);
-  const previewMap = hasMap && window.RegistryMap.mount(id("registry-preview"), index => {
+  const previewMap = hasMap && window.RegistryMap.mount(id("registry-preview"), (index, members) => {
+    previewTarget = {index, members};
     location.hash = (score ? "my-replay/" : "replay/") + (index + 1);
   });
 
@@ -397,8 +398,15 @@
       const marked = view === "divergence" || view === "my-divergence";
       show(marked ? comparison.first : Number.isSafeInteger(step) && step > 0 ? step - 1 : 0, false);
     }
-    if (event) id(active).focus({preventScroll: true});
-    if (event && registryStudy && enteringReplay) {
+    const target = enteringReplay && previewTarget && id("registry-map").querySelector(
+      '[data-map-frame="' + previewTarget.index + '"][data-map-members="' + previewTarget.members + '"]'
+    );
+    previewTarget = null;
+    if (target) {
+      target.focus({preventScroll: true});
+      target.scrollIntoView({block: "center", inline: "nearest", behavior: "instant"});
+    } else if (event) id(active).focus({preventScroll: true});
+    if (!target && event && registryStudy && enteringReplay) {
       const top = id("replay").getBoundingClientRect().top + window.scrollY;
       window.scrollTo({top: Math.max(0, top - 8), behavior: "instant"});
     }

@@ -82,7 +82,7 @@
       node.type = 'button';
       node.title = name;
       node.setAttribute('aria-label', name);
-      node.addEventListener('click', () => onSeek(stop.frame));
+      node.addEventListener('click', () => onSeek(stop.frame, stop.members));
     }
     const point = element('span', 'rm-point', members === 'ab' ? '' : members.toUpperCase());
     if (onSeek) point.setAttribute('aria-hidden', 'true');
