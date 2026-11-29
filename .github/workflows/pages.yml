@@ -40,6 +40,7 @@ jobs:
           python -m patchwork_lab.revision_study --check
           python -m patchwork_lab.registry_study --check
           python -m patchwork_lab.profile_study --check
+          python -m patchwork_lab.consumer_study --check
           node --check site/viewer.js
           node --check site/scope.js
           node --check site/trace-ui.js
@@ -47,6 +48,7 @@ jobs:
           node --check site/paired-policy.js
           node --check site/registry-policy.js
           node --check site/profile-policy.js
+          node --check site/consumer-policy.js
           node --test tests/*.test.cjs
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'

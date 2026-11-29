@@ -63,16 +63,20 @@ class Investigator:
         links = record["links"]
         masked = self.mode == "masked_manifest" and record["kind"] == "manifest"
         features = [int(not masked and link["key"] == record["selector"]) for link in links]
+        reverse = self.mode == "wrong_route" and record["kind"] == "manifest"
+        return self.rank("link", features, reverse)
+
+    def rank(self, row, features, reverse=False):
         if self.mode == "reference":
             scores = features
-        elif self.mode == "wrong_route" and record["kind"] == "manifest":
+        elif reverse:
             scores = [1 - feature for feature in features]
         elif self.preference is not None:
             scores = [int(f == self.preference) for f in features]
         else:
-            scores = [mean(self.table["link"][f]) for f in features]
-        index = max(range(len(links)), key=scores.__getitem__)
-        self.decisions.append(("link", features[index]))
+            scores = [mean(self.table[row][f]) for f in features]
+        index = max(range(len(features)), key=scores.__getitem__)
+        self.decisions.append((row, features[index]))
         return index
 
     def choose(self, key, reference):

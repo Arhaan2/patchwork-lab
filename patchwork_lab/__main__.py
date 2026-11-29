@@ -7,8 +7,16 @@ import json
 import sys
 from pathlib import Path
 
-from . import profile_learning, registry_learning, revision_learning, scope_learning, trace_learning
+from . import (
+    consumer_learning,
+    profile_learning,
+    registry_learning,
+    revision_learning,
+    scope_learning,
+    trace_learning,
+)
 from .baseline import run_baseline
+from .consumer_env import ConsumerEnv
 from .corpus import SPLITS, benchmark, json_line, specifications
 from .environment import RepairEnv
 from .experiment import ExperimentConfig, evaluate, fit, load_checkpoint, save_json, unpack
@@ -151,6 +159,13 @@ def cli(argv: list[str] | None = None) -> int:
             profile_learning,
             profile_learning.MEMBERS,
         ),
+        (
+            "consumer",
+            "trace a retention rule to its inheriting consumer and choose the repair scope",
+            ConsumerEnv,
+            consumer_learning,
+            consumer_learning.MEMBERS,
+        ),
     )
     for name, description, environment, learning, members in studies:
         study = sub.add_parser(name, help=description)
@@ -174,7 +189,7 @@ def cli(argv: list[str] | None = None) -> int:
             help="number of layout seeds before the whole-layout split",
         )
         fit_cmd.add_argument("--policy-seed", type=int, default=17)
-        if name in {"trace", "revision", "registry", "profile"}:
+        if name != "scope":
             fit_cmd.add_argument(
                 "--episodes",
                 type=int,
