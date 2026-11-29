@@ -7,12 +7,14 @@ import json
 import sys
 from pathlib import Path
 
-from . import revision_learning, scope_learning, trace_learning
+from . import registry_learning, revision_learning, scope_learning, trace_learning
 from .baseline import run_baseline
 from .corpus import SPLITS, benchmark, json_line, specifications
 from .environment import RepairEnv
 from .experiment import ExperimentConfig, evaluate, fit, load_checkpoint, save_json, unpack
 from .learning import ACTION_LABELS, run_policy
+from .registry_env import MEMBERS as REGISTRY_MEMBERS
+from .registry_env import RegistryEnv
 from .revision_env import MEMBERS as REVISION_MEMBERS
 from .revision_env import RevisionEnv
 from .scope_env import ScopeEnv
@@ -134,6 +136,13 @@ def cli(argv: list[str] | None = None) -> int:
             revision_learning,
             REVISION_MEMBERS,
         ),
+        (
+            "registry",
+            "resolve a handler from the export schema and registry, then repair its policy",
+            RegistryEnv,
+            registry_learning,
+            REGISTRY_MEMBERS,
+        ),
     )
     for name, description, environment, learning, members in studies:
         study = sub.add_parser(name, help=description)
@@ -157,7 +166,7 @@ def cli(argv: list[str] | None = None) -> int:
             help="number of layout seeds before the whole-layout split",
         )
         fit_cmd.add_argument("--policy-seed", type=int, default=17)
-        if name in {"trace", "revision"}:
+        if name in {"trace", "revision", "registry"}:
             fit_cmd.add_argument(
                 "--episodes",
                 type=int,

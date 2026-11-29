@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-study="registry">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf2ef">
+  <meta name="description" content="Train an investigator to resolve a handler from the export schema and registry, then repair a retention failure. Replay both decisions on a held-out pair.">
+  <meta property="og:title" content="The handler registry · Patchwork Lab">
+  <meta property="og:description" content="One registry limit changes which handler serves the same export schema. Compare the agent’s evidence and source choices.">
+  <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/registry.html">
+  <title>The handler registry · Patchwork Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="trace.css">
+  <link rel="stylesheet" href="revision.css">
+  <script src="registry-data.js" defer></script>
+  <script src="paired-policy.js" defer></script>
+  <script src="registry-policy.js" defer></script>
+  <script src="revision-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip" id="jump" href="#training">Skip to training</a>
+  <header class="masthead">
+    <a class="brand" id="home" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <nav class="study-nav" aria-label="Study navigation"><a id="nav-training" href="#training">Training</a><a id="nav-replay" href="#replay">Paired replay</a><a class="full-only" href="https://github.com/Arhaan2/patchwork-lab#resolve-the-handler-at-level-six">Study method</a></nav>
+  </header>
+  <main class="trace-main">
+    <header class="trace-intro"><h1>The handler registry</h1>
+      <p>Two exports use the same schema. One registry limit changes which handler runs. Follow six records to see which source the investigator opens and repairs.</p>
+    </header>
+    <p class="notice" id="fallback">The interactive study needs JavaScript and its episode data. <a href="https://github.com/Arhaan2/patchwork-lab#readme">Read the study and run it locally</a>.</p>
+    <section id="training" class="trace-view" aria-labelledby="training-title" tabindex="-1">
+      <div class="study-grid">
+        <div class="training-panel trace-panel" id="session">
+          <h2 id="training-title">Train the investigator</h2>
+          <p>Train on matched export failures, then freeze the investigator. Test whether it uses the schema and registry to choose a handler and repair the code on unseen layouts.</p>
+          <div id="controls" hidden>
+            <div class="training-fields">
+              <div class="batch-control"><label for="batch">Training batch</label><select id="batch"><option value="1">1 episode</option><option value="16">16 episodes</option><option value="128">128 episodes</option><option value="all" selected>All remaining</option></select></div>
+              <div class="training-actions"><button id="train" class="lab-primary" type="button">Train batch</button><button id="freeze" type="button">Freeze and test</button><button id="reset" class="lab-reset" type="button">Reset</button></div>
+            </div>
+            <div class="training-progress"><span id="count"></span><progress id="progress" aria-labelledby="count"></progress></div>
+            <p id="status" class="session-status" role="status"></p>
+          </div>
+        </div>
+        <aside class="published" aria-labelledby="published-title"><h2 id="published-title">Published investigator</h2><p id="published-metric">Held-out pairs</p>
+          <p>Each pair counts when both investigations cite the active handler and their repairs pass the target and sibling checks.</p>
+          <a href="#divergence">Compare the handler choices</a>
+        </aside>
+      </div>
+      <section id="scorecard" class="trace-panel" aria-labelledby="result-title" hidden>
+        <div class="result-head"><div><h2 id="result-title" tabindex="-1">Your frozen scorecard</h2><p id="result-note"></p></div><a href="#my-replay" class="study-action">Replay my investigator</a></div>
+        <div class="result-grid">
+          <div><h3>Investigation and repair</h3><table id="stages"><caption class="sr-only">Held-out performance by decision</caption><thead><tr><th scope="col">Decision</th><th scope="col">Episodes correct</th></tr></thead><tbody></tbody></table></div>
+          <div><h3>Matched pairs</h3><table id="scores"><caption class="sr-only">Whole pairs repaired on identical layouts</caption><thead><tr><th scope="col">Policy</th><th scope="col">Both repaired</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="export-actions"><button id="save-policy" type="button">Download policy</button><button id="save-score" type="button">Download scorecard</button></div>
+      </section>
+    </section>
+    <section id="replay" class="trace-view" aria-labelledby="replay-title" tabindex="-1" hidden>
+      <header class="replay-head"><div><h2 id="replay-title">Paired episode replay</h2><p id="replay-note"></p></div><div><a id="alternate" href="#my-replay" hidden>View my investigator</a><a href="#training">Training session</a></div></header>
+      <div id="reader" class="trace-reader" hidden>
+        <div class="play-controls"><div><label for="event-picker">Replay event</label><select id="event-picker"></select></div><a id="schema-link" href="#replay" hidden>Export schema</a><a id="jump-difference" href="#divergence">First different choice</a></div>
+        <div class="pair-body">
+          <h3 id="event-title"></h3><p id="event-note"></p>
+          <table id="choice" hidden><caption class="sr-only">Evidence and selected records at this level</caption><thead><tr><th scope="col">Record</th><th scope="col">System A</th><th scope="col">System B</th></tr></thead><tbody></tbody></table>
+          <div id="members" class="pair-members"></div>
+          <details id="raw"><summary>View recorded data</summary><pre id="record"></pre></details>
+        </div>
+        <div class="transport"><button type="button" class="secondary" id="previous">Previous</button><span id="position" aria-live="polite"></span><button type="button" class="primary" id="next">Next event</button></div>
+      </div>
+    </section>
+    <footer><a id="legacy" href="./">Other Patchwork Lab studies</a>
+      <details class="full-only"><summary>Reproduce this study in Python</summary><p>Use your downloaded policy with the same evaluator and replay the paired layout.</p>
+        <pre><code>python3.12 -m patchwork_lab registry evaluate --checkpoint patchwork-registry-policy.json
+python3.12 -m patchwork_lab registry replay --checkpoint patchwork-registry-policy.json --seed <span id="repro-seed"></span></code></pre>
+        <a href="https://github.com/Arhaan2/patchwork-lab">Source and experiment record</a>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>

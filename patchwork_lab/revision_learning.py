@@ -36,8 +36,8 @@ def cases(layouts, split):
     return tuple(episodes)
 
 
-def empty():
-    return {key: [[0, 0], [0, 0]] for key in ROWS}
+def empty(rows=ROWS):
+    return {key: [[0, 0], [0, 0]] for key in rows}
 
 
 def mean(cell):
@@ -91,6 +91,17 @@ class Investigator:
         edit = self.choose("edit:" + source["operation"], int(source["operation"] == "max"))
         return SCOPES[owner], EDITS[edit]
 
+    def describe(self, record, component):
+        return {
+            "selector_name": record["selector_name"],
+            "selector": record["selector"],
+            "candidates": record["links"],
+            "component": component,
+        }
+
+    def diagnostics(self, grade):
+        return {}
+
     def credit(self, reward):
         for key, index in self.decisions:
             cell = self.table[key][index]
@@ -99,13 +110,19 @@ class Investigator:
 
 
 def run(seed, member, table, *, mode="trained", rng=None, episodes=0, trace=False):
-    if mode not in MODES:
+    check_mode(seed, mode, rng, MODES)
+    return rollout(RevisionEnv(), Investigator(table, mode, rng, episodes), seed, member, trace)
+
+
+def check_mode(seed, mode, rng, modes):
+    if mode not in modes:
         raise ValueError("unknown investigator mode")
     if rng and (mode != "trained" or next(specifications(start=seed, count=1))["split"] != "train"):
         raise ValueError("policy updates require a training layout")
-    env = RevisionEnv()
+
+
+def rollout(env, policy, seed, member, trace):
     initial, _ = env.reset(seed, member=member)
-    policy = Investigator(table, mode, rng, episodes)
     report = record = initial["data"]
     binding = None
     evidence, transitions = [], []
@@ -126,10 +143,7 @@ def run(seed, member, table, *, mode="trained", rng=None, episodes=0, trace=Fals
                     info=info,
                     decision={
                         "level": len(evidence),
-                        "selector_name": record["selector_name"],
-                        "selector": record["selector"],
-                        "candidates": record["links"],
-                        "component": component,
+                        **policy.describe(record, component),
                     },
                 )
             )
@@ -145,7 +159,7 @@ def run(seed, member, table, *, mode="trained", rng=None, episodes=0, trace=Fals
     }
     obs, reward, terminated, truncated, info = env.step(action)
     grade = obs["data"]
-    if rng:
+    if policy.rng:
         policy.credit(round(reward))
     # Evaluation labels are computed after decisions have been committed.
     repair_class = "-".join(
@@ -167,6 +181,7 @@ def run(seed, member, table, *, mode="trained", rng=None, episodes=0, trace=Fals
         repair_class=repair_class,
         first_choice_correct=grade["first_choice_correct"],
         sibling_regressions=grade["sibling_regressions"],
+        **policy.diagnostics(grade),
     )
     if trace:
         transitions.append(
@@ -184,11 +199,11 @@ def run(seed, member, table, *, mode="trained", rng=None, episodes=0, trace=Fals
     return result
 
 
-def config(policy_seed, layouts):
+def config(policy_seed, layouts, *, budget=BUDGET):
     return dict(
         layouts=layouts,
         policy_seed=policy_seed,
-        budget=BUDGET,
+        budget=budget,
         warmup=WARMUP,
         epsilon=EPSILON,
         train_episodes=len(cases(layouts, "train")),
@@ -197,6 +212,11 @@ def config(policy_seed, layouts):
 
 
 def fit(*, policy_seed=17, layouts=DEFAULT_LAYOUTS, episodes=None):
+    return train_pairs(run, FORMAT, ROWS, config(policy_seed, layouts), episodes)
+
+
+def train_pairs(roll, checkpoint_format, rows, settings, episodes):
+    layouts = settings["layouts"]
     training = cases(layouts, "train")
     if not training or not cases(layouts, "test"):
         raise ValueError("a training and a test layout are required")
@@ -204,22 +224,28 @@ def fit(*, policy_seed=17, layouts=DEFAULT_LAYOUTS, episodes=None):
         episodes = len(training)
     if type(episodes) is not int or not 0 <= episodes <= len(training):
         raise ValueError("episodes must select a prefix of the training split")
-    table, rng = empty(), PolicyRng(policy_seed)
+    table, rng = empty(rows), PolicyRng(settings["policy_seed"])
     for seen, (seed, member) in enumerate(training[:episodes]):
-        run(seed, member, table, rng=rng, episodes=seen)
+        roll(seed, member, table, rng=rng, episodes=seen)
     return dict(
-        format=FORMAT,
-        config=config(policy_seed, layouts),
+        format=checkpoint_format,
+        config=settings,
         training=dict(episodes=episodes, layouts=(episodes + 1) // 2, split="train"),
         policy=table,
     )
 
 
 def validate(model):
+    validate_pairs(model, FORMAT, config, ROWS, {"link": 5, "owner": 1, "edit": 1})
+
+
+def validate_pairs(model, checkpoint_format, settings, rows, decisions_per_episode):
     try:
         cfg, training, policy = model["config"], model["training"], model["policy"]
         PolicyRng(cfg["policy_seed"])
-        if model["format"] != FORMAT or cfg != config(cfg["policy_seed"], cfg["layouts"]):
+        if model["format"] != checkpoint_format or cfg != settings(
+            cfg["policy_seed"], cfg["layouts"]
+        ):
             raise ValueError("incompatible revision checkpoint")
         seen = training["episodes"]
         if (
@@ -228,10 +254,10 @@ def validate(model):
             or training != {"episodes": seen, "layouts": (seen + 1) // 2, "split": "train"}
         ):
             raise ValueError("invalid training prefix")
-        if set(policy) != set(ROWS):
+        if set(policy) != set(rows):
             raise ValueError("invalid policy rows")
         totals = Counter()
-        for key in ROWS:
+        for key in rows:
             row = policy[key]
             if not isinstance(row, list) or len(row) != 2:
                 raise ValueError("invalid policy row")
@@ -246,13 +272,13 @@ def validate(model):
                 if count < 0 or abs(reward) > count or (count + reward) % 2:
                     raise ValueError("invalid policy credit")
                 totals[key.split(":")[0]] += count
-        if totals != {"link": seen * 5, "owner": seen, "edit": seen}:
+        if totals != {key: seen * n for key, n in decisions_per_episode.items()}:
             raise ValueError("invalid decision counts")
     except (TypeError, KeyError, AttributeError) as exc:
         raise ValueError("invalid revision checkpoint") from exc
 
 
-def summarize(results):
+def summarize(results, levels=5):
     pairs = list(batched(results, 2))
     if any(
         len(pair) != 2
@@ -279,7 +305,9 @@ def summarize(results):
             for k in ("route_correct", "owner_correct", "edit_correct", "sibling_regressions")
         },
         patch_correct=sum(r["owner_correct"] and r["edit_correct"] for r in results),
-        first_choice_correct=[sum(r["first_choice_correct"][i] for r in results) for i in range(5)],
+        first_choice_correct=[
+            sum(r["first_choice_correct"][i] for r in results) for i in range(levels)
+        ],
         per_class=classes,
         per_member=members,
     )
@@ -287,6 +315,10 @@ def summarize(results):
 
 def evaluate(model, *, include_cases=False, split="test"):
     validate(model)
+    return score_pairs(model, split, include_cases, MODES, ROWS, run, summarize, layout_signature)
+
+
+def score_pairs(model, split, include_cases, modes, rows, rollout_case, summarize_cases, signature):
     if split not in ("test", "validation"):
         raise ValueError("frozen scoring requires validation or test layouts")
     episodes = cases(model["config"]["layouts"], split)
@@ -297,13 +329,13 @@ def evaluate(model, *, include_cases=False, split="test"):
         manifest_sha256=hashlib.sha256(json_line(episodes).encode()).hexdigest(),
         policy_seed=model["config"]["policy_seed"],
         training_episodes=model["training"]["episodes"],
-        layout_signatures=sorted(set(tuple(layout_signature(s)) for s, _ in episodes)),
+        layout_signatures=sorted(set(tuple(signature(s)) for s, _ in episodes)),
         policies={},
     )
-    for mode in MODES:
-        table = empty() if mode == "untrained" else model["policy"]
-        outcomes = [run(s, m, table, mode=mode) for s, m in episodes]
-        result["policies"][mode] = summarize(outcomes)
+    for mode in modes:
+        table = empty(rows) if mode == "untrained" else model["policy"]
+        outcomes = [rollout_case(s, m, table, mode=mode) for s, m in episodes]
+        result["policies"][mode] = summarize_cases(outcomes)
         if include_cases:
             result.setdefault("cases", {})[mode] = outcomes
     result["summary"] = result["policies"]["trained"]
