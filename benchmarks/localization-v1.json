@@ -1,0 +1,1944 @@
+{
+  "format": "patchwork-localization-study-v1",
+  "generator_version": "patchwork-localization-1",
+  "config": {
+    "test_layouts": 64,
+    "test_seed_range": [
+      4000,
+      4063
+    ],
+    "training_seed_range": [
+      5000,
+      5063
+    ],
+    "exports_per_layout": 1000,
+    "group_budget": 10,
+    "repair_budget": 10,
+    "members": [
+      "a",
+      "b"
+    ],
+    "selection_order": "Ascending seed, frozen then fresh, A then B. First test pair if all pass."
+  },
+  "locator": {
+    "format": "patchwork-locator-policy-v1",
+    "policy": {
+      "pass": "complement",
+      "fail": "tested"
+    },
+    "trials": [
+      {
+        "policy": {
+          "pass": "tested",
+          "fail": "tested"
+        },
+        "terminal_reward": -64.0,
+        "episodes": 64
+      },
+      {
+        "policy": {
+          "pass": "tested",
+          "fail": "complement"
+        },
+        "terminal_reward": -64.0,
+        "episodes": 64
+      },
+      {
+        "policy": {
+          "pass": "complement",
+          "fail": "tested"
+        },
+        "terminal_reward": 64.0,
+        "episodes": 64
+      },
+      {
+        "policy": {
+          "pass": "complement",
+          "fail": "complement"
+        },
+        "terminal_reward": -64.0,
+        "episodes": 64
+      }
+    ],
+    "training": {
+      "layouts": 64,
+      "episodes": 256,
+      "first_seed": 5000,
+      "last_seed": 5063,
+      "manifest_sha256": "e1098ceea87e90f485f3d419476efc27969a7471d69a92442fc1af0c70112327"
+    },
+    "checkpoint_sha256": "11351495a2c7f20e6452cc637a95a10189c1cd3c195a4013813367dd80f68d5d"
+  },
+  "agents": {
+    "frozen": {
+      "label": "Frozen level eight",
+      "checkpoint_sha256": "5504b5322bd444b1b64e1c9f29f1fedca91776312eafa4a19281c2d68b470e55",
+      "training_layouts": 801,
+      "training_episodes": 1602
+    },
+    "fresh": {
+      "label": "Scale-trained",
+      "checkpoint_sha256": "7e6d9a239253197ff46fbb09f5a505b321347a251d7eab6d55e720db71f41836",
+      "training_layouts": 2000,
+      "training_episodes": 4000
+    }
+  },
+  "scores": {
+    "layouts": 64,
+    "episodes": 128,
+    "located_layouts": 64,
+    "manifest_sha256": "cb7b81497abddcf225d28bbdfc74f9f236e8bc5e52220ecbe878a90049d32088",
+    "group_checks_histogram": {
+      "9": 4,
+      "10": 60
+    },
+    "policies": {
+      "frozen": {
+        "episodes": 128,
+        "localized_episodes": 128,
+        "repair_success_given_localized": 128,
+        "end_to_end_repairs": 128,
+        "both_repaired": 64,
+        "known_export_repairs": 128,
+        "known_export_pairs": 64,
+        "sibling_regressions": 0,
+        "behavioral_checks": 3515,
+        "failed_checks": 0,
+        "consumers_checked": 376,
+        "correct_route": 128,
+        "correct_scope": 128,
+        "correct_edit": 128
+      },
+      "fresh": {
+        "episodes": 128,
+        "localized_episodes": 128,
+        "repair_success_given_localized": 128,
+        "end_to_end_repairs": 128,
+        "both_repaired": 64,
+        "known_export_repairs": 128,
+        "known_export_pairs": 64,
+        "sibling_regressions": 0,
+        "behavioral_checks": 3515,
+        "failed_checks": 0,
+        "consumers_checked": 376,
+        "correct_route": 128,
+        "correct_scope": 128,
+        "correct_edit": 128
+      }
+    },
+    "head_to_head": {
+      "both": 64,
+      "frozen_only": 0,
+      "fresh_only": 0,
+      "neither": 0
+    },
+    "first_failure": null,
+    "cases": [
+      {
+        "seed": 4000,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "7b9046ab09692f5ec9b84a1aa4d152b800e3dbb4e7a1af98b7b9958fb3f3c27e",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4001,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "e1a428b719f63d03f59cb0f5623168583467d9c2fba49cd49f79edd544d0773d",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4002,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "49ac6d6a0a452fbaf0ef3129747153e46826ad2f83cb10d90a984cb9b5909571",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4003,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "073d29358dee55bc22ca7b8eeb987752effdc98b05b80adf120bc660f1be4f6d",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4004,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "e183af99bb932eb5c0e0b8cbd9a6b28fd26ee478f18e21754f6d6b51d831f907",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4005,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "063256c19eeaf29d74dba6da03df9fdc2715ce5901b79d6c77247a991f7af4b2",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4006,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "4f1ef49e65235eaaec2d93bbbd2f0b7af8a810f68930f60107ac95276b0c5b13",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4007,
+        "located": true,
+        "checks": 9,
+        "locator_trace_sha256": "4d921d3c5311aea8c72521436817ff1d6e135852207c86a2e8d49d5b3de8dd6d",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4008,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "4e0ec821d04c18a1b55166553b7c6972c88b0f2a72f88ece5048471f3f2d7a5b",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4009,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "dbbf3cfef4aea84b6d392c6fc7e9a012a3c79a8e223e39a6becbf99164dffed2",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4010,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "def78d2cab2b8002f5e1402f6b90579d67f6cdb803dcf0e4b3f487767ce5a718",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4011,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "cff5e904b84eca3988ef265b0a3eafd8ca1dd8fb3f06759101d518e575c015b1",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4012,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "304a263168c13e6d6e3db369ae7d3a3d6ce06363018e6e0440aec977c6bc7fb5",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4013,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "f36f73027d04570008b8de4c3ed8e21febe55421054c9fe46090801225b232e7",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4014,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "d3a86a62322ce8d618c3ab8562438ff4dd3f42ecbb0ba0f5ecd52c72c71d9c4c",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4015,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "c2a13a2978eaf0ccb3c64b10dfa453fc558a322808fe7ee798b678d1845fba6f",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4016,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "2481b03f78d4148533d57a79287436380bad40033f86b7948398e39968b8e7b5",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4017,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "52d5b86f0b74191d792bae4980a709ececf84146db2ca32ce49963a826251c40",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4018,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "0e996cbaff42bbb9bdedb3083ff6a8d03bfdfcf2a35c34bfa8093163d0b57ac9",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4019,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "b41f54f1f4a16f81e01101d6940d4ae7b2d0155a5ff2b49d970d7b21a00a4f38",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4020,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "b37c3028082d305ff81674c7fc9f0f68e7f88333838c4e7758428e6c46907ac9",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4021,
+        "located": true,
+        "checks": 9,
+        "locator_trace_sha256": "e7ac6871380b2a96a287005de29529d026e9ce5b44fe4547dbf7b9a14e817c45",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4022,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "e78d3392751cff08c38d07f5b4725ce8424f2166007e4f6e7e00bed296f1ea3d",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4023,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "dc3d479adc2a27432997ae4ce3c102d6fbb713c5342bbbf49e424ec153e298b9",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4024,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "953ddcf0275dda3e8bee189b8a464ac75baad66c87a27adaadbf76db24a0ceb3",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4025,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "299315592abd69781bae8b237807f2f545d03ef2d36c13a5bdd9f94f193ca6fb",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4026,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "06f39dad81bfaa04fc7f64d39656ed25c00eac552ce45444c1fac553a2df3e5f",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4027,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "edde50893b0862d447de2a1083b235d00994c0e9632c0ee19a581db6232dd6ed",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4028,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "545efbd5532fe68dd232f78074df0d2786f66ede57c047193e394d00e468fe86",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4029,
+        "located": true,
+        "checks": 9,
+        "locator_trace_sha256": "d90ed03c7d6aec08a77c1ab055ec7335fffb6405fb889f69f6bc425475e9a1ac",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4030,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "7cb0e57290f7d66e4443570dd45c7637c864c5689802cd975428682c7915a57f",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4031,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "804120ead9e63e21c700625a2f01b77585a6e7e39d4f99331d7063e544b799de",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4032,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "8d10f20e964a0e2b599ab3b5fa65494840fd123615d48ebe0746703a89b70da2",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4033,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "a5a618d4b59d4d0c7f352065d31766c5d427b6ce4469751fef659cbb3164e74f",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4034,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "47ec05f6ee993e5c1b48990bc3b7ed204ba06585d1673d30ee28c911e1811715",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4035,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "0b8b17ffff9017b595dd16ab7e5834daea7a1d7f0b70131d25b1a9aecd91beb2",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4036,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "01139f271aa28505251a5021a1b62861d4ce562937f42c0dcddc0c8e1e35c244",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4037,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "3efbe7da9a31517eb506e59c2f638f04db919e965408bb853612882e6a9b2539",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4038,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "c1a738b174254db577d73d4b1ea90c68a1cac443f1f3277270a7c3b4aa0b33f0",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4039,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "b0d79a5f80ba88ee04a6fba17cb212439772f25e4d3eb6eb98105ac1b8f10c43",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4040,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "e0b2bee0f3b23ea6dea04f8c25fd263a8d120837e7bce39f3380f4b009c2bc9a",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4041,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "d00dcae9fea93c8074ce86725b49739650a681b50a68ee074da7fccd4f5d28be",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4042,
+        "located": true,
+        "checks": 9,
+        "locator_trace_sha256": "02ede08596f0de3952db8c9d167a672acc23074f689e0a35432e68fc7a1fbb2d",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4043,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "0c41dc293eaee359aa8377fce0333e8290c0880c6f5033480c706a0bc1ef3c12",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4044,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "1e084bd59c61a308b7f09a9c6d9ef1eca167f15c3d0569c6338e13e31f85eb2d",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4045,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "e205f09dbf8e11cc8a3f9e4751ae3f38bfffd105cd6f1698877cb62ba351d5f4",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4046,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "27a55dad9bf1bf3934a4eb7ed4b74c1b40fff107434965750875211492d33e20",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4047,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "c5326d428edac1d3762c73e0406710c3968dc2f93ce9c5553635ca7f7947ddc0",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4048,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "90f0fbe1b9849950cdea71ce1d2251979ba474c4eb4e54df28d60b540ecc805c",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4049,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "a9180bae1ed7885dccd6a264b2dc56cafc176fa190ab6b93f39a359f13ca0dea",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4050,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "af34c0f44df16b0019e100af2760de44ead323b16f14c5885447bfbfb45cdcec",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4051,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "c08ea2d9884b467cee31ca14341816c69cf495d8bdd14b61537c3cdb7ea74a32",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4052,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "1688066ba024a7bc6caa637f4983bc563a28aeefc576d233faa52123bb2f6963",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4053,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "42c81aa45ef43cfbbfa0a78f043072c6eefc0a4e970f4d9d41d0456c6f592997",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4054,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "5d399799accff9783695af9513af678ccf3f1c62b9a3f619285dcf4972cc68dd",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4055,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "9d2e673c4be4697378c9b43247b97e0b00158694bd66797cd8014e5bfc60cc75",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4056,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "f8e8ab446078749f68614654d74489db6383a427ce2395455480c8514971c16e",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4057,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "85c7caae9f1db5c5f1ba529fb64c6a068c2a4e67376822a34d258499e7589eb2",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4058,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "7d680c0806e97cd8111b5a7e5433ad3dbf7d2236d1567378d40015869915c849",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4059,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "cb019b493a139e60c8f94af635cb19e5a3d35955ddc5e03d56fc21d2d667a2f4",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4060,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "25ff78338aa5d084ef51fce8e91cf54c90b87760e32abfbe4040368dab2fc41d",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4061,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "c4afe318bb1882216eacc34693d76322fd27569ca072eef5abab9f0206b0c2b8",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4062,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "f32ba420983de1fa7c0578f372901ab1ae8b9005453c3fa3a7dbf273b77cdb18",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "seed": 4063,
+        "located": true,
+        "checks": 10,
+        "locator_trace_sha256": "aff5fc085701e5392c59f34a7a2db4a46054eadd09859efd62c223e5df4c8607",
+        "agents": {
+          "frozen": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          },
+          "fresh": {
+            "end_to_end": [
+              true,
+              true
+            ],
+            "known_export": [
+              true,
+              true
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "replay_selection": {
+    "seed": 4000,
+    "selection": "first_success",
+    "first_failure": null
+  },
+  "first_training_failure": {
+    "seed": 5000,
+    "member": "a",
+    "agent": "locator",
+    "phase": "localization",
+    "reason": "selected a healthy export",
+    "check": 1
+  }
+}

@@ -125,8 +125,10 @@ def check_mode(seed, mode, rng, modes):
         raise ValueError("policy updates require a training layout")
 
 
-def rollout(env, policy, seed, member, trace):
-    initial, _ = env.reset(seed, member=member)
+def rollout(env, policy, seed, member, trace, *, initial=None):
+    """Run a repair from reset or continue from an existing episode's opening report."""
+    if initial is None:
+        initial, _ = env.reset(seed, member=member)
     report = record = initial["data"]
     binding = None
     evidence, transitions = [], []

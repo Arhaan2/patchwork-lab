@@ -21,6 +21,7 @@ from .corpus import SPLITS, benchmark, json_line, specifications
 from .environment import RepairEnv
 from .experiment import ExperimentConfig, evaluate, fit, load_checkpoint, save_json, unpack
 from .learning import ACTION_LABELS, run_policy
+from .localization_env import LocalizationEnv
 from .profile_env import ProfileEnv
 from .registry_env import MEMBERS as REGISTRY_MEMBERS
 from .registry_env import RegistryEnv
@@ -88,7 +89,9 @@ def replay(trace: dict) -> dict:
 
 
 def session(
-    env: RepairEnv | ScopeEnv | TraceEnv | RevisionEnv, seed: int, **reset_options: str
+    env: RepairEnv | ScopeEnv | TraceEnv | RevisionEnv | LocalizationEnv,
+    seed: int,
+    **reset_options: str,
 ) -> int:
     """A single episode over stdin/stdout. Flush each response for pipe clients."""
     observation, info = env.reset(seed=seed, **reset_options)
@@ -174,6 +177,13 @@ def cli(argv: list[str] | None = None) -> int:
             consumer_learning,
             consumer_learning.MEMBERS,
         ),
+        (
+            "localization",
+            "locate the failing export with group checks, then investigate and repair it",
+            LocalizationEnv,
+            consumer_learning,
+            consumer_learning.MEMBERS,
+        ),
     )
     for name, description, environment, learning, members in studies:
         study = sub.add_parser(name, help=description)
@@ -187,8 +197,8 @@ def cli(argv: list[str] | None = None) -> int:
             required=True,
             help="select the simulated case (the report alone is sent to the agent)",
         )
-        if name == "scale":
-            # The matched-checkpoint experiment has its own pilot and split protocol.
+        if name in ("scale", "localization"):
+            # These studies run matched-checkpoint experiments through their study modules.
             continue
         fit_cmd = commands.add_parser(
             "train", help="learn inspection and repair choices from rewards"

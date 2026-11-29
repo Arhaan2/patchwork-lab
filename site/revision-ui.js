@@ -175,7 +175,7 @@
   const presentation = {frames, compare, lookupNote, contractNote};
   if (typeof module !== "undefined" && module.exports) module.exports = presentation;
   if (typeof window !== "undefined") window.PairedReplay = presentation;
-  if (typeof document === "undefined" || document.documentElement.dataset.study === "scale") return;
+  if (typeof document === "undefined" || ["scale", "localization"].includes(document.documentElement.dataset.study)) return;
 
   const id = (key) => document.getElementById(key);
   const make = (name, text) => {
