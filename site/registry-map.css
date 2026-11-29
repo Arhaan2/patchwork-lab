@@ -89,6 +89,15 @@
   .rm-ranges { padding: .45rem; }
   .rm-range { gap: .35rem; grid-template-columns: max-content minmax(0, 1fr) max-content; }
 }
+@container (max-width: 16rem) {
+  .rm-range {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .35rem;
+    padding-block: .3rem .55rem;
+  }
+  .rm-range-label { grid-column: 2; grid-row: 1; }
+  .rm-track { grid-column: 1 / -1; grid-row: 2; }
+}
 @media (prefers-reduced-motion: reduce) {
   .registry-map button.rm-station:active .rm-point { transform: none; }
 }
