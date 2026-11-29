@@ -12,9 +12,11 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="trace.css">
   <link rel="stylesheet" href="revision.css">
+  <link rel="stylesheet" href="registry-map.css">
   <script src="registry-data.js" defer></script>
   <script src="paired-policy.js" defer></script>
   <script src="registry-policy.js" defer></script>
+  <script src="registry-map.js" defer></script>
   <script src="revision-ui.js" defer></script>
 </head>
 <body>
@@ -42,9 +44,10 @@
             <p id="status" class="session-status" role="status"></p>
           </div>
         </div>
-        <aside class="published" aria-labelledby="published-title"><h2 id="published-title">Published investigator</h2><p id="published-metric">Held-out pairs</p>
-          <p>Each pair counts when both investigations cite the active handler and their repairs pass the target and sibling checks.</p>
-          <a href="#divergence">Compare the handler choices</a>
+        <aside class="registry-preview-panel" aria-labelledby="published-title"><h2 id="published-title">Published replay</h2>
+          <p id="published-metric">Held-out pairs</p>
+          <div id="registry-preview"></div>
+          <a id="preview-link" href="#divergence">Open the handler decision</a>
         </aside>
       </div>
       <section id="scorecard" class="trace-panel" aria-labelledby="result-title" hidden>
@@ -60,13 +63,25 @@
       <header class="replay-head"><div><h2 id="replay-title">Paired episode replay</h2><p id="replay-note"></p></div><div><a id="alternate" href="#my-replay" hidden>View my investigator</a><a href="#training">Training session</a></div></header>
       <div id="reader" class="trace-reader" hidden>
         <div class="play-controls"><div><label for="event-picker">Replay event</label><select id="event-picker"></select></div><a id="schema-link" href="#replay" hidden>Export schema</a><a id="jump-difference" href="#divergence">First different choice</a></div>
+        <section id="visual-replay" aria-labelledby="map-heading" hidden>
+          <h3 id="map-heading">Investigation map</h3>
+          <div id="registry-map"></div>
+        </section>
+        <div class="transport registry-transport">
+          <button type="button" class="primary" id="map-play" hidden>Play</button>
+          <label id="speed-control" hidden>Speed
+            <select id="map-speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+          </label>
+          <button type="button" class="secondary" id="previous">Previous</button>
+          <span id="position" aria-live="polite"></span>
+          <button type="button" class="secondary" id="next">Next event</button>
+        </div>
         <div class="pair-body">
           <h3 id="event-title"></h3><p id="event-note"></p>
           <table id="choice" hidden><caption class="sr-only">Evidence and selected records at this level</caption><thead><tr><th scope="col">Record</th><th scope="col">System A</th><th scope="col">System B</th></tr></thead><tbody></tbody></table>
           <div id="members" class="pair-members"></div>
           <details id="raw"><summary>View recorded data</summary><pre id="record"></pre></details>
         </div>
-        <div class="transport"><button type="button" class="secondary" id="previous">Previous</button><span id="position" aria-live="polite"></span><button type="button" class="primary" id="next">Next event</button></div>
       </div>
     </section>
     <footer><a id="legacy" href="./">Other Patchwork Lab studies</a>

@@ -42,6 +42,11 @@ a { color: inherit; }
 .study-action { display: inline-flex; align-items: center; min-height: 2.8rem; padding: .55rem 1.1rem; border-radius: .4rem; color: #fff; background: var(--accent); font-weight: 550; text-decoration: none; }
 .study-action:hover { background: #104d40; }
 .study-action:active { transform: translateY(1px); }
+.episode-preview { display: block; min-width: 0; padding: clamp(.85rem, 1.5vw, 1.3rem); border-radius: .7rem; background: white; color: var(--ink); text-decoration: none; }
+.episode-preview h2 { display: flex; justify-content: space-between; gap: .6rem; align-items: center; margin: 0 0 .7rem; font-size: clamp(1.15rem, 1.65vw, 1.5rem); line-height: 1.2; letter-spacing: -.035em; }
+.episode-preview h2 span { color: var(--accent); }
+.episode-preview:hover h2, .episode-preview:focus-visible h2 { color: var(--accent); text-decoration: underline; text-underline-offset: .16em; }
+.episode-preview img { display: block; width: 100%; height: auto; border-radius: .35rem; }
 .distribution { margin: 0; padding: clamp(1.3rem, 2.8vw, 2.3rem); color: #fff; background: #203e32; border-radius: .7rem; }
 .distribution h2, .study-notes h2 { font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1.2; letter-spacing: -.04em; }
 .distribution figcaption p { margin-top: .4rem; color: #dbe7df; font-size: .98rem; }

@@ -1,0 +1,108 @@
+/* Stations are HTML controls. The connecting lines follow their measured positions. */
+.registry-map {
+  --rm-ab: #256858;
+  --rm-a: #197361;
+  --rm-b: #35699a;
+  --rm-pending: #a5b6af;
+  --rm-paper: #f3f7f3;
+  container-type: inline-size;
+  min-width: 0;
+  color: #183d32;
+  font-variant-numeric: tabular-nums;
+  background: var(--rm-paper);
+  border-radius: .55rem;
+  overflow: clip;
+}
+.registry-map .rm-board {
+  --folded: 0;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(2.65rem, auto));
+  position: relative;
+  isolation: isolate;
+  padding: .9rem .45rem .45rem;
+}
+.rm-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+.registry-map .rm-station {
+  --ink: var(--rm-ab);
+  grid-column: var(--wide-column);
+  grid-row: 1 / span var(--lane-span);
+  place-self: center;
+  max-width: 100%; min-width: min(100%, 2.75rem); min-height: 2.75rem;
+  display: flex; flex-direction: column; justify-content: flex-start; align-items: center;
+  margin: 0; padding: .16rem .12rem .12rem;
+  border: 0; border-radius: .3rem; outline-offset: .1rem;
+  color: var(--ink); background: transparent; font: inherit; line-height: 1.15; text-align: center;
+}
+.registry-map .rm-station[data-map-members="a"] { --ink: var(--rm-a); }
+.registry-map .rm-station[data-map-members="b"] { --ink: var(--rm-b); grid-row-start: 2; }
+.registry-map .rm-station[data-reached="false"] { --ink: #54685e; }
+.registry-map .rm-point {
+  display: grid; place-content: center; flex-shrink: 0;
+  width: 1.35rem; height: 1.35rem; border: 2px solid var(--ink); border-radius: 50%;
+  color: white; background: var(--ink); font-size: .71rem; font-weight: 700;
+}
+.registry-map .rm-station[data-map-members="ab"] .rm-point {
+  width: 1.05rem; height: 1.05rem; margin-block: .15rem;
+}
+.registry-map .rm-station[data-reached="false"] .rm-point { background: var(--rm-paper); color: var(--ink); border-color: var(--rm-pending); }
+.registry-map .rm-station[aria-current="step"] .rm-point { outline: 2px solid var(--ink); outline-offset: 2px; }
+.registry-map .rm-label {
+  max-width: 100%; margin-top: .37rem; padding-inline: .14rem; border-radius: .2rem;
+  background: var(--rm-paper); font-size: .86rem; font-weight: 600; overflow-wrap: anywhere;
+}
+.registry-map .rm-station[data-reached="false"] .rm-label { font-weight: 450; }
+.registry-map button.rm-station { cursor: pointer; }
+.registry-map button.rm-station:focus-visible { outline: 2px solid var(--rm-ab); }
+.registry-map button.rm-station:hover .rm-label { text-decoration: underline; text-underline-offset: .15em; }
+.registry-map button.rm-station:active .rm-point { transform: scale(.92); }
+.rm-detail { padding: 0 .9rem .9rem; }
+.rm-detail[hidden] { display: none; }
+.rm-ranges { padding: .65rem .8rem; border-radius: .4rem; background: white; }
+.rm-range { display: grid; grid-template-columns: max-content minmax(0, 1fr) 4.2em; gap: .65rem; align-items: center; min-height: 1.65rem; }
+.rm-range[data-range-member="a"] { --color: var(--rm-a); }
+.rm-range[data-range-member="b"] { --color: var(--rm-b); }
+.rm-system, .rm-range-label { font-size: .84rem; font-weight: 600; }
+.rm-range-label { text-align: end; white-space: nowrap; }
+.rm-track { display: block; position: relative; height: .2rem; background: #e1e9e3; }
+.rm-interval { position: absolute; left: var(--start); right: calc(100% - var(--end)); top: 50%; transform: translateY(-50%); min-width: 3px; height: .5rem; border-radius: .12rem; background: var(--color); }
+.rm-pin { position: absolute; top: 50%; left: var(--schema); transform: translate(-50%, -50%); height: 1.12rem; width: .2rem; border-inline: 1px solid white; box-sizing: content-box; background: #193c30; }
+.rm-key { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .36rem; margin-bottom: .3rem; font-size: .82rem; color: #365748; }
+.rm-key-range { width: 1.05rem; height: .35rem; background: #779b89; border-radius: .08rem; }
+.rm-key-pin { margin-left: .55rem; width: .17rem; height: .7rem; background: #193c30; }
+@container (max-width: 47rem) {
+  .registry-map .rm-board {
+    --folded: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(1.37rem, auto));
+    padding: .65rem .85rem .3rem;
+    row-gap: .12rem;
+  }
+  .registry-map .rm-station,
+  .registry-map .rm-station[data-map-members="b"] {
+    grid-column: var(--narrow-column);
+    grid-row: var(--narrow-row) / span var(--lane-span);
+  }
+}
+@container (max-width: 19rem) {
+  .rm-detail { padding: 0 .4rem .45rem; }
+  .rm-ranges { padding: .45rem; }
+  .rm-range { gap: .35rem; grid-template-columns: max-content minmax(0, 1fr) max-content; }
+}
+@container (max-width: 16rem) {
+  .rm-range {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .35rem;
+    padding-block: .3rem .55rem;
+  }
+  .rm-range-label { grid-column: 2; grid-row: 1; }
+  .rm-track { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .registry-map button.rm-station:active .rm-point { transform: none; }
+}
+@media (forced-colors: active) {
+  .registry-map { --rm-ab: CanvasText; --rm-a: CanvasText; --rm-b: CanvasText; --rm-pending: GrayText; }
+  .registry-map .rm-point, .rm-interval { forced-color-adjust: none; }
+  .rm-pin { outline: 1px solid CanvasText; }
+}

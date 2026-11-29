@@ -32,14 +32,13 @@
         <h1 id="study-title">Patchwork Lab</h1>
         <p>Two exports report the same retention failure. Train an agent to follow six records, use the export schema to choose a handler and repair the code.</p>
         <a href="registry.html#training" class="study-action">Train the six-level investigator</a>
-        <a href="registry.html#divergence" class="scope-link hero-replay">Compare the handler choices</a>
+        <a href="registry.html#divergence" class="scope-link hero-replay">Watch the visual replay</a>
       </div>
-      <figure class="distribution">
-        <figcaption><h2>Four-case repair study</h2><p>Replay each repair, or <a href="revision.html#divergence">compare the five-level revision paths</a>.</p></figcaption>
-        <table class="case-map"><thead><tr><th scope="col">Owner</th><th scope="col">Wrong threshold</th><th scope="col">Reversed bound</th></tr></thead>
-          <tbody><tr><th scope="row">Shared policy</th><td><a href="trace.html#replay/shared-threshold" aria-label="Replay shared threshold case">Replay</a></td><td><a href="trace.html#replay/shared-bound" aria-label="Replay shared bound case">Replay</a></td></tr>
-          <tr><th scope="row">Local override</th><td><a href="trace.html#replay/local-threshold" aria-label="Replay local threshold case">Replay</a></td><td><a href="trace.html#replay/local-bound" aria-label="Replay local bound case">Replay</a></td></tr></tbody></table>
-      </figure>
+      <a class="episode-preview" href="registry.html#divergence">
+        <h2>One schema, two handlers <span aria-hidden="true">↗</span></h2>
+        <!-- Published layout 27 at the handler decision in registry.html#divergence. -->
+        <img src="registry-map-preview.webp" width="958" height="649" alt="Both systems reach the registry with schema v6. System A opens the preferred handler at v1–6. System B opens the fallback at v1–4.">
+      </a>
     </section>
     <section id="investigation" class="scope-section" aria-labelledby="investigation-title" tabindex="-1" data-ui>
       <header class="scope-heading">
@@ -106,6 +105,7 @@
           <h2 id="training-title">Training lab</h2>
           <p>Train a policy to choose one of three source edits. Freeze its choices and score them on a separate set of systems.</p>
           <a class="scope-link trace-entry registry-entry" href="registry.html?view=lab#training">Train the six-level investigator</a>
+          <a class="scope-link trace-entry" href="registry.html?view=lab#divergence">Watch its visual replay</a>
           <a class="scope-link trace-entry revision-entry" href="revision.html?view=lab#training">Train the five-level investigator</a>
           <a class="scope-link trace-entry" href="trace.html?view=lab#training">Train the four-case investigator</a>
         </header>
@@ -157,7 +157,7 @@
             <h2 id="replay-heading">Episode replay</h2>
             <p>Follow the recorded observations, source edit, and regression verdict. Each event exposes its underlying data.</p>
             <a class="scope-link scope-switch" href="#scope-replay">Compare shared and local repairs</a>
-            <a class="scope-link trace-entry registry-entry" href="registry.html?view=replay#divergence">Compare the handler choices</a>
+            <a class="scope-link trace-entry registry-entry" href="registry.html?view=replay#divergence">Open the visual investigation map</a>
             <a class="scope-link trace-entry revision-entry" href="revision.html?view=replay#divergence">Compare the active revisions</a>
             <a class="scope-link trace-entry" href="trace.html?view=replay#replay">Replay the four-case investigation</a>
           </div>
@@ -198,7 +198,15 @@
       <section aria-labelledby="revision-method-title">
         <h2 id="revision-method-title">The five-level investigation</h2>
         <p>The investigator uses the export’s run ID to choose a manifest, then follows its active revision through the configuration, binding and source. The grader checks the cited records, the repair and sibling behavior. Each held-out layout has two episodes with a different active revision.</p>
-        <p class="study-links"><a href="revision.html#training">Train on the active-revision pair</a><a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/revision-v1.json">Five-level experiment record</a></p>
+        <p class="study-links"><a href="revision.html#training">Train on the active-revision pair</a><a href="revision.html#divergence">Compare the five-level revision paths</a><a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/revision-v1.json">Five-level experiment record</a></p>
+      </section>
+      <section aria-labelledby="four-case-title">
+        <figure class="distribution scope-prior">
+          <figcaption><h2 id="four-case-title">Four-case repair study</h2><p>Replay a threshold or bound repair in a shared policy or a local override.</p></figcaption>
+          <table class="case-map"><thead><tr><th scope="col">Owner</th><th scope="col">Wrong threshold</th><th scope="col">Reversed bound</th></tr></thead>
+            <tbody><tr><th scope="row">Shared policy</th><td><a href="trace.html#replay/shared-threshold" aria-label="Replay shared threshold case">Replay</a></td><td><a href="trace.html#replay/shared-bound" aria-label="Replay shared bound case">Replay</a></td></tr>
+            <tr><th scope="row">Local override</th><td><a href="trace.html#replay/local-threshold" aria-label="Replay local threshold case">Replay</a></td><td><a href="trace.html#replay/local-bound" aria-label="Replay local bound case">Replay</a></td></tr></tbody></table>
+        </figure>
       </section>
       <section aria-labelledby="method-title">
         <h2 id="method-title">The original source-edit environment</h2>
