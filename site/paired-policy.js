@@ -39,22 +39,33 @@
         decisions.push([key, choice]);
         return choice;
       }
+      function rank(row, features, reverse) {
+        const scores = features.map(feature => {
+          if (mode === 'reference') return feature;
+          if (reverse) return 1 - feature;
+          if (preference !== null) return Number(feature === preference);
+          return mean(table[row][feature]);
+        });
+        const index = argmax(scores);
+        decisions.push([row, features[index]]);
+        return index;
+      }
       return {
         select(features, manifest) {
           if (manifest && mode === 'masked_manifest') features = features.map(() => 0);
-          const scores = features.map(feature => {
-            if (mode === 'reference') return feature;
-            if (manifest && mode === 'wrong_route') return 1 - feature;
-            if (preference !== null) return Number(feature === preference);
-            return mean(table.link[feature]);
-          });
-          const index = argmax(scores);
-          decisions.push(['link', features[index]]);
-          return index;
+          return rank('link', features, manifest && mode === 'wrong_route');
+        },
+        consumer(features) {
+          if (mode === 'masked_relationship') features = features.map(() => 0);
+          return rank('consumer', features, false);
         },
         patch(ownerCue, editCue) {
-          return [choose(ownerCue ? 'owner:different' : 'owner:same', ownerCue),
-                  choose(editCue ? 'edit:max' : 'edit:min', editCue)];
+          let owner;
+          if (mode === 'always_shared') owner = 0;
+          else if (mode === 'always_local') owner = 1;
+          else if (mode === 'masked_contract') owner = choose('owner:unknown');
+          else owner = choose(ownerCue ? 'owner:different' : 'owner:same', ownerCue);
+          return [owner, choose(editCue ? 'edit:max' : 'edit:min', editCue)];
         },
         handler(schema, low, high) {
           if (mode === 'always_preferred') return 0;
@@ -84,12 +95,15 @@
     }
 
     function episode(row, agent) {
-      const [rootId, member, matrix, repairClass, activeHandler, activeRule] = row;
-      let node = data.nodes[rootId], ownerCue, schema, profile, prefix = true;
+      const [rootId, member, matrix, repairClass, activeHandler, activeRule, contractDays] = row;
+      let node = data.nodes[rootId], ownerCue, schema, profile, target, editCue, prefix = true;
       const route = [], first = [];
       while (node[0] !== -1) {
         let index, match, links;
-        if (node[0] === -5) {
+        if (node[0] === -6) {
+          [, editCue, match, ...links] = node;
+          index = agent.consumer(links.map((_, i) => Number(i === match)));
+        } else if (node[0] === -5) {
           // Values encode each displayed link's profile and whether its table entry is retention.
           const [, entries, ...sources] = node;
           const keys = entries.map(entry => entry < 0 ? 'default' : data.profiles[Math.floor(entry / 2)]);
@@ -105,7 +119,11 @@
           match = low <= schema && schema <= high ? preferred : 1 - preferred;
           links = sources;
         } else {
-          if (node[0] === -4) {
+          if (node[0] === -7) {
+            let slot;
+            [, match, slot, ...links] = node;
+            target = contractDays[slot];
+          } else if (node[0] === -4) {
             let profileIndex;
             [, match, profileIndex, ...links] = node;
             profile = data.profiles[profileIndex];
@@ -123,9 +141,11 @@
         first.push(prefix);
         node = data.nodes[links[index]];
       }
-      const [owner, edit] = agent.patch(ownerCue, node[1]);
-      const [behavior, rightOwner, rightEdit, regressions] = data.grades[matrix][owner*2+edit];
-      return {route, first, member, repairClass, activeHandler, activeRule, rightOwner, rightEdit, regressions,
+      if (data.consumer_contract) ownerCue = Number(contractDays[node[1]] !== target);
+      else editCue = node[1];
+      const [owner, edit] = agent.patch(ownerCue, editCue);
+      const [behavior, rightOwner, rightEdit, regressions, checked, passed] = data.grades[matrix][owner*2+edit];
+      return {route, first, member, repairClass, activeHandler, activeRule, owner, rightOwner, rightEdit, regressions, checked, passed,
         prefix, success: prefix && Boolean(behavior)};
     }
 
@@ -163,6 +183,9 @@
         score.rule_correct = 0;
         score.per_rule = Object.fromEntries(data.rules.map(r => [r, {...bucket(), rule_correct: 0}]));
       }
+      if (data.consumer_contract) {
+        Object.assign(score, {consumer_correct:0, consumers_checked:0, consumers_passed:0, paired_scope_divergences:0});
+      }
       rows.forEach((r, i) => {
         if (data.handlers) {
           const byHandler = score.per_handler[data.handlers[r.activeHandler]];
@@ -176,8 +199,14 @@
           const byRule = score.per_rule[data.rules[r.activeRule]];
           byRule.episodes++;
           byRule.full_repairs += Number(r.success);
-          byRule.rule_correct += Number(r.prefix);
-          score.rule_correct += Number(r.prefix);
+          byRule.rule_correct += Number(r.first[6]);
+          score.rule_correct += Number(r.first[6]);
+        }
+        if (data.consumer_contract) {
+          score.consumer_correct += Number(r.first[7]);
+          score.consumers_checked += r.checked;
+          score.consumers_passed += r.passed;
+          if (i % 2) score.paired_scope_divergences += Number(r.owner !== rows[i-1].owner);
         }
         const key = scopes[Math.floor(r.repairClass/2)]+'-'+edits[r.repairClass%2];
         for (const breakdown of [perClass[key], perMember[data.members[r.member]]]) {
@@ -215,7 +244,7 @@
       const fixture = data.fixture, specimen = fixture.members[member];
       const initial = clone(specimen.initial), report = initial.data;
       const route = [], trace = [];
-      let record = report, binding, configuration, manifest, handler, rule, prefix = 0;
+      let record = report, binding, configuration, manifest, handler, rule, source, prefix = 0;
       while (record.links.length) {
         const registry = record.kind === 'registry';
         let index, correct, decision;
@@ -237,6 +266,12 @@
           correct = key === (lookup.matched ? manifest.export_profile : 'default');
           decision = {manifest:manifest.component, export_profile:manifest.export_profile,
             handler_record:record.component, matched:lookup.matched, rule};
+        } else if (record.kind === 'source') {
+          source = record;
+          const inherited = record.links.map(link => Number(link.effective_rule === record.component));
+          index = agent.consumer(inherited);
+          correct = Boolean(inherited[index]);
+          decision = {rule_record:record.component, effective_rule:record.links[index].effective_rule};
         } else {
           const features = record.links.map(link => Number(link.key === record.selector));
           index = agent.select(features, record.kind === 'manifest');
@@ -247,7 +282,8 @@
         const next = clone(fixture.records[component]);
         if (component === fixture.manifest) next.selector = specimen.selector;
         if (component === fixture.registry && specimen.registry_range) Object.assign(next, specimen.registry_range);
-        if (component === fixture.handler_record) next.profile_fields = clone(specimen.profile_fields);
+        if (component === fixture.handler_record && specimen.profile_fields) next.profile_fields = clone(specimen.profile_fields);
+        if (component === fixture.consumer_record) next.expected = specimen.consumer_expected;
         route.push(component);
         const step = route.length;
         trace.push({action: {type:'inspect', component}, reward:-0.01, terminated:false, truncated:false,
@@ -260,7 +296,8 @@
         if (next.kind === 'manifest') manifest = next;
         record = next;
       }
-      const [owner, change] = agent.patch(Number(binding.sibling_expected !== report.expected), Number(record.operation === 'max'));
+      const contract = data.consumer_contract ? record.expected : binding.sibling_expected;
+      const [owner, change] = agent.patch(Number(contract !== report.expected), Number((source || record).operation === 'max'));
       const scope = scopes[owner], edit = edits[change], component = binding.candidates[scope];
       const grade = clone(specimen.grades[prefix][owner*2+change]);
       grade.evidence = [...route];
@@ -275,6 +312,8 @@
         first_choice_correct:grade.first_choice_correct, sibling_regressions:grade.sibling_regressions,
         ...(data.handlers ? {handler, active_handler:grade.active_handler, handler_correct:grade.handler_first_correct} : {}),
         ...(data.rules ? {rule, active_rule:grade.active_rule, rule_correct:grade.rule_first_correct} : {}),
+        ...(data.consumer_contract ? {consumer_correct:grade.consumer_first_correct, consumers_checked:grade.siblings,
+          consumers_passed:grade.siblings_passed} : {}),
         repair_class:scopes[grade.scope_correct ? owner : 1-owner]+'-'+edits[grade.edit_correct ? change : 1-change]};
     }
 

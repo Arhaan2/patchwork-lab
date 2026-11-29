@@ -4,10 +4,11 @@
   'use strict';
   const registryStages = ['Report', 'Manifest', 'Revision', 'Config', 'Binding', 'Registry', 'Source', 'Repair', 'Verdict'];
   const profileStages = ['Report', 'Manifest', 'Revision', 'Config', 'Binding', 'Registry', 'Handler', 'Rule', 'Repair', 'Verdict'];
+  const consumerStages = ['Report', 'Manifest', 'Revision', 'Config', 'Binding', 'Registry', 'Handler', 'Rule', 'Consumer', 'Patch', 'Verdict'];
   const systems = ['a', 'b'];
   const capitalize = word => word[0].toUpperCase() + word.slice(1);
 
-  function observedStop(member, index, stages, lookup) {
+  function observedStop(member, index, stages, lookup, contract) {
     if (index === 0) {
       const record = member.initial.data.component;
       return {identity: record, record, label: stages[index]};
@@ -25,11 +26,19 @@
         const label = key === 'default' ? 'Default' : key === lookup.profile ? 'Profile rule' : key;
         return {identity: record, record, label, rule: key};
       }
+      if (index === 8 && contract) {
+        return {identity: record, record, label: contract.inherits ? 'Inheritor' : 'Override'};
+      }
       return {identity: record, record, label: stages[index]};
     }
     const submission = member.trace.at(-1);
     if (index === stages.length - 2) {
       const {component, edit} = submission.action;
+      if (contract) {
+        const scope = contract.scope;
+        return {identity: JSON.stringify([component, edit]), record: component, scope,
+          label: scope === 'shared' ? 'Shared fix' : 'Local fix'};
+      }
       return {identity: JSON.stringify([component, edit]), record: component, label: capitalize(edit)};
     }
     const passed = submission.observation.data.passed;
@@ -38,16 +47,20 @@
 
   function snapshot(pair, frame) {
     const stops = [];
-    const profile = pair.members[0].route.length === 7;
-    const stages = profile ? profileStages : registryStages;
-    const lookups = !profile || frame < 6 ? [] : pair.members.map(member => {
+    const depth = pair.members[0].route.length;
+    const stages = depth === 8 ? consumerStages : depth === 7 ? profileStages : registryStages;
+    const lookups = depth < 7 || frame < 6 ? [] : pair.members.map(member => {
       const opened = frame >= 7 ? member.trace[6].action.component : undefined;
       return root.ProfileLookup.read(member.trace[0].observation.data, member.trace[5].observation.data, opened);
     });
+    const contracts = depth !== 8 || frame < 8 ? [] : pair.members.map(member =>
+      root.ConsumerContract.read(member.initial.data, member.trace[6].observation.data,
+        member.trace[7].observation.data, member.trace[3].observation.data,
+        frame >= 9 ? member.trace[8].action : null));
     let split = false;
     stages.forEach((label, index) => {
       const reached = index <= frame;
-      const values = reached ? pair.members.map((m, i) => observedStop(m, index, stages, lookups[i])) : [{label}, {label}];
+      const values = reached ? pair.members.map((m, i) => observedStop(m, index, stages, lookups[i], contracts[i])) : [{label}, {label}];
       if (reached && values[0].identity !== values[1].identity) split = true;
       for (const [i, members] of (split ? systems : ['ab']).entries()) {
         stops.push({frame: index, stage: label, members, reached, ...values[i]});
@@ -60,7 +73,7 @@
         min: registry.preferred_min, max: registry.preferred_max,
         handler: frame >= 6 ? observedStop(member, 6, stages).handler : null};
     });
-    return {stops, ranges, lookups, stages};
+    return {stops, ranges, lookups, contracts, stages};
   }
 
   function element(tag, className, text) {
@@ -70,7 +83,7 @@
     return node;
   }
 
-  function station(stop, frame, onSeek) {
+  function station(stop, frame, onSeek, columns) {
     const node = element(onSeek ? 'button' : 'span', 'rm-station');
     const {members, reached, record, handler} = stop;
     const band = Math.floor(stop.frame / 3), cell = stop.frame % 3;
@@ -85,13 +98,14 @@
     if (record) node.dataset.mapRecord = record;
     if (handler) node.dataset.mapHandler = handler;
     if (stop.rule) node.dataset.mapRule = stop.rule;
+    if (stop.scope) node.dataset.mapScope = stop.scope;
     node.dataset.reached = String(reached);
     if (stop.frame === frame) node.setAttribute('aria-current', 'step');
     node.style.setProperty('--wide-column', stop.frame + 1);
     node.style.setProperty('--narrow-column', band % 2 ? 3 - cell : cell + 1);
     node.style.setProperty('--narrow-row', band * 2 + (members === 'b' ? 2 : 1));
-    const half = Math.floor(stop.frame / 5), position = stop.frame % 5;
-    node.style.setProperty('--medium-column', half % 2 ? 5 - position : position + 1);
+    const half = Math.floor(stop.frame / columns), position = stop.frame % columns;
+    node.style.setProperty('--medium-column', half % 2 ? columns - position : position + 1);
     node.style.setProperty('--medium-row', half * 2 + (members === 'b' ? 2 : 1));
     node.style.setProperty('--lane-span', members === 'ab' ? 2 : 1);
     if (onSeek) {
@@ -142,31 +156,55 @@
     return box;
   }
 
-  function profileTable(lookups) {
+  function evidenceTable(caption, labels, values, attribute) {
     const table = element('table', 'rm-profile');
-    const same = lookups[0].profile === lookups[1].profile;
-    const caption = same ? 'Lookup · ' + lookups[0].profile + '.retention' : 'Retention rule lookup';
     table.createCaption().textContent = caption;
     const head = table.createTHead().insertRow();
-    const labels = ['System', 'Fields for this profile'];
-    const hasChoice = lookups.every(item => item.chosen !== null);
-    if (hasChoice) labels.push('Rule opened');
     for (const label of labels) {
       const th = element('th', '', label);
       th.scope = 'col';
       head.append(th);
     }
     const body = table.createTBody();
-    for (const [i, item] of lookups.entries()) {
+    for (const [i, cells] of values.entries()) {
       const row = body.insertRow();
-      row.dataset.lookupMember = systems[i];
+      row.dataset[attribute] = systems[i];
       const name = element('th', '', 'System ' + systems[i].toUpperCase());
       name.scope = 'row';
       row.append(name);
-      row.insertCell().textContent = item.fields.map(field => item.profile + '.' + field).join(', ') || 'None';
-      if (hasChoice) row.insertCell().textContent = root.ProfileLookup.describe(item.chosen, item.profile);
+      for (const [j, text] of cells.entries()) {
+        const cell = row.insertCell();
+        cell.dataset.heading = labels[j + 1];
+        cell.textContent = text;
+      }
     }
     return table;
+  }
+
+  function profileTable(lookups) {
+    const same = lookups[0].profile === lookups[1].profile;
+    const caption = same ? 'Lookup · ' + lookups[0].profile + '.retention' : 'Retention rule lookup';
+    const labels = ['System', 'Fields for this profile'];
+    if (lookups.every(item => item.chosen !== null)) labels.push('Rule opened');
+    return evidenceTable(caption, labels, lookups.map(item => {
+      const values = [item.fields.map(field => item.profile + '.' + field).join(', ') || 'None'];
+      if (item.chosen !== null) values.push(root.ProfileLookup.describe(item.chosen, item.profile));
+      return values;
+    }), 'lookupMember');
+  }
+
+  function contractTable(contracts) {
+    const oneRequest = contracts[0].request === contracts[1].request;
+    const caption = 'Target requires ' + contracts[0].target + ' days' +
+      (oneRequest ? ' · ' + contracts[0].request + '-day request' : '');
+    const labels = ['System', 'Consumer contract'];
+    if (contracts.every(item => item.scope !== null)) labels.push('Patch submitted');
+    return evidenceTable(caption, labels, contracts.map(item => {
+      const values = [(item.inherits ? 'Inherits' : 'Overrides') + ' · ' + item.expected + ' days' +
+        (oneRequest ? '' : ' for ' + item.request + ' requested')];
+      if (item.scope !== null) values.push(item.scope === 'shared' ? 'Shared fix' : 'Local override');
+      return values;
+    }), 'contractMember');
   }
 
   function drawLines(board, canvas) {
@@ -227,13 +265,16 @@
     observer.observe(board);
 
     function update(pair, frame) {
-      const {stops, ranges, lookups, stages} = snapshot(pair, frame);
+      const {stops, ranges, lookups, contracts, stages} = snapshot(pair, frame);
+      const foldedColumns = Math.ceil(stages.length / 2);
+      board.style.setProperty('--map-fold-columns', foldedColumns);
       board.style.setProperty('--map-columns', stages.length);
       board.style.setProperty('--map-mobile-rows', Math.ceil(stages.length / 3) * 2);
       const focused = board.contains(document.activeElement) ? document.activeElement.dataset : null;
-      board.replaceChildren(canvas, ...stops.map(s => station(s, frame, onSeek)));
+      board.replaceChildren(canvas, ...stops.map(s => station(s, frame, onSeek, foldedColumns)));
       footer.replaceChildren();
-      if (lookups.length) footer.append(profileTable(lookups));
+      if (contracts.length) footer.append(contractTable(contracts));
+      else if (lookups.length) footer.append(profileTable(lookups));
       else if (ranges.length) footer.append(compatibilityChart(ranges));
       footer.hidden = !lookups.length && !ranges.length;
       drawLines(board, canvas);

@@ -224,11 +224,14 @@ class RegistryEnv(RevisionEnv):
         route, handler = layout.route(self._member)
         return route, {"active_handler": handler, "active_registry": route[4]}
 
-    def _grade(self, component: str, edit: str, evidence: list[str]) -> JsonObject:
+    def _repair_grade(self, route, component, edit):
         layout = self._layout
         assert layout is not None
+        return layout.leaves[route[-1]].grade(component, edit, [])
+
+    def _grade(self, component: str, edit: str, evidence: list[str]) -> JsonObject:
         route, details = self._active_records()
-        grade = layout.leaves[route[-1]].grade(component, edit, [])
+        grade = self._repair_grade(route, component, edit)
         active = [key in evidence for key in route]
         complete = [key for key in evidence if key in route] == route
         first = [self._first.get(level) for level in self._levels]
@@ -236,7 +239,7 @@ class RegistryEnv(RevisionEnv):
         grade.update(
             active_route=route,
             **details,
-            active_source=route[-1],
+            active_source=route[self._levels.index("source")],
             handler_first_correct=correct[5],
             handler_cited=active[5],
             first_choices=first,

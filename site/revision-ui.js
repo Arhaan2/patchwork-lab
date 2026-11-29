@@ -4,6 +4,7 @@
   const owners = {shared: "Shared policy", local: "Local override"};
   const edits = {threshold: "Correct the threshold", bound: "Correct the bound"};
   const profileRule = typeof module !== "undefined" && module.exports ? require("./profile-lookup.js") : window.ProfileLookup;
+  const consumerPolicy = typeof module !== "undefined" && module.exports ? require("./consumer-contract.js") : window.ConsumerContract;
   const human = (key) => key.replaceAll("_", " ").replace(/\bid\b/g, "ID").replace(/^./, (s) => s.toUpperCase());
 
   // Build the explanation from the records this investigator actually read.
@@ -28,7 +29,7 @@
       ["Export", report.component], ["Observed retention", report.actual + " days"],
       ["Expected cap", report.expected + " days"], ["Source snapshots", report.source_snapshots]
     ], text: report.summary, raw: initial}];
-    let previous = report, binding, configuration, manifest;
+    let previous = report, binding, configuration, manifest, rule;
     for (const step of member.trace) {
       const observed = step.observation.data;
       if (step.action.type === "inspect") {
@@ -59,8 +60,20 @@
           lookup = profileRule.read(manifest, observed);
           rows.push(["Fields declared by this handler", observed.profile_fields.map(row => row.profile + "." + row.field).join("\n")]);
         } else if (previous.kind === "handler") {
+          rule = observed;
           lookup = profileRule.read(manifest, previous, step.action.component);
           rows.push(["Handler record", previous.component], ["Profile from manifest", manifest.component]);
+        }
+        if (observed.kind === "source" && observed.links.length) {
+          for (const link of observed.links) {
+            rows.push([link.effective_rule === observed.component ? "Inherits this rule" : "Uses its own rule", link.component]);
+          }
+        }
+        const contract = observed.kind === "consumer" ? consumerPolicy.read(report, rule, observed, binding) : null;
+        if (contract) {
+          rows.push(["Consumer", contract.consumer], ["Uses rule", observed.effective_rule],
+            ["Relationship to inspected rule", contract.inherits ? "Inherits" : "Overrides"],
+            ["Requested retention", contract.request + " days"], ["Required result", contract.expected + " days"]);
         }
         if (observed.candidates) {
           binding = observed;
@@ -69,26 +82,33 @@
         const kind = previous.kind === "handler" ? "Retention rule" : resolution?.chosen && !manifest ? "Handler source" : human(observed.kind);
         result.push({kind: "inspect", level, title: "Level " + level + " · " + kind, rows,
           selectorLabel: previous.selector_name && human(previous.selector_name), selector: previous.selector, selected: step.action.component,
-          resolution, lookup,
+          resolution, lookup, contract,
           text: observed.summary, choices, code: observed.source ? [[manifest ? "Source inspected" : "Effective source", observed.source]] : [], raw: {evidence: previous, transition: step}});
         previous = observed;
       } else {
         const choice = step.decision;
+        const contract = previous.kind === "consumer" ? consumerPolicy.read(report, rule, previous, binding, step.action) : null;
+        const source = contract ? rule : previous;
+        const scope = contract ? contract.scope : choice.scope;
         const code = [
-          ["Source the investigator read", previous.source],
+          ["Source the investigator read", source.source],
           ["Active source before edit", observed.source_before],
           ["Source after applying edit", observed.source_after],
         ];
-        result.push({kind: "patch", title: "Repair decisions", rows: [
-          ["Repair owner", owners[choice.scope]], ["Source edit", edits[choice.edit]], ["Destination", step.action.component],
-          ["Target contract", report.expected + " days"], ["Sibling contract", binding.sibling_expected + " days"],
+        result.push({kind: "patch", title: contract ? "Patch decision" : "Repair decisions", contract, rows: [
+          ["Repair owner", owners[scope]], ["Source edit", edits[step.action.edit]], ["Destination", step.action.component],
+          ["Target contract", report.expected + " days"], contract ? ["Opened consumer contract", contract.expected + " days"] : ["Sibling contract", binding.sibling_expected + " days"],
           ["Cited evidence", step.action.evidence.join("\n")]
-        ], code, raw: {binding, source: previous, action: step.action, decision: choice}});
+        ], code, raw: {binding, source, ...(contract && {consumer: previous}), action: step.action, decision: choice}});
         result.push({kind: "verdict", title: "Grader verdict", text: observed.passed ? "Repair verified" : "Repair rejected", rows: [
           ["First choices correct", observed.first_choice_correct.filter(Boolean).length + " / " + observed.first_choice_correct.length], ["First wrong level", observed.first_wrong_level ?? "None"],
           ["Evidence chain", observed.evidence_complete ? "Complete" : "Incomplete"], ["Owner", observed.scope_correct ? "Correct" : "Incorrect"],
           ["Source edit", observed.edit_correct ? "Correct" : "Incorrect"], ["Target checks", observed.target_passed ? "Passed" : "Failed"],
-          ["Sibling regressions", observed.sibling_regressions + " / " + observed.healthy_siblings], ["Active record chain", observed.active_route.join("\n")]
+          [contract ? "Healthy consumer regressions" : "Sibling regressions", observed.sibling_regressions + " / " + observed.healthy_siblings],
+          ...(contract ? [["Consumer contracts passed", observed.siblings_passed + " / " + observed.siblings],
+            ...observed.outcomes.map(check => [check.component,
+              check.before + " → " + check.after + " days · needs " + check.expected + " · " + (check.passed ? "Passed" : "Failed")])] : []),
+          ["Active record chain", observed.active_route.join("\n")]
         ], raw: step.observation});
       }
     }
@@ -96,11 +116,17 @@
   }
   function compare(pair) {
     const paths = pair.members.map(frames);
-    const first = paths[0].findIndex((left, index) => left.kind === "inspect" &&
-      left.raw.transition.action.component !== paths[1][index].raw.transition.action.component);
+    const first = paths[0].findIndex((left, index) => {
+      const right = paths[1][index];
+      if (left.kind === "inspect") return left.selected !== right.selected;
+      return left.kind === "patch" && left.contract && (
+        left.raw.action.component !== right.raw.action.component || left.raw.action.edit !== right.raw.action.edit
+      );
+    });
     const evidence = paths[0].findIndex((left, index) => {
       if (left.kind !== "inspect") return false;
       const a = left.raw.transition.observation.data, b = paths[1][index].raw.transition.observation.data;
+      if (a.kind === "consumer" && b.kind === "consumer") return a.expected !== b.expected;
       if (a.kind === "registry" && b.kind === "registry") {
         return a.preferred_min !== b.preferred_min || a.preferred_max !== b.preferred_max;
       }
@@ -111,6 +137,23 @@
       return a.selector_name === "active_revision" && a.selector !== b.selector;
     });
     return {paths, first, evidence};
+  }
+  function contractNote(frames, evidence) {
+    const [a, b] = frames.map(frame => frame.contract);
+    const patch = a.scope !== null;
+    const sharedRead = a.record === b.record ? "Both runs opened the same consumer. " : "";
+    let note = (evidence ? "First different evidence. " : "") + sharedRead;
+    if (a.expected === b.expected && a.inherits === b.inherits && a.request === b.request) {
+      note += consumerPolicy.explain(a, "Each run");
+    } else {
+      note += consumerPolicy.explain(a, "A") + " " + consumerPolicy.explain(b, "B");
+    }
+    if (patch) {
+      const fix = scope => scope === "shared" ? "a shared fix" : "a local override";
+      note += a.scope === b.scope ? " The agent submitted " + fix(a.scope) + " in both systems." :
+        " The agent submitted " + fix(a.scope) + " in A and " + fix(b.scope) + " in B.";
+    }
+    return note;
   }
   function lookupNote(frames, evidence, first) {
     const [a, b] = frames.map(frame => frame.lookup);
@@ -129,7 +172,7 @@
     }
     return note;
   }
-  if (typeof module !== "undefined" && module.exports) module.exports = {frames, compare, lookupNote};
+  if (typeof module !== "undefined" && module.exports) module.exports = {frames, compare, lookupNote, contractNote};
   if (typeof document === "undefined") return;
 
   const id = (key) => document.getElementById(key);
@@ -139,10 +182,11 @@
     return el;
   };
   const study = document.documentElement.dataset.study || "revision";
-  const registryStudy = study === "registry", profileStudy = study === "profile";
+  const registryStudy = study === "registry", consumerStudy = study === "consumer";
+  const profileStudy = study === "profile" || consumerStudy;
   const visualStudy = registryStudy || profileStudy;
-  const api = {registry: window.RegistryStudy, profile: window.ProfileStudy, revision: window.RevisionStudy}[study];
-  const data = {registry: window.PATCHWORK_REGISTRY, profile: window.PATCHWORK_PROFILE, revision: window.PATCHWORK_REVISION}[study];
+  const api = {consumer: window.ConsumerStudy, registry: window.RegistryStudy, profile: window.ProfileStudy, revision: window.RevisionStudy}[study];
+  const data = {consumer: window.PATCHWORK_CONSUMER, registry: window.PATCHWORK_REGISTRY, profile: window.PATCHWORK_PROFILE, revision: window.PATCHWORK_REVISION}[study];
   const mode = new URLSearchParams(location.search).get("view");
   if (mode === "lab" || mode === "replay") {
     document.documentElement.setAttribute("data-compact", "");
@@ -162,7 +206,7 @@
   function updatePreview() {
     if (!visualStudy) return;
     const previewPair = score ? ownPair : data.replay;
-    const sourceFrame = previewPair.members[0].route.length;
+    const sourceFrame = previewPair.members[0].route.length + Number(consumerStudy);
     const metric = score ? score.summary : data.trained.summary;
     id("published-title").textContent = score ? "Your frozen replay" : "Published replay";
     id("published-metric").textContent = metric.both_repaired + " / " + metric.layouts + " held-out pairs repaired";
@@ -231,13 +275,16 @@
     }
     const grade = score.summary;
     id("result-note").textContent = "After " + model.episodes + " training episodes, your investigator repaired both members in " + grade.both_repaired + " of " + grade.layouts + " held-out pairs.";
-    const routeNames = {profile: "Seven-record route", registry: "Six-record route", revision: "Five-record route"};
+    const routeNames = {consumer: "Eight-record route", profile: "Seven-record route", registry: "Six-record route", revision: "Five-record route"};
     const metrics = [[routeNames[study], grade.route_correct]];
     if (visualStudy) metrics.push([profileStudy ? "Handler choice" : "Handler source", grade.handler_correct]);
     if (profileStudy) metrics.push(["Retention rule choice", grade.rule_correct]);
-    metrics.push(["Repair owner", grade.owner_correct], ["Source edit", grade.edit_correct], ["Verified repair", grade.full_repairs]);
+    if (consumerStudy) metrics.push(["Inheriting consumer", grade.consumer_correct]);
+    metrics.push([consumerStudy ? "Patch scope" : "Repair owner", grade.owner_correct], ["Source edit", grade.edit_correct], ["Verified repair", grade.full_repairs]);
     drawTable("stages", metrics.map(([key, n]) => [key, n + " / " + grade.episodes]));
-    const names = {trained:"Your investigator", untrained:"Untrained", masked_manifest:"Active revision hidden", masked_schema:"Export schema hidden", masked_range:"Registry range hidden", always_preferred:"Always preferred", masked_profile:"Export profile hidden", masked_fields:"Handler fields hidden", always_default:"Always handler default", wrong_route:"Wrong route", reference:"Scripted reference"};
+    if (consumerStudy) id("consumer-results").textContent = grade.consumers_passed + " of " +
+      grade.consumers_checked + " consumer contracts passed. " + grade.sibling_regressions + " healthy consumer regressions.";
+    const names = {trained:"Your investigator", untrained:"Untrained", masked_manifest:"Active revision hidden", masked_schema:"Export schema hidden", masked_range:"Registry range hidden", always_preferred:"Always preferred", masked_profile:"Export profile hidden", masked_fields:"Handler fields hidden", always_default:"Always handler default", masked_contract:"Consumer contract hidden", masked_relationship:"Dependency relationship hidden", always_shared:"Always shared", always_local:"Always local", wrong_route:"Wrong route", reference:"Scripted reference"};
     drawTable("scores", Object.entries(score.policies).map(([key, s]) => [names[key] ?? human(key), s.both_repaired + " / " + s.layouts]));
     update("Policy frozen. Replay both episodes to inspect its choices.");
     id("result-title").focus();
@@ -324,7 +371,9 @@
     const title = frames[0].title === frames[1].title ? frames[0].title : "Level " + current + " · Inspect records";
     id("event-title").textContent = title;
     let note = "";
-    if (frames[0].lookup) {
+    if (frames[0].contract) {
+      note = contractNote(frames, current === evidence);
+    } else if (frames[0].lookup) {
       note = lookupNote(frames, current === evidence, current === first);
     } else if (current === first && registryStudy) {
       const [a, b] = frames.map(f => f.resolution);
@@ -345,9 +394,9 @@
     else if (frames[0].kind === "verdict") note = "The grader checks the submitted evidence, target behavior and siblings in each system.";
     else if (frames[0].resolution) note = "The preferred handler serves schemas within its inclusive range. Other schemas use the fallback.";
     else note = "Compare the selector on the previous record with the choices available to the investigator.";
-    if (first < 0 && (!profileStudy || current > pair.members[0].route.length)) note += " This investigator followed the same records in both episodes.";
+    if (!frames[0].contract && first < 0 && (!profileStudy || current > pair.members[0].route.length)) note += " This investigator followed the same records in both episodes.";
     id("event-note").textContent = note;
-    id("choice").hidden = frames[0].kind !== "inspect";
+    id("choice").hidden = frames[0].kind !== "inspect" && !frames[0].contract;
     if (!id("choice").hidden) {
       const rows = [];
       if (frames[0].selectorLabel) rows.push([frames[0].selectorLabel, frames.map(f => f.selector)]);
@@ -367,7 +416,13 @@
           rows.push(["Rule opened", frames.map(f => profileRule.describe(f.lookup.chosen, f.lookup.profile))]);
         }
       }
-      rows.push(["Opened record", frames.map(f => f.selected)]);
+      if (frames[0].contract) {
+        rows.push(["Target needs", frames.map(f => f.contract.target + " days")],
+          ["Consumer needs", frames.map(f => f.contract.expected + " days for " + f.contract.request + " requested")],
+          ["Relationship", frames.map(f => f.contract.inherits ? "Inherits this rule" : "Uses its own override")]);
+        if (frames[0].kind === "patch") rows.push(["Patch submitted", frames.map(f => owners[f.contract.scope])]);
+      }
+      if (frames[0].kind === "inspect") rows.push(["Opened record", frames.map(f => f.selected)]);
       if (!visualStudy && current === evidence) rows.push(["Active revision read", frames.map(f => f.raw.transition.observation.data.selector)]);
       const body = id("choice").tBodies[0];
       body.replaceChildren();
@@ -386,17 +441,18 @@
     if (visualStudy) {
       const schemaLink = id("schema-link");
       const lookup = frames[0].lookup;
-      schemaLink.hidden = !frames[0].resolution && !lookup;
+      const contract = frames[0].contract;
+      schemaLink.hidden = !frames[0].resolution && !lookup && !contract;
       if (!schemaLink.hidden) {
-        schemaLink.textContent = lookup ? "Export profile" : "Export schema";
-        const record = lookup ? lookup.manifest : frames[0].resolution.configuration;
+        schemaLink.textContent = contract ? "Rule dependencies" : lookup ? "Export profile" : "Export schema";
+        const record = contract ? contract.rule : lookup ? lookup.manifest : frames[0].resolution.configuration;
         const index = paths[0].findIndex(f => f.selected === record);
         schemaLink.href = "#" + origin + "replay/" + (index + 1);
       }
     }
     if (current === first && evidence >= 0) {
       jump.href = "#" + origin + "replay/" + (evidence + 1);
-      jump.textContent = profileStudy ? "Handler fields" : registryStudy ? "Registry limits" : "Read the manifest evidence";
+      jump.textContent = consumerStudy ? "Compare consumer contracts" : profileStudy ? "Handler fields" : registryStudy ? "Registry limits" : "Read the manifest evidence";
     } else {
       jump.href = "#" + origin + "divergence";
       jump.textContent = "First different choice";
@@ -424,7 +480,7 @@
       if (active === name) id("nav-" + name).setAttribute("aria-current", "page");
       else id("nav-" + name).removeAttribute("aria-current");
     }
-    const titles = {profile:["The export profile", "Export profile replay"], registry:["The handler registry", "Handler registry replay"], revision:["The active-revision pair", "Active-revision replay"]};
+    const titles = {consumer:["The consumer contract", "Consumer contract replay"], profile:["The export profile", "Export profile replay"], registry:["The handler registry", "Handler registry replay"], revision:["The active-revision pair", "Active-revision replay"]};
     const title = titles[study][replay ? 1 : 0];
     document.title = title + " · Patchwork Lab";
     if (replay && ready) {
@@ -445,7 +501,8 @@
       });
       const step = Number(ordinal);
       const marked = view === "divergence" || view === "my-divergence";
-      show(marked ? comparison.first : Number.isSafeInteger(step) && step > 0 ? step - 1 : 0, false);
+      const fork = consumerStudy && comparison.first < 0 ? pair.members[0].route.length + 1 : comparison.first;
+      show(marked ? fork : Number.isSafeInteger(step) && step > 0 ? step - 1 : 0, false);
     }
     const target = enteringReplay && previewTarget && id("registry-map").querySelector(
       '[data-map-frame="' + previewTarget.index + '"][data-map-members="' + previewTarget.members + '"]'

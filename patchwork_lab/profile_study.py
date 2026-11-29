@@ -91,20 +91,25 @@ def coverage():
     }
 
 
-def artifacts():
+def frozen_runs(fit_policy, evaluate_policy, seeds):
     runs = []
-    for seed in SEEDS:
-        model = fit(policy_seed=seed)
+    for seed in seeds:
+        model = fit_policy(policy_seed=seed)
         runs.append(
             {
                 "policy_seed": seed,
                 "training": model["training"],
-                "validation": evaluate(model, split="validation"),
-                "test": evaluate(model),
+                "validation": evaluate_policy(model, split="validation"),
+                "test": evaluate_policy(model),
             }
         )
-        if seed == SEEDS[0]:
+        if seed == seeds[0]:
             release = model
+    return runs, release
+
+
+def artifacts():
+    runs, release = frozen_runs(fit, evaluate, SEEDS)
     example = paired.cases(DEFAULT_LAYOUTS, "test")[0][0]
     test = runs[0]["test"]
     report = {

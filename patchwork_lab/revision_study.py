@@ -50,7 +50,9 @@ def course_node(case, episode, record, children):
     return (match, owner, *children)
 
 
-def browser_course(get_case=compact_case, make_node=course_node, handlers=(), rules=()):
+def browser_course(
+    get_case=compact_case, make_node=course_node, handlers=(), rules=(), *, consumer_contract=False
+):
     # Intern identical observable subtrees, retaining the order of all visible
     # candidates. The table of patch grades lives outside the policy inputs.
     nodes, node_ids, grades, grade_ids = [], {}, [], {}
@@ -79,6 +81,11 @@ def browser_course(get_case=compact_case, make_node=course_node, handlers=(), ru
                         int(grade["scope_correct"]),
                         int(grade["edit_correct"]),
                         grade["sibling_regressions"],
+                        *(
+                            (grade["siblings"], grade["siblings_passed"])
+                            if consumer_contract
+                            else ()
+                        ),
                     )
                 )
         return (
@@ -88,6 +95,7 @@ def browser_course(get_case=compact_case, make_node=course_node, handlers=(), ru
             SCOPES.index(episode["scope"]) * 2 + EDITS.index(episode["edit"]),
             *((handlers.index(episode["handler"]),) if handlers else ()),
             *((rules.index(episode["rule"]),) if rules else ()),
+            *((case["contract_days"],) if consumer_contract else ()),
         )
 
     dataset = {}

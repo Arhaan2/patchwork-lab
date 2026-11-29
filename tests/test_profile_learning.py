@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from patchwork_lab import consumer_learning
 from patchwork_lab import profile_learning as study
 from patchwork_lab import revision_learning as paired
 from patchwork_lab.profile_study import coverage
@@ -95,24 +96,30 @@ def test_held_out_tables_recur_with_different_profiles_and_handlers_cross_all_re
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="browser parity requires Node")
 @pytest.mark.parametrize("episodes", [0, 16, 128, 1602])
-def test_browser_checkpoint_held_out_scores_and_recording_match_real_environment(episodes):
+@pytest.mark.parametrize(
+    ("name", "implementation"), [("profile", study), ("consumer", consumer_learning)]
+)
+def test_browser_checkpoint_held_out_scores_and_recording_match_real_environment(
+    episodes, name, implementation
+):
     script = """
     global.window = global;
-    require('./site/profile-data.js'); require('./site/profile-policy.js');
-    const api = ProfileStudy, model = api.create();
+    const name = process.argv[2];
+    require('./site/'+name+'-data.js'); require('./site/'+name+'-policy.js');
+    const api = name === 'consumer' ? ConsumerStudy : ProfileStudy, model = api.create();
     api.train(model, Number(process.argv[1]));
     const results = [api.checkpoint(model), api.test(model), api.replay(model)];
     process.stdout.write(JSON.stringify(results));
     """
     root = Path(__file__).resolve().parents[1]
     result = subprocess.run(
-        ["node", "-e", script, str(episodes)],
+        ["node", "-e", script, str(episodes), name],
         cwd=root,
         capture_output=True,
         check=True,
     )
     checkpoint, scores, recording = json.loads(result.stdout)
-    model = study.fit(episodes=episodes)
+    model = implementation.fit(episodes=episodes)
     assert checkpoint == model
-    assert scores == json.loads(json.dumps(study.evaluate(model)))
-    assert recording == study.replay(model, 27)
+    assert scores == json.loads(json.dumps(implementation.evaluate(model)))
+    assert recording == implementation.replay(model, 27)

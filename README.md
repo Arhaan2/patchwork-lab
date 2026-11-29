@@ -1,10 +1,10 @@
 # Patchwork Lab
 
-[Train the seven-level investigator](https://arhaan2.github.io/patchwork-lab/profile.html#training) · [Replay the retention rule decision](https://arhaan2.github.io/patchwork-lab/profile.html#divergence) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
+[Train the eight-level investigator](https://arhaan2.github.io/patchwork-lab/consumer.html#training) · [Replay the patch decision](https://arhaan2.github.io/patchwork-lab/consumer.html#divergence) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
 
 Patchwork Lab is an offline environment for training and evaluating defensive code-repair agents. Each episode opens with a failed policy check, its input, the observed output, and the expected output. The agent inspects a generated software ownership tree, finds the Python policy function that governs the affected component, and submits corrected source with the records that justify the edit.
 
-The original edit-selection study has 3,000 seeded systems with 1,000 leaf components each and seven or eight levels including the root and leaves. Later studies train the investigator to choose where to patch, select an edit, and follow an active revision through five records. The six-level study adds a handler registry. At level seven the agent remembers which export profile ran and uses the selected handler’s field declarations to find the governing retention rule. All studies run locally on CPU.
+The original edit-selection study has 3,000 seeded systems with 1,000 leaf components each and seven or eight levels including the root and leaves. Later studies train the investigator to choose where to patch, select an edit, and follow an active revision through five records. The six-level study adds a handler registry. At level seven the agent resolves the governing rule from the export profile. At level eight it follows that rule to a consumer whose contract determines where the repair belongs. All studies run locally on CPU.
 
 ## Run an episode
 
@@ -24,6 +24,34 @@ In a local checkout, open `site/index.html` in a browser to inspect the recordin
 
 ```sh
 patchwork-lab demo --seed 17 --format replay-js > site/replay.js
+```
+
+## Choose the patch scope at level eight
+
+Two exports report the same retention failure. The investigator follows the manifest, revision, configuration, binding, registry and handler to the same rule in both systems. At that seventh record it reads the implementation and the list of other consumers. Exactly one inherits this rule. The agent must identify that consumer and open its contract for the eighth inspection.
+
+If the consumer also requires the shorter retention period, a shared fix repairs both components. If the consumer requires the original period, the target needs a local override. The pair differs only in the consumer’s required output. The faulty source, route and candidate patch destinations are identical. The replay shows the changed expectation at inspection eight, then the chosen destination at submission.
+
+The agent has ten actions to inspect the records, choose a shared or local destination, and submit a threshold or bound correction with its eight ordered citations. The grader applies the selected edit and checks the target and every listed consumer. Evaluation scores the first consumer inspected, patch scope, source edit and complete repairs separately. In the browser, train a checkpoint in batches, freeze it and replay its choices on the featured held-out pair.
+
+The contextual bandit receives comparisons computed from the records it opens. These include whether each consumer uses this rule and whether the inspected contract agrees with the target. It learns how to act on those comparisons from the terminal repair reward. For each of three CPU training seeds (17, 61 and 109), the policy trained on 801 pairs, then passed all 113 validation pairs and all 86 held-out pairs with frozen weights. The held-out split covers both handlers and both rule sources, each with all four combinations of scope and edit. [Experiment record](benchmarks/consumer-v1.json)
+
+| Frozen investigator, training seed 17 | Correct consumer | Correct scope | Verified repairs | Both repaired | Healthy consumers regressed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Trained | 172 / 172 | 172 / 172 | 172 / 172 | 86 / 86 | 0 |
+| Consumer expectation hidden | 172 / 172 | 86 / 172 | 86 / 172 | 0 / 86 | 86 |
+| Rule relationship hidden | 72 / 172 | 122 / 172 | 72 / 172 | 36 / 86 | 21 |
+| Always patch shared | 172 / 172 | 86 / 172 | 86 / 172 | 0 / 86 | 86 |
+| Always patch locally | 172 / 172 | 86 / 172 | 86 / 172 | 0 / 86 | 0 |
+
+In held-out layout 27, both runs find the same reversed bound. For a 73-day request, System A’s inheriting consumer requires 67 days. The investigator installs a 22-day override for the target. System B’s consumer also requires 22 days, so the investigator fixes the shared rule. A local patch in B would leave that consumer broken. [Jump to the patch decision](https://arhaan2.github.io/patchwork-lab/consumer.html#divergence)
+
+```sh
+patchwork-lab consumer train --policy-seed 17 --output outputs/consumer-policy.json
+patchwork-lab consumer evaluate --checkpoint outputs/consumer-policy.json --cases --output outputs/consumer-test.json
+patchwork-lab consumer replay --checkpoint outputs/consumer-policy.json --seed 27 --output outputs/consumer-replay.json
+patchwork-lab consumer agent --seed 27 --member a
+python -m patchwork_lab.consumer_study --check
 ```
 
 ## Resolve the retention rule at level seven

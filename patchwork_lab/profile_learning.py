@@ -8,6 +8,7 @@ from .profile_env import BUDGET, LEVELS, MEMBERS, ProfileEnv, layout_signature
 
 DEFAULT_LAYOUTS = paired.DEFAULT_LAYOUTS
 SEEDS = paired.SEEDS
+LEVEL_COUNT = len(LEVELS)
 FORMAT = "patchwork-profile-policy-v1"
 MODES = ("trained", "untrained", "masked_profile", "masked_fields", "always_default", "reference")
 ROWS = (*registry.ROWS, "rule:present", "rule:absent", "rule:unknown")
@@ -88,8 +89,8 @@ def validate(model):
     )
 
 
-def summarize(results):
-    score = registry.summarize(results, len(LEVELS))
+def summarize(results, levels=LEVEL_COUNT):
+    score = registry.summarize(results, levels)
     score["rule_correct"] = sum(r["rule_correct"] for r in results)
     score["per_rule"] = {}
     for rule in CHOICES:

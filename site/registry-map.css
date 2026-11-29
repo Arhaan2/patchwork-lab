@@ -79,6 +79,8 @@
 .trace-main .rm-profile tbody tr:last-child :is(th, td) { padding-bottom: .6rem; }
 .rm-profile [data-lookup-member="a"] td:last-child { color: var(--rm-a); font-weight: 650; }
 .rm-profile [data-lookup-member="b"] td:last-child { color: var(--rm-b); font-weight: 650; }
+.rm-profile [data-contract-member="a"] td:nth-child(3) { color: var(--rm-a); font-weight: 650; }
+.rm-profile [data-contract-member="b"] td:nth-child(3) { color: var(--rm-b); font-weight: 650; }
 @container (max-width: 47rem) {
   .registry-map .rm-board {
     --fold-columns: 3;
@@ -94,12 +96,12 @@
   }
 }
 @container (min-width: 27rem) and (max-width: 47rem) {
-  [data-study="profile"] .rm-board {
-    --fold-columns: 5;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+  :is([data-study="profile"], [data-study="consumer"]) .rm-board {
+    --fold-columns: var(--map-fold-columns);
+    grid-template-columns: repeat(var(--map-fold-columns), minmax(0, 1fr));
     grid-template-rows: repeat(4, minmax(1.37rem, auto));
   }
-  [data-study="profile"] .rm-board .rm-station {
+  :is([data-study="profile"], [data-study="consumer"]) .rm-board .rm-station {
     grid-column: var(--medium-column);
     grid-row: var(--medium-row) / span var(--lane-span);
   }
@@ -112,7 +114,7 @@
   .rm-profile tbody tr { display: grid; padding: .35rem; }
   .trace-main .rm-profile tbody :is(th, td) { width: auto; border: 0; padding: .05rem .2rem; }
   .trace-main .rm-profile tbody tr:last-child :is(th, td) { padding-bottom: .05rem; }
-  .rm-profile td:nth-child(3)::before { content: 'Opened · '; font-weight: normal; }
+  .rm-profile td::before { content: attr(data-heading) ' · '; font-weight: normal; }
 }
 @container (max-width: 19rem) {
   .rm-detail { padding: 0 .4rem .45rem; }
