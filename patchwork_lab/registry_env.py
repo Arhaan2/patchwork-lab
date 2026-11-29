@@ -154,6 +154,22 @@ def _layout(seed: int) -> _RegistryLayout:
     return _RegistryLayout(report, records, leaves, prefix, overrides)
 
 
+def _compact_repairs(case: _TraceCase, candidates: dict[str, str]) -> JsonObject:
+    grades = {}
+    for scope, component in candidates.items():
+        grades[scope] = {}
+        for edit in ("threshold", "bound"):
+            grade = case.grade(component, edit, [])
+            for key in ("passed", "summary", "evidence", "evidence_complete"):
+                del grade[key]
+            grades[scope][edit] = grade
+    return {
+        "scope": "local" if case.local_override else "shared",
+        "edit": "bound" if case.broken.operation == "max" else "threshold",
+        "grade_table": grades,
+    }
+
+
 def compact_case(seed: int) -> JsonObject:
     """Export the public records plus isolated grader data for the browser simulator."""
     layout = _layout(seed)
@@ -161,22 +177,12 @@ def compact_case(seed: int) -> JsonObject:
     for member in MEMBERS:
         route, handler = layout.route(member)
         case = layout.leaves[route[-1]]
-        grades = {}
-        for scope, component in layout.records[route[3]]["candidates"].items():
-            grades[scope] = {}
-            for edit in ("threshold", "bound"):
-                grade = case.grade(component, edit, [])
-                for key in ("passed", "summary", "evidence", "evidence_complete"):
-                    del grade[key]
-                grades[scope][edit] = grade
         members[member] = {
             "report": layout.report,
             "registry_range": layout.ranges[member],
             "route": route,
             "handler": handler,
-            "scope": "local" if case.local_override else "shared",
-            "edit": "bound" if case.broken.operation == "max" else "threshold",
-            "grade_table": grades,
+            **_compact_repairs(case, layout.records[route[3]]["candidates"]),
         }
     return deepcopy(
         {
@@ -191,6 +197,10 @@ def compact_case(seed: int) -> JsonObject:
 class RegistryEnv(RevisionEnv):
     """Inspect discovered public records and submit a repair with six ordered citations."""
 
+    _load_layout = staticmethod(_layout)
+    _levels = LEVELS
+    _level_count = "six"
+
     def __init__(self, *, budget: int = BUDGET):
         super().__init__(budget=budget)
 
@@ -199,7 +209,7 @@ class RegistryEnv(RevisionEnv):
             raise ValueError("Choose member a or b.")
         if type(seed) is not int or not -(2**63) <= seed < 2**63:
             raise ValueError("Seed must be a signed 64-bit integer.")
-        self._layout = _layout(seed)
+        self._layout = self._load_layout(seed)
         self._member = member
         self._visible = {ref["component"] for ref in self._layout.report["links"]}
         self._inspected.clear()
@@ -208,33 +218,38 @@ class RegistryEnv(RevisionEnv):
         self._ended = self._success = False
         return self._observation("report", self._layout.report), self._info()
 
-    def _grade(self, component: str, edit: str, evidence: list[str]) -> JsonObject:
+    def _active_records(self):
         layout = self._layout
         assert layout is not None
         route, handler = layout.route(self._member)
+        return route, {"active_handler": handler, "active_registry": route[4]}
+
+    def _grade(self, component: str, edit: str, evidence: list[str]) -> JsonObject:
+        layout = self._layout
+        assert layout is not None
+        route, details = self._active_records()
         grade = layout.leaves[route[-1]].grade(component, edit, [])
         active = [key in evidence for key in route]
         complete = [key for key in evidence if key in route] == route
-        first = [self._first.get(level) for level in LEVELS]
+        first = [self._first.get(level) for level in self._levels]
         correct = [choice == key for choice, key in zip(first, route, strict=True)]
         grade.update(
             active_route=route,
-            active_handler=handler,
+            **details,
             active_source=route[-1],
-            active_registry=route[-2],
-            handler_first_correct=correct[-1],
-            handler_cited=active[-1],
+            handler_first_correct=correct[5],
+            handler_cited=active[5],
             first_choices=first,
             first_choice_correct=correct,
             first_wrong_level=next(
-                (k for k, ok in zip(LEVELS, correct, strict=True) if not ok), None
+                (k for k, ok in zip(self._levels, correct, strict=True) if not ok), None
             ),
             level_evidence=active,
             evidence=list(evidence),
             evidence_complete=complete,
             passed=grade["failures"] == 0 and complete,
             summary=f"The {edit} edit on the {grade['scope']} policy failed {grade['failures']} "
-            f"behavioral checks. The submission cites {sum(active)} of six active records "
-            + ("in order." if complete else "without a complete ordered route."),
+            f"behavioral checks. The submission cites {sum(active)} of {self._level_count} "
+            "active records " + ("in order." if complete else "without a complete ordered route."),
         )
         return grade

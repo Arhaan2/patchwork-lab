@@ -7,8 +7,8 @@
 #choice thead th:first-child { width: 21%; }
 #choice td { font-family: var(--code); font-size: .9em; overflow-wrap: anywhere; }
 #choice tbody tr:last-child td { color: var(--accent); font-weight: 650; }
-[data-study="registry"] #choice td { font-family: inherit; font-variant-numeric: tabular-nums; }
-[data-study="registry"] .play-controls a + a { margin-inline-start: 0; }
+:is([data-study="registry"], [data-study="profile"]) #choice td { font-family: inherit; font-variant-numeric: tabular-nums; }
+:is([data-study="registry"], [data-study="profile"]) .play-controls a + a { margin-inline-start: 0; }
 .pair-members { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--rule); }
 .pair-member { min-width: 0; padding: 1rem 1.25rem 1.15rem 0; }
 .pair-member + .pair-member { border-inline-start: 1px solid var(--rule); padding-inline: 1.25rem 0; }
@@ -33,7 +33,7 @@
   background: white;
   border-radius: .65rem;
 }
-[data-study="registry"] .study-grid { align-items: start; }
+:is([data-study="registry"], [data-study="profile"]) .study-grid { align-items: start; }
 .registry-preview-panel #published-metric { margin: .3rem 0 .9rem; color: var(--secondary); }
 #visual-replay { padding: clamp(.85rem, 2vw, 1.5rem); }
 #map-heading { margin: 0 0 .8rem; }

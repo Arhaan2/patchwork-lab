@@ -6,6 +6,7 @@ from . import revision_learning as paired
 from .registry_env import BUDGET, LEVELS, MEMBERS, RegistryEnv, layout_signature
 
 DEFAULT_LAYOUTS = paired.DEFAULT_LAYOUTS
+LEVEL_COUNT = len(LEVELS)
 SEEDS = paired.SEEDS
 FORMAT = "patchwork-registry-policy-v1"
 MODES = ("trained", "untrained", "masked_schema", "masked_range", "always_preferred", "reference")
@@ -83,8 +84,8 @@ def validate(model):
     )
 
 
-def summarize(results):
-    score = paired.summarize(results, len(LEVELS))
+def summarize(results, levels=LEVEL_COUNT):
+    score = paired.summarize(results, levels)
     score["handler_correct"] = sum(r["handler_correct"] for r in results)
     score["per_handler"] = {}
     for handler in HANDLERS:

@@ -2,16 +2,17 @@
    read different values from one record before their source selections split. */
 (function (root) {
   'use strict';
-  const stages = ['Report', 'Manifest', 'Revision', 'Config', 'Binding', 'Registry', 'Source', 'Repair', 'Verdict'];
+  const registryStages = ['Report', 'Manifest', 'Revision', 'Config', 'Binding', 'Registry', 'Source', 'Repair', 'Verdict'];
+  const profileStages = ['Report', 'Manifest', 'Revision', 'Config', 'Binding', 'Registry', 'Handler', 'Rule', 'Repair', 'Verdict'];
   const systems = ['a', 'b'];
   const capitalize = word => word[0].toUpperCase() + word.slice(1);
 
-  function observedStop(member, index) {
+  function observedStop(member, index, stages, lookup) {
     if (index === 0) {
       const record = member.initial.data.component;
       return {identity: record, record, label: stages[index]};
     }
-    if (index <= 6) {
+    if (index <= member.route.length) {
       const step = member.trace[index - 1];
       const record = step.action.component;
       if (index === 6) {
@@ -19,10 +20,15 @@
         const handler = registry.links.find(link => link.component === record).key;
         return {identity: record, record, label: capitalize(handler), handler};
       }
+      if (index === 7 && lookup) {
+        const key = lookup.chosen;
+        const label = key === 'default' ? 'Default' : key === lookup.profile ? 'Profile rule' : key;
+        return {identity: record, record, label, rule: key};
+      }
       return {identity: record, record, label: stages[index]};
     }
-    const submission = member.trace[6];
-    if (index === 7) {
+    const submission = member.trace.at(-1);
+    if (index === stages.length - 2) {
       const {component, edit} = submission.action;
       return {identity: JSON.stringify([component, edit]), record: component, label: capitalize(edit)};
     }
@@ -32,13 +38,19 @@
 
   function snapshot(pair, frame) {
     const stops = [];
+    const profile = pair.members[0].route.length === 7;
+    const stages = profile ? profileStages : registryStages;
+    const lookups = !profile || frame < 6 ? [] : pair.members.map(member => {
+      const opened = frame >= 7 ? member.trace[6].action.component : undefined;
+      return root.ProfileLookup.read(member.trace[0].observation.data, member.trace[5].observation.data, opened);
+    });
     let split = false;
     stages.forEach((label, index) => {
       const reached = index <= frame;
-      const values = reached ? pair.members.map(m => observedStop(m, index)) : [{label}, {label}];
+      const values = reached ? pair.members.map((m, i) => observedStop(m, index, stages, lookups[i])) : [{label}, {label}];
       if (reached && values[0].identity !== values[1].identity) split = true;
       for (const [i, members] of (split ? systems : ['ab']).entries()) {
-        stops.push({frame: index, members, reached, ...values[i]});
+        stops.push({frame: index, stage: label, members, reached, ...values[i]});
       }
     });
     const ranges = frame < 5 ? [] : pair.members.map((member, i) => {
@@ -46,9 +58,9 @@
       const registry = member.trace[4].observation.data;
       return {member: systems[i], schema: config.export_schema,
         min: registry.preferred_min, max: registry.preferred_max,
-        handler: frame >= 6 ? observedStop(member, 6).handler : null};
+        handler: frame >= 6 ? observedStop(member, 6, stages).handler : null};
     });
-    return {stops, ranges};
+    return {stops, ranges, lookups, stages};
   }
 
   function element(tag, className, text) {
@@ -63,8 +75,8 @@
     const {members, reached, record, handler} = stop;
     const band = Math.floor(stop.frame / 3), cell = stop.frame % 3;
     const voice = members === 'ab' ? 'Systems A and B' : 'System ' + members.toUpperCase();
-    const words = [voice, stages[stop.frame]];
-    if (stop.label !== stages[stop.frame]) words.push(stop.label);
+    const words = [voice, stop.stage];
+    if (stop.label !== stop.stage) words.push(stop.label);
     if (record) words.push(record);
     if (!reached) words.push('later event');
     const name = words.join(', ');
@@ -72,11 +84,15 @@
     node.dataset.mapMembers = members;
     if (record) node.dataset.mapRecord = record;
     if (handler) node.dataset.mapHandler = handler;
+    if (stop.rule) node.dataset.mapRule = stop.rule;
     node.dataset.reached = String(reached);
     if (stop.frame === frame) node.setAttribute('aria-current', 'step');
     node.style.setProperty('--wide-column', stop.frame + 1);
     node.style.setProperty('--narrow-column', band % 2 ? 3 - cell : cell + 1);
     node.style.setProperty('--narrow-row', band * 2 + (members === 'b' ? 2 : 1));
+    const half = Math.floor(stop.frame / 5), position = stop.frame % 5;
+    node.style.setProperty('--medium-column', half % 2 ? 5 - position : position + 1);
+    node.style.setProperty('--medium-row', half * 2 + (members === 'b' ? 2 : 1));
     node.style.setProperty('--lane-span', members === 'ab' ? 2 : 1);
     if (onSeek) {
       node.type = 'button';
@@ -126,6 +142,33 @@
     return box;
   }
 
+  function profileTable(lookups) {
+    const table = element('table', 'rm-profile');
+    const same = lookups[0].profile === lookups[1].profile;
+    const caption = same ? 'Lookup · ' + lookups[0].profile + '.retention' : 'Retention rule lookup';
+    table.createCaption().textContent = caption;
+    const head = table.createTHead().insertRow();
+    const labels = ['System', 'Fields for this profile'];
+    const hasChoice = lookups.every(item => item.chosen !== null);
+    if (hasChoice) labels.push('Rule opened');
+    for (const label of labels) {
+      const th = element('th', '', label);
+      th.scope = 'col';
+      head.append(th);
+    }
+    const body = table.createTBody();
+    for (const [i, item] of lookups.entries()) {
+      const row = body.insertRow();
+      row.dataset.lookupMember = systems[i];
+      const name = element('th', '', 'System ' + systems[i].toUpperCase());
+      name.scope = 'row';
+      row.append(name);
+      row.insertCell().textContent = item.fields.map(field => item.profile + '.' + field).join(', ') || 'None';
+      if (hasChoice) row.insertCell().textContent = root.ProfileLookup.describe(item.chosen, item.profile);
+    }
+    return table;
+  }
+
   function drawLines(board, canvas) {
     const bounds = board.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
@@ -137,7 +180,7 @@
     ctx.scale(ratio, ratio);
     ctx.lineCap = ctx.lineJoin = 'round';
     const colors = getComputedStyle(board), anchors = new Map();
-    const narrow = getComputedStyle(board).getPropertyValue('--folded').trim() === '1';
+    const foldColumns = Number(colors.getPropertyValue('--fold-columns'));
     for (const node of board.querySelectorAll('.rm-station')) {
       const {mapFrame, mapMembers, reached} = node.dataset;
       const p = node.firstElementChild.getBoundingClientRect();
@@ -153,9 +196,9 @@
       const start = anchors.get((step - 1) + mapMembers[0]);
       ctx.beginPath();
       ctx.moveTo(start.x, start.y);
-      if (narrow && step % 3 === 0) {
+      if (foldColumns && step % foldColumns === 0) {
         // Turn around the edge of the folded route without crossing the station labels.
-        const right = step === 3;
+        const right = (step / foldColumns) % 2 === 1;
         const edge = right ? bounds.width - 5 : 5;
         const bend = right ? edge - 9 : edge + 9;
         ctx.lineTo(bend, start.y);
@@ -184,12 +227,15 @@
     observer.observe(board);
 
     function update(pair, frame) {
-      const {stops, ranges} = snapshot(pair, frame);
+      const {stops, ranges, lookups, stages} = snapshot(pair, frame);
+      board.style.setProperty('--map-columns', stages.length);
+      board.style.setProperty('--map-mobile-rows', Math.ceil(stages.length / 3) * 2);
       const focused = board.contains(document.activeElement) ? document.activeElement.dataset : null;
       board.replaceChildren(canvas, ...stops.map(s => station(s, frame, onSeek)));
       footer.replaceChildren();
-      if (ranges.length) footer.append(compatibilityChart(ranges));
-      footer.hidden = !ranges.length;
+      if (lookups.length) footer.append(profileTable(lookups));
+      else if (ranges.length) footer.append(compatibilityChart(ranges));
+      footer.hidden = !lookups.length && !ranges.length;
       drawLines(board, canvas);
       if (focused?.mapFrame !== undefined) {
         const buttons = board.querySelectorAll('[data-map-frame="' + focused.mapFrame + '"]');
