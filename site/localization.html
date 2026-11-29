@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-study="localization">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf2ef">
+  <meta name="description" content="Find one failing export among 1,000. Compare two repair agents on 64 held-out pairs and replay the group checks and patch decisions.">
+  <meta property="og:title" content="Find the failing export · Patchwork Lab">
+  <meta property="og:description" content="Replay a shared locator and two repair agents in a 64-layout retention pilot.">
+  <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/localization.html">
+  <title>Find the failing export · Patchwork Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="trace.css">
+  <link rel="stylesheet" href="registry-map.css">
+  <link rel="stylesheet" href="scale.css">
+  <link rel="stylesheet" href="localization.css">
+  <script src="localization-data.js" defer></script>
+  <script src="profile-lookup.js" defer></script>
+  <script src="consumer-contract.js" defer></script>
+  <script src="registry-map.js" defer></script>
+  <script src="revision-ui.js" defer></script>
+  <script src="localization.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#study">Skip to study</a>
+  <header class="masthead">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#replay">Replay</a></nav>
+  </header>
+  <main class="trace-main">
+    <header class="trace-intro" id="study" tabindex="-1">
+      <h1>Find the failing export</h1>
+      <p>One of 1,000 exports kept a record too long. A trained locator checks groups of exports and chooses one. Two investigators then trace its retention rule and decide where to apply the repair.</p>
+    </header>
+    <p class="notice" id="loc-fallback">Enable JavaScript to read the interactive results, or <a href="https://github.com/Arhaan2/patchwork-lab">open the experiment in the repository</a>.</p>
+    <div class="scale-grid" id="loc-results" hidden>
+      <section class="scale-panel" aria-labelledby="loc-score-title"><h2 id="loc-score-title">Paired repair results</h2>
+        <p class="scale-note">Both agents receive the same locator decision. A pair passes when the agent repairs both systems, including the consumer that inherits the rule.</p>
+        <table id="loc-scores"><caption class="sr-only">Held-out episode and pair results by investigator</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Frozen</th><th scope="col">Fresh</th></tr></thead><tbody></tbody></table>
+        <p class="scale-note" id="loc-method"></p><div class="loc-links"><a class="study-action" id="loc-open" href="#replay">Open episode replay</a><a id="loc-training-link" href="#training-failure" hidden>Replay the first training miss</a></div>
+      </section>
+      <section class="scale-panel" aria-labelledby="loc-stat-title"><h2 id="loc-stat-title">Finding the export</h2>
+        <p class="loc-stat"><strong id="loc-hits"></strong> layouts with the right export</p>
+        <div id="loc-hist" aria-label="Number of layouts by group checks used"></div>
+        <p class="scale-note" id="loc-training"></p>
+        <details><summary>Checkpoint fingerprints</summary><dl id="loc-fingerprints" class="scale-fields"></dl></details>
+      </section>
+    </div>
+    <section class="scale-replay" id="replay" tabindex="-1" aria-labelledby="loc-replay-title" hidden>
+      <header class="scale-heading"><div><h2 id="loc-replay-title">Episode replay</h2><p id="loc-selection" class="scale-note"></p></div>
+        <div class="loc-links"><a id="loc-switch" href="#training-failure" hidden>View training miss</a><a href="#replay" id="loc-permalink">Link to this event</a></div></header>
+      <div class="scale-panel scale-reader">
+        <div class="scale-filters">
+          <label class="scale-select">Agent <select id="loc-agent"><option value="frozen">Frozen level eight</option><option value="fresh">Freshly trained</option></select></label>
+          <label class="scale-select">System <select id="loc-member"><option value="a">System A</option><option value="b">System B</option></select></label>
+          <label class="scale-select scale-event">Event <select id="loc-event"></select></label>
+        </div>
+        <figure class="loc-search" id="loc-search" aria-labelledby="loc-figure-title">
+          <figcaption><h3 id="loc-figure-title"></h3><p id="loc-figure-note"></p></figcaption>
+          <div class="loc-track" aria-hidden="true"><i id="loc-before"></i><b id="loc-after"></b></div>
+          <div class="loc-axis" aria-hidden="true"><span>Export 1</span><span id="loc-last"></span></div>
+          <dl class="loc-round" id="loc-round"></dl>
+        </figure>
+        <div id="loc-map" hidden></div>
+        <div class="scale-transport" aria-label="Replay controls"><button type="button" id="loc-prev">Previous</button><span id="loc-position" aria-live="polite"></span><button type="button" id="loc-next">Next</button><button type="button" id="loc-play">Play</button></div>
+        <article class="scale-detail" aria-labelledby="loc-title">
+          <h3 id="loc-title"></h3><p id="loc-note"></p>
+          <dl id="loc-fields" class="scale-fields"></dl>
+          <div id="loc-code" class="scale-code"></div>
+          <details><summary>Recorded event</summary><pre id="loc-raw" tabindex="0"></pre></details>
+        </article>
+      </div>
+    </section>
+    <footer class="scale-footer"><a href="scale.html#study">1,000-endpoint repair study</a><a href="./">All Patchwork Lab studies</a><a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/localization-v1.json">Pilot experiment record</a></footer>
+  </main>
+</body></html>

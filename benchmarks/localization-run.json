@@ -1,0 +1,12 @@
+{
+  "format": "patchwork-localization-study-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 4.298,
+  "artifact_sha256": {
+    "benchmarks/localization-v1.json": "96dd7decb711cdc9ca36ded5681f3e79ccf74d5d52e3d8ddd6637cd10907848a",
+    "site/localization-data.js": "c54a31c003d9a82c6d5cf5c9d72714e72d276ea928b89c3725beef380cf0ff8a"
+  }
+}

@@ -1,6 +1,6 @@
 # Patchwork Lab
 
-[Compare the agents at scale](https://arhaan2.github.io/patchwork-lab/scale.html#study) · [Replay the held-out pair](https://arhaan2.github.io/patchwork-lab/scale.html#replay) · [Train the original level-eight investigator](https://arhaan2.github.io/patchwork-lab/consumer.html#training) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
+[Find the failing export](https://arhaan2.github.io/patchwork-lab/localization.html#study) · [Replay the group checks and repair](https://arhaan2.github.io/patchwork-lab/localization.html#replay) · [Compare the agents at scale](https://arhaan2.github.io/patchwork-lab/scale.html#study) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
 
 Patchwork Lab is an offline environment for training and evaluating defensive code-repair agents. Each episode opens with a failed policy check, its input, the observed output, and the expected output. The agent inspects a generated software ownership tree, finds the Python policy function that governs the affected component, and submits corrected source with the records that justify the edit.
 
@@ -25,6 +25,25 @@ In a local checkout, open `site/index.html` in a browser to inspect the recordin
 ```sh
 patchwork-lab demo --seed 17 --format replay-js > site/replay.js
 ```
+
+## Locate one failing export among 1,000
+
+The batch report gives the requested retention, the expected and actual outputs for one failure, and an ordered list of 1,000 opaque export IDs. The locator can test a range of that list. Each group check returns one bit indicating whether any export in the range produced the wrong output. A single export selection ends the search. Selecting the failing export opens its real eight-record repair episode with ten repair actions available. Selecting a healthy export ends the episode immediately.
+
+The locator always tests the first half of its remaining candidates. Training determines which half to keep after a passing or failing check. It evaluates all four possible response rules on the same 64 training layouts (seeds 5000–5063) and selects by the reward for the final export selection. The winning rule keeps the tested interval when it fails and the complement when it passes. Every repair policy receives the same locator actions on both members of each test pair.
+
+The 64 held-out layouts (seeds 4000–4063) are separate from locator fitting and from the two repair checkpoints' earlier training. The locator found all 64 exports, four in nine checks and 60 in ten. The original level-eight checkpoint and the scale-trained checkpoint each repaired 128/128 episodes and 64/64 pairs. Each passed 3,515 behavioral probes with zero consumer regressions. In the control where the failing export was named from the start, each also repaired 128/128 episodes.
+
+No held-out episode failed. In the recorded first test pair, layout 4000, the locator selected the 54th export. Both agents traced the same reversed bound. In A the consumer needed 51 days, so they installed a local 19-day override. In B the consumer also needed 19 days, so they corrected the shared rule. [Held-out replay](https://arhaan2.github.io/patchwork-lab/localization.html#replay) · [Scorecard and per-layout outcomes](benchmarks/localization-v1.json)
+
+The first failure **during training** occurred on seed 5000. The candidate rule kept the first 500 exports after their check passed, discarding the half that contained the fault. Its eventual selection retained exactly the required 50 days. The environment rejected that selection and ended the episode before repair. [Replay the first training miss](https://arhaan2.github.io/patchwork-lab/localization.html#training-failure)
+
+```sh
+python -m patchwork_lab.localization_study --check
+patchwork-lab localization agent --seed 4000 --member a
+```
+
+In the JSON Lines session, send `{"type":"check_group","start":0,"stop":500}` to test the first 500 exports. Range offsets start at zero and exclude the stop offset. Send `{"type":"select_export","component":"<manifest ID>"}` to commit to one export. A correct selection returns the usual failed-export report. Continue with the public `inspect` and `submit` actions. To regenerate the result and capture local run metadata, run `python -m patchwork_lab.localization_study --metadata outputs/localization-run.json` from the repository root after creating the `outputs` directory.
 
 ## Eight-level repair across 3,000 layouts
 
