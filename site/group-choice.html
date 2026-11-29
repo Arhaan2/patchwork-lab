@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-study="group-choice">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf2ef">
+  <meta name="description" content="Two locators receive the same batch clue and ten checks to find one failing export. Compare their decisions on 64 held-out layouts.">
+  <meta property="og:title" content="Choosing the next group · Patchwork Lab">
+  <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/group-choice.html">
+  <title>Choosing the next group · Patchwork Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="trace.css">
+  <link rel="stylesheet" href="scale.css">
+  <link rel="stylesheet" href="group-choice.css">
+  <script src="group-choice-data.js" defer></script>
+  <script src="profile-lookup.js" defer></script>
+  <script src="consumer-contract.js" defer></script>
+  <script src="revision-ui.js" defer></script>
+  <script src="group-choice.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#study">Skip to study</a>
+  <header class="masthead">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#replay">Replay</a></nav>
+  </header>
+  <main class="trace-main">
+    <header class="trace-intro" id="study" tabindex="-1">
+      <h1>Choosing the next group</h1>
+      <p>One export in a batch of 1,000 failed its retention check. A trained locator can follow a batch clue. A second locator halves the remaining candidates. Each gets ten checks to choose an export for repair.</p>
+    </header>
+    <p class="notice" id="gc-fallback">Enable JavaScript to explore the comparison and replay. <a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/group-choice-v1.json">Read the experiment record</a>.</p>
+    <div class="scale-grid" id="gc-results" hidden>
+      <section class="scale-panel"><h2>Held-out comparison</h2>
+        <dl id="gc-cost" class="gc-cost"></dl>
+        <table id="gc-scores"><caption class="sr-only">Search and repair outcomes for both locators</caption><thead><tr><th scope="col">Measure</th><th scope="col">Trained</th><th scope="col">Halving</th></tr></thead><tbody></tbody></table>
+        <p class="scale-note" id="gc-paired"></p>
+        <div class="gc-links"><a id="gc-open" class="study-action" href="#replay">Replay the first divergence</a><a id="gc-miss" href="#first-miss" hidden>Replay the first missed export</a></div>
+        <details><summary>Conditional repairs and regressions</summary><table id="gc-repairs"><caption class="sr-only">Repair outcomes after the correct export was identified</caption><thead><tr><th scope="col">Measure</th><th scope="col">Trained</th><th scope="col">Halving</th></tr></thead><tbody></tbody></table></details>
+      </section>
+      <section class="scale-panel"><h2>When the clue applied</h2>
+        <p class="scale-note">Mean group checks per layout, grouped afterward by where the failing export appeared. Unsuccessful searches count.</p>
+        <table id="gc-clues"><caption class="sr-only">Group checks by clue and locator</caption><thead><tr><th scope="col">Clue</th><th scope="col">Layouts</th><th scope="col">Trained</th><th scope="col">Halving</th></tr></thead><tbody></tbody></table>
+        <details><summary>Training and controls</summary><p id="gc-training"></p><p id="gc-ablated"></p><dl class="scale-fields" id="gc-hashes"></dl></details>
+      </section>
+    </div>
+    <section class="scale-replay" id="replay" tabindex="-1" aria-labelledby="gc-replay-title" hidden>
+      <header class="scale-heading"><div><h2 id="gc-replay-title">Paired episode replay</h2><p id="gc-selection" class="scale-note"></p></div><div class="gc-links"><a id="gc-switch" hidden></a><a id="gc-permalink" href="#replay">Link to this event</a></div></header>
+      <div class="scale-panel scale-reader">
+        <div class="scale-filters">
+          <label class="scale-select">Repair agent <select id="gc-agent"><option value="frozen">Level-eight</option><option value="fresh">Scale-trained</option></select></label>
+          <label class="scale-select">System <select id="gc-member"><option value="a">System A</option><option value="b">System B</option></select></label>
+          <label class="scale-select scale-event">Event <select id="gc-event"></select></label>
+        </div>
+        <div id="gc-comparison">
+          <header class="gc-event-head"><h3 id="gc-title"></h3><p id="gc-context"></p></header>
+          <div id="gc-lanes"></div>
+          <p id="gc-legend" class="gc-legend">One square per export <span><i class="gc-tested"></i>Tested and retained</span><span><i class="gc-kept"></i>Retained outside check</span><span><i class="gc-clear"></i>Tested and cleared</span></p>
+        </div>
+        <div class="scale-transport" aria-label="Replay controls">
+          <button type="button" id="gc-prev">Previous</button><span id="gc-position" aria-live="polite"></span><button type="button" id="gc-next">Next</button><button type="button" id="gc-play">Play</button>
+          <a href="#replay" id="gc-jump">First divergence</a>
+        </div>
+        <details class="gc-raw"><summary>Recorded evidence</summary><pre id="gc-raw" tabindex="0"></pre></details>
+      </div>
+    </section>
+    <footer class="scale-footer"><a href="localization.html#study">Earlier localization pilot</a><a href="./">All Patchwork Lab studies</a><a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/group-choice-v1.json">Experiment record</a></footer>
+  </main>
+</body></html>

@@ -1,0 +1,5369 @@
+{
+  "format": "patchwork-group-choice-study-v1",
+  "generator_version": "patchwork-group-choice-1",
+  "config": {
+    "training_seed_range": [
+      7000,
+      7063
+    ],
+    "test_seed_range": [
+      8000,
+      8063
+    ],
+    "train_layouts": 64,
+    "test_layouts": 64,
+    "group_budget": 10,
+    "repair_budget": 10,
+    "exports_per_layout": 1000,
+    "miss_cost": 10,
+    "selection_order": "Ascending layout seed, then first check with different tested IDs."
+  },
+  "agents": {
+    "frozen": {
+      "checkpoint_sha256": "5504b5322bd444b1b64e1c9f29f1fedca91776312eafa4a19281c2d68b470e55",
+      "training_layouts": 801,
+      "training_episodes": 1602
+    },
+    "fresh": {
+      "checkpoint_sha256": "7e6d9a239253197ff46fbb09f5a505b321347a251d7eab6d55e720db71f41836",
+      "training_layouts": 2000,
+      "training_episodes": 4000
+    }
+  },
+  "locator": {
+    "format": "patchwork-group-choice-locator-v1",
+    "groups": {
+      "revision": {
+        "batches": 21,
+        "hits": 15
+      },
+      "schedule": {
+        "batches": 22,
+        "hits": 19
+      }
+    },
+    "neutral_batches": 21,
+    "training": {
+      "layouts": 64,
+      "manifest_sha256": "18ce18d46017f615cb20b070a84bae89166ac359f072e4395eeb0777ae11ef12",
+      "seed_range": [
+        7000,
+        7063
+      ]
+    },
+    "prior_hits": 1,
+    "prior_misses": 1,
+    "miss_cost": 10,
+    "checkpoint_sha256": "337a02176b505a8082d91a78504f64a913481661286afea9881683eee39ac5c2"
+  },
+  "scores": {
+    "layouts": 64,
+    "locators": {
+      "trained": {
+        "layouts": 64,
+        "located": 60,
+        "checks": 567,
+        "mean_checks": 8.859375,
+        "histogram": {
+          "7": 11,
+          "8": 19,
+          "9": 2,
+          "10": 32
+        },
+        "unresolved_selections": 7,
+        "repairs": {
+          "frozen": {
+            "episodes": 128,
+            "started": 120,
+            "verified": 120,
+            "pairs": 60,
+            "checks": 3150,
+            "regressions": 0
+          },
+          "fresh": {
+            "episodes": 128,
+            "started": 120,
+            "verified": 120,
+            "pairs": 60,
+            "checks": 3150,
+            "regressions": 0
+          }
+        }
+      },
+      "halving": {
+        "layouts": 64,
+        "located": 64,
+        "checks": 639,
+        "mean_checks": 9.984375,
+        "histogram": {
+          "9": 1,
+          "10": 63
+        },
+        "unresolved_selections": 0,
+        "repairs": {
+          "frozen": {
+            "episodes": 128,
+            "started": 128,
+            "verified": 128,
+            "pairs": 64,
+            "checks": 3346,
+            "regressions": 0
+          },
+          "fresh": {
+            "episodes": 128,
+            "started": 128,
+            "verified": 128,
+            "pairs": 64,
+            "checks": 3346,
+            "regressions": 0
+          }
+        }
+      }
+    },
+    "cost_comparison": {
+      "fewer": 32,
+      "equal": 31,
+      "more": 1
+    },
+    "clue_outcomes": {
+      "relevant": {
+        "layouts": 32,
+        "locators": {
+          "trained": {
+            "checks": 247,
+            "located": 32
+          },
+          "halving": {
+            "checks": 320,
+            "located": 32
+          }
+        }
+      },
+      "incidental": {
+        "layouts": 7,
+        "locators": {
+          "trained": {
+            "checks": 70,
+            "located": 3
+          },
+          "halving": {
+            "checks": 69,
+            "located": 7
+          }
+        }
+      },
+      "neutral": {
+        "layouts": 25,
+        "locators": {
+          "trained": {
+            "checks": 250,
+            "located": 25
+          },
+          "halving": {
+            "checks": 250,
+            "located": 25
+          }
+        }
+      }
+    },
+    "clue_blind": {
+      "layouts": 64,
+      "checks": 639,
+      "located": 64
+    },
+    "divergent_layouts": 39,
+    "first_divergence": {
+      "seed": 8000,
+      "check": 1
+    },
+    "first_miss": {
+      "seed": 8017,
+      "locator": "trained"
+    },
+    "cases": [
+      {
+        "seed": 8000,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8001,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 98,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 98,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 98,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 98,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8002,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8003,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8004,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8005,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 9,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8006,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8007,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 7,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8008,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8009,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 7,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8010,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8011,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8012,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 7,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8013,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8014,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8015,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8016,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8017,
+        "signal": "schedule",
+        "clue_outcome": "incidental",
+        "locators": {
+          "trained": {
+            "located": false,
+            "checks": 10,
+            "remaining": 2,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 0,
+                "verified": 0,
+                "pairs": 0,
+                "checks": 0,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 0,
+                "verified": 0,
+                "pairs": 0,
+                "checks": 0,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8018,
+        "signal": "revision",
+        "clue_outcome": "incidental",
+        "locators": {
+          "trained": {
+            "located": false,
+            "checks": 10,
+            "remaining": 2,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 0,
+                "verified": 0,
+                "pairs": 0,
+                "checks": 0,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 0,
+                "verified": 0,
+                "pairs": 0,
+                "checks": 0,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8019,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8020,
+        "signal": "revision",
+        "clue_outcome": "incidental",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 2,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8021,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 7,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8022,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8023,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8024,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8025,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8026,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8027,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8028,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8029,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 7,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8030,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8031,
+        "signal": "schedule",
+        "clue_outcome": "incidental",
+        "locators": {
+          "trained": {
+            "located": false,
+            "checks": 10,
+            "remaining": 2,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 0,
+                "verified": 0,
+                "pairs": 0,
+                "checks": 0,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 0,
+                "verified": 0,
+                "pairs": 0,
+                "checks": 0,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8032,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8033,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8034,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8035,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8036,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 7,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8037,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8038,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8039,
+        "signal": "revision",
+        "clue_outcome": "incidental",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 2,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 9,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 9
+        }
+      },
+      {
+        "seed": 8040,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8041,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8042,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8043,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8044,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8045,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8046,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8047,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8048,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 7,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8049,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 7,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8050,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8051,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8052,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 7,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8053,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 9,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8054,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8055,
+        "signal": "none",
+        "clue_outcome": "neutral",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": null,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8056,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8057,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 7,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8058,
+        "signal": "revision",
+        "clue_outcome": "incidental",
+        "locators": {
+          "trained": {
+            "located": false,
+            "checks": 10,
+            "remaining": 2,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 0,
+                "verified": 0,
+                "pairs": 0,
+                "checks": 0,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 0,
+                "verified": 0,
+                "pairs": 0,
+                "checks": 0,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 56,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8059,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8060,
+        "signal": "schedule",
+        "clue_outcome": "incidental",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 10,
+            "remaining": 2,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 84,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 84,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 84,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 84,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8061,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 7,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8062,
+        "signal": "schedule",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "schedule",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 70,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      },
+      {
+        "seed": 8063,
+        "signal": "revision",
+        "clue_outcome": "relevant",
+        "locators": {
+          "trained": {
+            "located": true,
+            "checks": 8,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "revision",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          },
+          "halving": {
+            "located": true,
+            "checks": 10,
+            "remaining": 1,
+            "repairs": {
+              "frozen": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              },
+              "fresh": {
+                "episodes": 2,
+                "started": 2,
+                "verified": 2,
+                "pairs": 1,
+                "checks": 42,
+                "regressions": 0
+              }
+            },
+            "groups": [
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half",
+              "half"
+            ]
+          }
+        },
+        "first_divergent_check": 1,
+        "clue_blind": {
+          "located": true,
+          "checks": 10
+        }
+      }
+    ],
+    "manifest_sha256": "f363c7facbe0cfaea12c8a51d262d6680f0c4bbb65b3acad6c013e1c1249de2f"
+  },
+  "replay_selection": {
+    "seed": 8000,
+    "selection": "first_divergence",
+    "first_divergence": {
+      "seed": 8000,
+      "check": 1
+    }
+  }
+}

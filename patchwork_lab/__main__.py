@@ -20,6 +20,7 @@ from .consumer_env import ConsumerEnv
 from .corpus import SPLITS, benchmark, json_line, specifications
 from .environment import RepairEnv
 from .experiment import ExperimentConfig, evaluate, fit, load_checkpoint, save_json, unpack
+from .group_choice_env import GroupChoiceEnv
 from .learning import ACTION_LABELS, run_policy
 from .localization_env import LocalizationEnv
 from .profile_env import ProfileEnv
@@ -184,6 +185,13 @@ def cli(argv: list[str] | None = None) -> int:
             consumer_learning,
             consumer_learning.MEMBERS,
         ),
+        (
+            "group-choice",
+            "choose a batch group to check, identify the failing export, and repair it",
+            GroupChoiceEnv,
+            consumer_learning,
+            consumer_learning.MEMBERS,
+        ),
     )
     for name, description, environment, learning, members in studies:
         study = sub.add_parser(name, help=description)
@@ -197,7 +205,7 @@ def cli(argv: list[str] | None = None) -> int:
             required=True,
             help="select the simulated case (the report alone is sent to the agent)",
         )
-        if name in ("scale", "localization"):
+        if name in ("scale", "localization", "group-choice"):
             # These studies run matched-checkpoint experiments through their study modules.
             continue
         fit_cmd = commands.add_parser(
