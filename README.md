@@ -1,10 +1,10 @@
 # Patchwork Lab
 
-[Train the six-level investigator](https://arhaan2.github.io/patchwork-lab/registry.html#training) · [Replay the handler decision](https://arhaan2.github.io/patchwork-lab/registry.html#divergence) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
+[Train the seven-level investigator](https://arhaan2.github.io/patchwork-lab/profile.html#training) · [Replay the retention rule decision](https://arhaan2.github.io/patchwork-lab/profile.html#divergence) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
 
 Patchwork Lab is an offline environment for training and evaluating defensive code-repair agents. Each episode opens with a failed policy check, its input, the observed output, and the expected output. The agent inspects a generated software ownership tree, finds the Python policy function that governs the affected component, and submits corrected source with the records that justify the edit.
 
-The original edit-selection study has 3,000 seeded systems with 1,000 leaf components each and seven or eight levels including the root and leaves. Later studies train the investigator to choose where to patch, select an edit, and follow an active revision through five records. The six-level study adds a handler registry and asks the investigator to combine evidence from two records. All studies run locally on CPU.
+The original edit-selection study has 3,000 seeded systems with 1,000 leaf components each and seven or eight levels including the root and leaves. Later studies train the investigator to choose where to patch, select an edit, and follow an active revision through five records. The six-level study adds a handler registry. At level seven the agent remembers which export profile ran and uses the selected handler’s field declarations to find the governing retention rule. All studies run locally on CPU.
 
 ## Run an episode
 
@@ -24,6 +24,34 @@ In a local checkout, open `site/index.html` in a browser to inspect the recordin
 
 ```sh
 patchwork-lab demo --seed 17 --format replay-js > site/replay.js
+```
+
+## Resolve the retention rule at level seven
+
+Both members of a pair start with the same failure and follow the same manifest, revision, configuration, binding, registry and handler. The manifest names the export profile. At the handler a single field differs between the two systems. If the active profile declares `retention`, the agent should open that profile’s rule. If it declares only `compression`, the agent should open the handler default. Another profile also declares retention, so finding that word alone is insufficient.
+
+The seventh inspection opens the rule’s source code. The agent chooses the shared owner or a local override from the sibling contract, corrects the threshold or bound, and submits seven ordered citations. A nine-action budget allows one extra inspection. The grader runs the target and sibling checks. A pair earns a pass only when both episodes succeed.
+
+The investigator is a contextual bandit. Its inputs include an exact field lookup computed from the manifest and handler records it opened. From the terminal reward it learns which rule to open for each lookup outcome, which earlier records to follow, and which repair to submit. Training and frozen evaluation use the same environment. The browser workbench lets visitors train in batches, freeze at any point, inspect the held-out scorecard and replay the choices their checkpoint made.
+
+On CPU, each of three training seeds (17, 61 and 109) saw 801 training pairs, then passed all 113 validation pairs and all 86 held-out test pairs with frozen weights. The test covered both handlers, both rule sources and all four repairs. Sixteen ordered field tables appeared under different active profiles that required opposite rule choices. [Experiment record](benchmarks/profile-v1.json)
+
+| Frozen investigator, training seed 17 | Correct first rule inspection | Verified repairs | Both members repaired |
+| --- | ---: | ---: | ---: |
+| Trained | 172 / 172 | 172 / 172 | 86 / 86 |
+| Before training | 0 / 172 | 0 / 172 | 0 / 86 |
+| Export profile hidden | 86 / 172 | 86 / 172 | 0 / 86 |
+| Handler fields hidden | 86 / 172 | 86 / 172 | 0 / 86 |
+| Always use handler default | 86 / 172 | 86 / 172 | 0 / 86 |
+
+In held-out layout 27, both runs reach the fallback handler with the `archive` profile. System A declares `archive.retention`, so the agent opens the archive rule and corrects its bound. System B declares `archive.compression`, so it opens the handler default and corrects its threshold. Both repairs preserve the healthy siblings. [Jump to the two rule choices](https://arhaan2.github.io/patchwork-lab/profile.html#divergence)
+
+```sh
+patchwork-lab profile train --policy-seed 17 --output outputs/profile-policy.json
+patchwork-lab profile evaluate --checkpoint outputs/profile-policy.json --cases --output outputs/profile-test.json
+patchwork-lab profile replay --checkpoint outputs/profile-policy.json --seed 27 --output outputs/profile-replay.json
+patchwork-lab profile agent --seed 27 --member a
+python -m patchwork_lab.profile_study --check
 ```
 
 ## Resolve the handler at level six

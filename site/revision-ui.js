@@ -3,6 +3,7 @@
 (() => {
   const owners = {shared: "Shared policy", local: "Local override"};
   const edits = {threshold: "Correct the threshold", bound: "Correct the bound"};
+  const profileRule = typeof module !== "undefined" && module.exports ? require("./profile-lookup.js") : window.ProfileLookup;
   const human = (key) => key.replaceAll("_", " ").replace(/\bid\b/g, "ID").replace(/^./, (s) => s.toUpperCase());
 
   // Build the explanation from the records this investigator actually read.
@@ -27,7 +28,7 @@
       ["Export", report.component], ["Observed retention", report.actual + " days"],
       ["Expected cap", report.expected + " days"], ["Source snapshots", report.source_snapshots]
     ], text: report.summary, raw: initial}];
-    let previous = report, binding, configuration;
+    let previous = report, binding, configuration, manifest;
     for (const step of member.trace) {
       const observed = step.observation.data;
       if (step.action.type === "inspect") {
@@ -35,6 +36,10 @@
         const choices = previous.links.map(link => ({...link, chosen: link.component === step.action.component}));
         const rows = [["From record", previous.component]];
         if (observed.selector_name) rows.push(["Read from " + human(observed.kind).toLowerCase(), human(observed.selector_name) + " · " + observed.selector]);
+        if (observed.export_profile) {
+          manifest = observed;
+          rows.push(["Export profile", manifest.export_profile]);
+        }
         if (observed.kind === "configuration" && Number.isInteger(observed.export_schema)) {
           configuration = observed;
           rows.push(["Export schema", "v" + configuration.export_schema]);
@@ -46,18 +51,26 @@
           // At the registry read, the handler action is still in the future.
           if (previous === registry) resolution.chosen = choices.find(link => link.chosen).key;
           else {
-            for (const link of registry.links) rows.push([human(link.key) + " source", link.component]);
+            for (const link of registry.links) rows.push([human(link.key) + (manifest ? " handler" : " source"), link.component]);
           }
+        }
+        let lookup = null;
+        if (observed.kind === "handler") {
+          lookup = profileRule.read(manifest, observed);
+          rows.push(["Fields declared by this handler", observed.profile_fields.map(row => row.profile + "." + row.field).join("\n")]);
+        } else if (previous.kind === "handler") {
+          lookup = profileRule.read(manifest, previous, step.action.component);
+          rows.push(["Handler record", previous.component], ["Profile from manifest", manifest.component]);
         }
         if (observed.candidates) {
           binding = observed;
           rows.push(["Shared policy", binding.candidates.shared], ["Local override", binding.candidates.local]);
         }
-        const kind = resolution?.chosen ? "Handler source" : human(observed.kind);
+        const kind = previous.kind === "handler" ? "Retention rule" : resolution?.chosen && !manifest ? "Handler source" : human(observed.kind);
         result.push({kind: "inspect", level, title: "Level " + level + " · " + kind, rows,
           selectorLabel: previous.selector_name && human(previous.selector_name), selector: previous.selector, selected: step.action.component,
-          resolution,
-          text: observed.summary, choices, code: observed.source ? [["Effective source", observed.source]] : [], raw: {evidence: previous, transition: step}});
+          resolution, lookup,
+          text: observed.summary, choices, code: observed.source ? [[manifest ? "Source inspected" : "Effective source", observed.source]] : [], raw: {evidence: previous, transition: step}});
         previous = observed;
       } else {
         const choice = step.decision;
@@ -91,11 +104,32 @@
       if (a.kind === "registry" && b.kind === "registry") {
         return a.preferred_min !== b.preferred_min || a.preferred_max !== b.preferred_max;
       }
+      if (a.kind === "handler" && b.kind === "handler") {
+        const keys = record => record.profile_fields.map(row => row.profile + "." + row.field).sort().join("\n");
+        return keys(a) !== keys(b);
+      }
       return a.selector_name === "active_revision" && a.selector !== b.selector;
     });
     return {paths, first, evidence};
   }
-  if (typeof module !== "undefined" && module.exports) module.exports = {frames, compare};
+  function lookupNote(frames, evidence, first) {
+    const [a, b] = frames.map(frame => frame.lookup);
+    function declaration(item, system) {
+      if (item.fields.includes("retention")) return system + " declares " + item.profile + ".retention.";
+      const keys = item.fields.map(field => item.profile + "." + field).join(", ");
+      return (keys ? system + " lists " + keys : system + " has no fields for " + item.profile) +
+        ", so its handler default supplies retention.";
+    }
+    let note = (first ? "First different choice. " : evidence ? "First different evidence. " : "") +
+      declaration(a, "A") + " " + declaration(b, "B");
+    if (a.chosen !== null && b.chosen !== null) {
+      const choice = item => profileRule.describe(item.chosen, item.profile).toLowerCase();
+      note += a.chosen === b.chosen ? " The agent opened the same " + choice(a) + " in both runs." :
+        " The agent opened the " + choice(a) + " in A and the " + choice(b) + " in B.";
+    }
+    return note;
+  }
+  if (typeof module !== "undefined" && module.exports) module.exports = {frames, compare, lookupNote};
   if (typeof document === "undefined") return;
 
   const id = (key) => document.getElementById(key);
@@ -104,9 +138,11 @@
     if (text != null) el.textContent = text;
     return el;
   };
-  const registryStudy = document.documentElement.dataset.study === "registry";
-  const api = registryStudy ? window.RegistryStudy : window.RevisionStudy;
-  const data = registryStudy ? window.PATCHWORK_REGISTRY : window.PATCHWORK_REVISION;
+  const study = document.documentElement.dataset.study || "revision";
+  const registryStudy = study === "registry", profileStudy = study === "profile";
+  const visualStudy = registryStudy || profileStudy;
+  const api = {registry: window.RegistryStudy, profile: window.ProfileStudy, revision: window.RevisionStudy}[study];
+  const data = {registry: window.PATCHWORK_REGISTRY, profile: window.PATCHWORK_PROFILE, revision: window.PATCHWORK_REVISION}[study];
   const mode = new URLSearchParams(location.search).get("view");
   if (mode === "lab" || mode === "replay") {
     document.documentElement.setAttribute("data-compact", "");
@@ -116,7 +152,7 @@
   const ready = api && data?.replay?.members?.length === 2;
   let model, score, ownPair, pair, comparison, own = false, current = 0;
   let playbackTimer = null, previewTarget = null;
-  const hasMap = registryStudy && ready && window.RegistryMap;
+  const hasMap = visualStudy && ready && window.RegistryMap;
   const replayMap = hasMap && window.RegistryMap.mount(id("registry-map"), seek);
   const previewMap = hasMap && window.RegistryMap.mount(id("registry-preview"), (index, members) => {
     previewTarget = {index, members};
@@ -124,7 +160,7 @@
   });
 
   function updatePreview() {
-    if (!registryStudy) return;
+    if (!visualStudy) return;
     const previewPair = score ? ownPair : data.replay;
     const sourceFrame = previewPair.members[0].route.length;
     const metric = score ? score.summary : data.trained.summary;
@@ -189,17 +225,19 @@
   }
   function freeze() {
     score = api.test(model);
-    if (registryStudy) {
+    if (visualStudy) {
       ownPair = api.replay(model);
       updatePreview();
     }
     const grade = score.summary;
     id("result-note").textContent = "After " + model.episodes + " training episodes, your investigator repaired both members in " + grade.both_repaired + " of " + grade.layouts + " held-out pairs.";
-    const metrics = [[registryStudy ? "Six-record route" : "Five-record route", grade.route_correct]];
-    if (registryStudy) metrics.push(["Handler source", grade.handler_correct]);
+    const routeNames = {profile: "Seven-record route", registry: "Six-record route", revision: "Five-record route"};
+    const metrics = [[routeNames[study], grade.route_correct]];
+    if (visualStudy) metrics.push([profileStudy ? "Handler choice" : "Handler source", grade.handler_correct]);
+    if (profileStudy) metrics.push(["Retention rule choice", grade.rule_correct]);
     metrics.push(["Repair owner", grade.owner_correct], ["Source edit", grade.edit_correct], ["Verified repair", grade.full_repairs]);
     drawTable("stages", metrics.map(([key, n]) => [key, n + " / " + grade.episodes]));
-    const names = {trained:"Your investigator", untrained:"Untrained", masked_manifest:"Active revision hidden", masked_schema:"Export schema hidden", masked_range:"Registry range hidden", always_preferred:"Always preferred", wrong_route:"Wrong route", reference:"Scripted reference"};
+    const names = {trained:"Your investigator", untrained:"Untrained", masked_manifest:"Active revision hidden", masked_schema:"Export schema hidden", masked_range:"Registry range hidden", always_preferred:"Always preferred", masked_profile:"Export profile hidden", masked_fields:"Handler fields hidden", always_default:"Always handler default", wrong_route:"Wrong route", reference:"Scripted reference"};
     drawTable("scores", Object.entries(score.policies).map(([key, s]) => [names[key] ?? human(key), s.both_repaired + " / " + s.layouts]));
     update("Policy frozen. Replay both episodes to inspect its choices.");
     id("result-title").focus();
@@ -208,7 +246,7 @@
     const link = make("a");
     const url = URL.createObjectURL(new Blob([JSON.stringify(object, null, 2) + "\n"], {type:"application/json"}));
     link.href = url;
-    link.download = "patchwork-" + (registryStudy ? "registry" : "revision") + "-" + name + ".json";
+    link.download = "patchwork-" + study + "-" + name + ".json";
     document.body.append(link);
     link.click();
     link.remove();
@@ -286,7 +324,9 @@
     const title = frames[0].title === frames[1].title ? frames[0].title : "Level " + current + " · Inspect records";
     id("event-title").textContent = title;
     let note = "";
-    if (current === first && registryStudy) {
+    if (frames[0].lookup) {
+      note = lookupNote(frames, current === evidence, current === first);
+    } else if (current === first && registryStudy) {
       const [a, b] = frames.map(f => f.resolution);
       const condition = (item, label) => (item.handler === "preferred" ? "fits " : "falls outside ") +
         label + "’s " + item.range + " range";
@@ -305,7 +345,7 @@
     else if (frames[0].kind === "verdict") note = "The grader checks the submitted evidence, target behavior and siblings in each system.";
     else if (frames[0].resolution) note = "The preferred handler serves schemas within its inclusive range. Other schemas use the fallback.";
     else note = "Compare the selector on the previous record with the choices available to the investigator.";
-    if (first < 0) note += " This investigator followed the same records in both episodes.";
+    if (first < 0 && (!profileStudy || current > pair.members[0].route.length)) note += " This investigator followed the same records in both episodes.";
     id("event-note").textContent = note;
     id("choice").hidden = frames[0].kind !== "inspect";
     if (!id("choice").hidden) {
@@ -318,10 +358,17 @@
           ["Eligibility", frames.map(f => f.resolution.reason)],
           ["Registry resolves to", frames.map(f => human(f.resolution.handler))],
         );
-        if (frames[0].resolution.chosen) rows.push(["Agent chose", frames.map(f => human(f.resolution.chosen))]);
+        if (frames[0].resolution.chosen) rows.push([profileStudy ? "Handler opened" : "Agent chose", frames.map(f => human(f.resolution.chosen))]);
+      }
+      if (frames[0].lookup) {
+        rows.push(["Profile from manifest", frames.map(f => f.lookup.profile)],
+          ["Rule supplied by", frames.map(f => profileRule.describe(f.lookup.expected, f.lookup.profile))]);
+        if (frames[0].lookup.chosen !== null) {
+          rows.push(["Rule opened", frames.map(f => profileRule.describe(f.lookup.chosen, f.lookup.profile))]);
+        }
       }
       rows.push(["Opened record", frames.map(f => f.selected)]);
-      if (!registryStudy && current === evidence) rows.push(["Active revision read", frames.map(f => f.raw.transition.observation.data.selector)]);
+      if (!visualStudy && current === evidence) rows.push(["Active revision read", frames.map(f => f.raw.transition.observation.data.selector)]);
       const body = id("choice").tBodies[0];
       body.replaceChildren();
       for (const [name, values] of rows) {
@@ -336,17 +383,20 @@
     const jump = id("jump-difference");
     jump.hidden = first < 0;
     const origin = own ? "my-" : "";
-    if (registryStudy) {
+    if (visualStudy) {
       const schemaLink = id("schema-link");
-      schemaLink.hidden = !frames[0].resolution;
+      const lookup = frames[0].lookup;
+      schemaLink.hidden = !frames[0].resolution && !lookup;
       if (!schemaLink.hidden) {
-        const index = paths[0].findIndex(f => f.selected === frames[0].resolution.configuration);
+        schemaLink.textContent = lookup ? "Export profile" : "Export schema";
+        const record = lookup ? lookup.manifest : frames[0].resolution.configuration;
+        const index = paths[0].findIndex(f => f.selected === record);
         schemaLink.href = "#" + origin + "replay/" + (index + 1);
       }
     }
     if (current === first && evidence >= 0) {
       jump.href = "#" + origin + "replay/" + (evidence + 1);
-      jump.textContent = registryStudy ? "Registry limits" : "Read the manifest evidence";
+      jump.textContent = profileStudy ? "Handler fields" : registryStudy ? "Registry limits" : "Read the manifest evidence";
     } else {
       jump.href = "#" + origin + "divergence";
       jump.textContent = "First different choice";
@@ -374,9 +424,8 @@
       if (active === name) id("nav-" + name).setAttribute("aria-current", "page");
       else id("nav-" + name).removeAttribute("aria-current");
     }
-    const title = registryStudy
-      ? (replay ? "Handler registry replay" : "The handler registry")
-      : (replay ? "Active-revision replay" : "The active-revision pair");
+    const titles = {profile:["The export profile", "Export profile replay"], registry:["The handler registry", "Handler registry replay"], revision:["The active-revision pair", "Active-revision replay"]};
+    const title = titles[study][replay ? 1 : 0];
     document.title = title + " · Patchwork Lab";
     if (replay && ready) {
       own = wantsOwn && !!score;
@@ -406,7 +455,7 @@
       target.focus({preventScroll: true});
       target.scrollIntoView({block: "center", inline: "nearest", behavior: "instant"});
     } else if (event) id(active).focus({preventScroll: true});
-    if (!target && event && registryStudy && enteringReplay) {
+    if (!target && event && visualStudy && enteringReplay) {
       const top = id("replay").getBoundingClientRect().top + window.scrollY;
       window.scrollTo({top: Math.max(0, top - 8), behavior: "instant"});
     }

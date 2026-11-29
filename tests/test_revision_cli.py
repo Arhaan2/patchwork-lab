@@ -9,7 +9,9 @@ import pytest
 from patchwork_lab.__main__ import cli
 
 
-@pytest.mark.parametrize(("study", "first_different_action"), [("revision", 2), ("registry", 6)])
+@pytest.mark.parametrize(
+    ("study", "first_different_action"), [("revision", 2), ("registry", 6), ("profile", 7)]
+)
 def test_paired_cli_replays_both_members_through_raw_environment(
     study, first_different_action, tmp_path, monkeypatch, capsys
 ):
@@ -37,7 +39,7 @@ def test_paired_cli_replays_both_members_through_raw_environment(
     assert original == policy.read_bytes()
 
 
-@pytest.mark.parametrize("study", ["revision", "registry"])
+@pytest.mark.parametrize("study", ["revision", "registry", "profile"])
 def test_paired_cli_can_freeze_and_score_a_partial_policy(study, tmp_path):
     policy = tmp_path / "checkpoint.json"
     assert cli([study, "train", "--episodes", "16", "--output", str(policy)]) == 0

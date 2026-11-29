@@ -64,6 +64,16 @@
           if (mode === 'reference') return Number(!compatible);
           return choose('handler:' + context);
         },
+        rule(profile, fields, keys) {
+          if (mode === 'masked_profile') profile = null;
+          if (mode === 'masked_fields') fields = null;
+          const missing = profile === null || fields === null;
+          const matched = !missing && fields.some(([p, field]) => p === profile && field === 'retention');
+          const context = missing ? 'unknown' : (matched ? 'present' : 'absent');
+          const choice = mode === 'always_default' ? 0 : choose('rule:' + context, Number(matched));
+          const key = choice ? (profile ?? keys.find(k => k !== 'default')) : 'default';
+          return {matched: missing ? null : matched, rule: choice ? 'profile' : 'default', key};
+        },
         credit(reward) {
           for (const [key, index] of decisions) {
             table[key][index][0]++;
@@ -74,19 +84,32 @@
     }
 
     function episode(row, agent) {
-      const [rootId, member, matrix, repairClass, activeHandler] = row;
-      let node = data.nodes[rootId], ownerCue, schema, prefix = true;
+      const [rootId, member, matrix, repairClass, activeHandler, activeRule] = row;
+      let node = data.nodes[rootId], ownerCue, schema, profile, prefix = true;
       const route = [], first = [];
       while (node[0] !== -1) {
         let index, match, links;
-        if (node[0] === -2) {
+        if (node[0] === -5) {
+          // Values encode each displayed link's profile and whether its table entry is retention.
+          const [, entries, ...sources] = node;
+          const keys = entries.map(entry => entry < 0 ? 'default' : data.profiles[Math.floor(entry / 2)]);
+          const fields = keys.map((key, i) => [key, entries[i] % 2 === 1 ? 'retention' : 'compression']);
+          index = keys.indexOf(agent.rule(profile, fields, keys).key);
+          match = fields.some(([p, f]) => p === profile && f === 'retention')
+            ? keys.indexOf(profile) : keys.indexOf('default');
+          links = sources;
+        } else if (node[0] === -2) {
           const [, low, high, preferred, ...sources] = node;
           const role = agent.handler(schema, low, high);
           index = role === 0 ? preferred : 1 - preferred;
           match = low <= schema && schema <= high ? preferred : 1 - preferred;
           links = sources;
         } else {
-          if (node[0] === -3) {
+          if (node[0] === -4) {
+            let profileIndex;
+            [, match, profileIndex, ...links] = node;
+            profile = data.profiles[profileIndex];
+          } else if (node[0] === -3) {
             [, match, schema, ...links] = node;
           } else {
             let cue;
@@ -102,7 +125,7 @@
       }
       const [owner, edit] = agent.patch(ownerCue, node[1]);
       const [behavior, rightOwner, rightEdit, regressions] = data.grades[matrix][owner*2+edit];
-      return {route, first, member, repairClass, activeHandler, rightOwner, rightEdit, regressions,
+      return {route, first, member, repairClass, activeHandler, activeRule, rightOwner, rightEdit, regressions,
         prefix, success: prefix && Boolean(behavior)};
     }
 
@@ -136,13 +159,25 @@
         score.handler_correct = 0;
         score.per_handler = Object.fromEntries(data.handlers.map(h => [h, {...bucket(), handler_correct: 0}]));
       }
+      if (data.rules) {
+        score.rule_correct = 0;
+        score.per_rule = Object.fromEntries(data.rules.map(r => [r, {...bucket(), rule_correct: 0}]));
+      }
       rows.forEach((r, i) => {
         if (data.handlers) {
           const byHandler = score.per_handler[data.handlers[r.activeHandler]];
           byHandler.episodes++;
           byHandler.full_repairs += Number(r.success);
-          byHandler.handler_correct += Number(r.prefix);
-          score.handler_correct += Number(r.prefix);
+          const correct = Number(r.first[5]);
+          byHandler.handler_correct += correct;
+          score.handler_correct += correct;
+        }
+        if (data.rules) {
+          const byRule = score.per_rule[data.rules[r.activeRule]];
+          byRule.episodes++;
+          byRule.full_repairs += Number(r.success);
+          byRule.rule_correct += Number(r.prefix);
+          score.rule_correct += Number(r.prefix);
         }
         const key = scopes[Math.floor(r.repairClass/2)]+'-'+edits[r.repairClass%2];
         for (const breakdown of [perClass[key], perMember[data.members[r.member]]]) {
@@ -180,7 +215,7 @@
       const fixture = data.fixture, specimen = fixture.members[member];
       const initial = clone(specimen.initial), report = initial.data;
       const route = [], trace = [];
-      let record = report, binding, configuration, handler, prefix = 0;
+      let record = report, binding, configuration, manifest, handler, rule, prefix = 0;
       while (record.links.length) {
         const registry = record.kind === 'registry';
         let index, correct, decision;
@@ -193,6 +228,15 @@
           correct = handler === (compatible ? 'preferred' : 'fallback');
           decision = {configuration:configuration.component, export_schema:schema, registry:record.component,
             preferred_min:low, preferred_max:high, compatible, handler};
+        } else if (record.kind === 'handler') {
+          const fields = record.profile_fields.map(row => [row.profile, row.field]);
+          const lookup = agent.rule(manifest.export_profile, fields, record.links.map(link => link.key));
+          rule = lookup.rule;
+          const key = lookup.key;
+          index = record.links.findIndex(link => link.key === key);
+          correct = key === (lookup.matched ? manifest.export_profile : 'default');
+          decision = {manifest:manifest.component, export_profile:manifest.export_profile,
+            handler_record:record.component, matched:lookup.matched, rule};
         } else {
           const features = record.links.map(link => Number(link.key === record.selector));
           index = agent.select(features, record.kind === 'manifest');
@@ -202,7 +246,8 @@
         if (prefix === route.length && correct) prefix++;
         const next = clone(fixture.records[component]);
         if (component === fixture.manifest) next.selector = specimen.selector;
-        if (component === fixture.registry) Object.assign(next, specimen.registry_range);
+        if (component === fixture.registry && specimen.registry_range) Object.assign(next, specimen.registry_range);
+        if (component === fixture.handler_record) next.profile_fields = clone(specimen.profile_fields);
         route.push(component);
         const step = route.length;
         trace.push({action: {type:'inspect', component}, reward:-0.01, terminated:false, truncated:false,
@@ -212,6 +257,7 @@
             candidates:record.links, component, ...decision}});
         if (next.candidates) binding = next;
         if (next.kind === 'configuration') configuration = next;
+        if (next.kind === 'manifest') manifest = next;
         record = next;
       }
       const [owner, change] = agent.patch(Number(binding.sibling_expected !== report.expected), Number(record.operation === 'max'));
@@ -228,6 +274,7 @@
         route_correct:grade.evidence_complete,owner_correct:grade.scope_correct,edit_correct:grade.edit_correct,
         first_choice_correct:grade.first_choice_correct, sibling_regressions:grade.sibling_regressions,
         ...(data.handlers ? {handler, active_handler:grade.active_handler, handler_correct:grade.handler_first_correct} : {}),
+        ...(data.rules ? {rule, active_rule:grade.active_rule, rule_correct:grade.rule_first_correct} : {}),
         repair_class:scopes[grade.scope_correct ? owner : 1-owner]+'-'+edits[grade.edit_correct ? change : 1-change]};
     }
 

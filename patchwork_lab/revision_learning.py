@@ -332,12 +332,16 @@ def score_pairs(model, split, include_cases, modes, rows, rollout_case, summariz
         layout_signatures=sorted(set(tuple(signature(s)) for s, _ in episodes)),
         policies={},
     )
+    # Run controls together while the same generated layout is in memory.
+    tables = {mode: empty(rows) if mode == "untrained" else model["policy"] for mode in modes}
+    outcomes = {mode: [] for mode in modes}
+    for seed, member in episodes:
+        for mode in modes:
+            outcomes[mode].append(rollout_case(seed, member, tables[mode], mode=mode))
     for mode in modes:
-        table = empty(rows) if mode == "untrained" else model["policy"]
-        outcomes = [rollout_case(s, m, table, mode=mode) for s, m in episodes]
-        result["policies"][mode] = summarize_cases(outcomes)
+        result["policies"][mode] = summarize_cases(outcomes[mode])
         if include_cases:
-            result.setdefault("cases", {})[mode] = outcomes
+            result.setdefault("cases", {})[mode] = outcomes[mode]
     result["summary"] = result["policies"]["trained"]
     return result
 

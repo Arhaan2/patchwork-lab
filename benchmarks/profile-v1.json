@@ -1,0 +1,3664 @@
+{
+  "format": "patchwork-profile-policy-v1",
+  "generator_version": "patchwork-profile-1",
+  "config": {
+    "layouts": 1000,
+    "policy_seed": 17,
+    "budget": 9,
+    "warmup": 128,
+    "epsilon": 0.2,
+    "train_episodes": 1602,
+    "held_out_layouts": 86
+  },
+  "runtime": {
+    "interpreter": "CPython 3.12",
+    "device": "CPU",
+    "dependencies": "standard library"
+  },
+  "policy": "One contextual bandit ranks observed link-key matches and chooses a handler, rule, repair scope and edit. The investigator computes schema compatibility and exact (remembered export profile, retention field) membership from public records. The mapping from each computed feature to a role is learned from terminal rewards. Selecting the profile role resolves the link bearing the remembered name.",
+  "protocol": "Train on each training episode once. Both members of each layout stay together. Freeze before validation and testing on unseen layout seeds and branching patterns. Count seven active record citations in order and verify the target and its siblings.",
+  "exploration": "Exploration samples one shared link-key preference for the episode and independently explores the handler, rule, scope and edit. All nine choices receive terminal +1/-1. Greedy evaluation uses the largest mean reward and deterministic ties.",
+  "metric": "Rule correctness requires choosing the exact active definition on the first inspection at level seven. A verified repair also requires ordered evidence and passing behavioral checks. A pair passes only when both members pass.",
+  "controls": {
+    "masked_profile": "Withhold the manifest profile from lookup and link selection.",
+    "masked_fields": "Withhold the handler field table at the rule decision.",
+    "unknown": "Either mask selects an unvisited context. The initial reward tie selects the handler default. If a checkpoint chooses profile without memory, select the first displayed non-default link.",
+    "always_default": "Always choose the handler default after trained upstream routing.",
+    "untrained": "Freeze the initial empty reward counts.",
+    "reference": "Choose matching keys, the compatible handler and the governing definition. Choose the repair from the sibling contract and the source operation."
+  },
+  "test_fixture_coverage": {
+    "episodes_by_export_profile": {
+      "archive": 48,
+      "delivery": 58,
+      "preview": 66
+    },
+    "distinct_ordered_field_tables": 42,
+    "tables_reused_with_different_profiles_and_opposite_rules": 16,
+    "repair_classes_by_handler_and_rule": {
+      "preferred": {
+        "profile": {
+          "shared-bound": 15,
+          "shared-threshold": 10,
+          "local-bound": 7,
+          "local-threshold": 11
+        },
+        "default": {
+          "shared-threshold": 15,
+          "shared-bound": 10,
+          "local-threshold": 7,
+          "local-bound": 11
+        }
+      },
+      "fallback": {
+        "profile": {
+          "shared-bound": 13,
+          "local-threshold": 9,
+          "local-bound": 14,
+          "shared-threshold": 7
+        },
+        "default": {
+          "shared-threshold": 13,
+          "local-bound": 9,
+          "local-threshold": 14,
+          "shared-bound": 7
+        }
+      }
+    }
+  },
+  "training_signatures": [
+    [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4
+    ],
+    [
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      4
+    ],
+    [
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      4
+    ],
+    [
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      4
+    ],
+    [
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4
+    ]
+  ],
+  "runs": [
+    {
+      "policy_seed": 17,
+      "training": {
+        "episodes": 1602,
+        "layouts": 801,
+        "split": "train"
+      },
+      "validation": {
+        "split": "validation",
+        "manifest_sha256": "453538da8df51ee9e0a63e8071245f9de3b633e2cb8a90e58ca6241c442c75ca",
+        "policy_seed": 17,
+        "training_episodes": 1602,
+        "layout_signatures": [
+          [
+            2,
+            2,
+            2,
+            3,
+            3,
+            2,
+            4
+          ],
+          [
+            2,
+            2,
+            3,
+            2,
+            3,
+            2,
+            4
+          ],
+          [
+            2,
+            2,
+            3,
+            3,
+            2,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            2,
+            2,
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            2,
+            3,
+            2,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            3,
+            2,
+            2,
+            2,
+            4
+          ]
+        ],
+        "policies": {
+          "trained": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 226,
+            "both_repaired": 113,
+            "paired_divergences": 113,
+            "both_routes_correct": 113,
+            "route_correct": 226,
+            "owner_correct": 226,
+            "edit_correct": 226,
+            "sibling_regressions": 0,
+            "patch_correct": 226,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              226
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 55
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 55
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 58
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 58
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 113
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 113
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 126
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 100
+              }
+            },
+            "rule_correct": 226,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              }
+            }
+          },
+          "untrained": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 0,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 1,
+            "owner_correct": 110,
+            "edit_correct": 113,
+            "sibling_regressions": 340,
+            "patch_correct": 55,
+            "first_choice_correct": [
+              76,
+              40,
+              16,
+              6,
+              2,
+              2,
+              1
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 0
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 0
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 0
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 0
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 0
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 0
+              }
+            },
+            "handler_correct": 2,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 2,
+                "full_repairs": 0
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 0,
+                "full_repairs": 0
+              }
+            },
+            "rule_correct": 1,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 1,
+                "full_repairs": 0
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "masked_profile": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 113,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 113,
+            "owner_correct": 226,
+            "edit_correct": 113,
+            "sibling_regressions": 0,
+            "patch_correct": 113,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              113
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 23
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 32
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 24
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 34
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 49
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 64
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 63
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 50
+              }
+            },
+            "rule_correct": 113,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "masked_fields": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 113,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 113,
+            "owner_correct": 226,
+            "edit_correct": 113,
+            "sibling_regressions": 0,
+            "patch_correct": 113,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              113
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 23
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 32
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 24
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 34
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 49
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 64
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 63
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 50
+              }
+            },
+            "rule_correct": 113,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "always_default": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 113,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 113,
+            "owner_correct": 226,
+            "edit_correct": 113,
+            "sibling_regressions": 0,
+            "patch_correct": 113,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              113
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 23
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 32
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 24
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 34
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 49
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 64
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 63
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 50
+              }
+            },
+            "rule_correct": 113,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "reference": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 226,
+            "both_repaired": 113,
+            "paired_divergences": 113,
+            "both_routes_correct": 113,
+            "route_correct": 226,
+            "owner_correct": 226,
+            "edit_correct": 226,
+            "sibling_regressions": 0,
+            "patch_correct": 226,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              226
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 55
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 55
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 58
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 58
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 113
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 113
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 126
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 100
+              }
+            },
+            "rule_correct": 226,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              }
+            }
+          }
+        },
+        "summary": {
+          "layouts": 113,
+          "episodes": 226,
+          "full_repairs": 226,
+          "both_repaired": 113,
+          "paired_divergences": 113,
+          "both_routes_correct": 113,
+          "route_correct": 226,
+          "owner_correct": 226,
+          "edit_correct": 226,
+          "sibling_regressions": 0,
+          "patch_correct": 226,
+          "first_choice_correct": [
+            226,
+            226,
+            226,
+            226,
+            226,
+            226,
+            226
+          ],
+          "per_class": {
+            "shared-threshold": {
+              "episodes": 55,
+              "full_repairs": 55
+            },
+            "shared-bound": {
+              "episodes": 55,
+              "full_repairs": 55
+            },
+            "local-threshold": {
+              "episodes": 58,
+              "full_repairs": 58
+            },
+            "local-bound": {
+              "episodes": 58,
+              "full_repairs": 58
+            }
+          },
+          "per_member": {
+            "a": {
+              "episodes": 113,
+              "full_repairs": 113
+            },
+            "b": {
+              "episodes": 113,
+              "full_repairs": 113
+            }
+          },
+          "handler_correct": 226,
+          "per_handler": {
+            "preferred": {
+              "episodes": 126,
+              "handler_correct": 126,
+              "full_repairs": 126
+            },
+            "fallback": {
+              "episodes": 100,
+              "handler_correct": 100,
+              "full_repairs": 100
+            }
+          },
+          "rule_correct": 226,
+          "per_rule": {
+            "default": {
+              "episodes": 113,
+              "rule_correct": 113,
+              "full_repairs": 113
+            },
+            "profile": {
+              "episodes": 113,
+              "rule_correct": 113,
+              "full_repairs": 113
+            }
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "manifest_sha256": "90666d59ac5ee2ad7bb602d4918106e6a1bca5f824978058d6ba4bdce51223eb",
+        "policy_seed": 17,
+        "training_episodes": 1602,
+        "layout_signatures": [
+          [
+            2,
+            2,
+            3,
+            3,
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            2,
+            3,
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            3,
+            2,
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            3,
+            3,
+            2,
+            2,
+            4
+          ]
+        ],
+        "policies": {
+          "trained": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 172,
+            "both_repaired": 86,
+            "paired_divergences": 86,
+            "both_routes_correct": 86,
+            "route_correct": 172,
+            "owner_correct": 172,
+            "edit_correct": 172,
+            "sibling_regressions": 0,
+            "patch_correct": 172,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              172
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 45
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 45
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 41
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 41
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 86
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 86
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 86
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 86
+              }
+            },
+            "rule_correct": 172,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              }
+            }
+          },
+          "untrained": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 0,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 0,
+            "owner_correct": 90,
+            "edit_correct": 86,
+            "sibling_regressions": 212,
+            "patch_correct": 45,
+            "first_choice_correct": [
+              66,
+              34,
+              12,
+              2,
+              2,
+              0,
+              0
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 0
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 0
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 0
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 0
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 0
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 0
+              }
+            },
+            "handler_correct": 0,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 0,
+                "full_repairs": 0
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 0,
+                "full_repairs": 0
+              }
+            },
+            "rule_correct": 0,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "masked_profile": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 86,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 86,
+            "owner_correct": 172,
+            "edit_correct": 86,
+            "sibling_regressions": 0,
+            "patch_correct": 86,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              86
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 28
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 17
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 21
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 20
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 52
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 34
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              }
+            },
+            "rule_correct": 86,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "masked_fields": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 86,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 86,
+            "owner_correct": 172,
+            "edit_correct": 86,
+            "sibling_regressions": 0,
+            "patch_correct": 86,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              86
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 28
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 17
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 21
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 20
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 52
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 34
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              }
+            },
+            "rule_correct": 86,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "always_default": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 86,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 86,
+            "owner_correct": 172,
+            "edit_correct": 86,
+            "sibling_regressions": 0,
+            "patch_correct": 86,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              86
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 28
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 17
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 21
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 20
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 52
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 34
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              }
+            },
+            "rule_correct": 86,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "reference": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 172,
+            "both_repaired": 86,
+            "paired_divergences": 86,
+            "both_routes_correct": 86,
+            "route_correct": 172,
+            "owner_correct": 172,
+            "edit_correct": 172,
+            "sibling_regressions": 0,
+            "patch_correct": 172,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              172
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 45
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 45
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 41
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 41
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 86
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 86
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 86
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 86
+              }
+            },
+            "rule_correct": 172,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              }
+            }
+          }
+        },
+        "summary": {
+          "layouts": 86,
+          "episodes": 172,
+          "full_repairs": 172,
+          "both_repaired": 86,
+          "paired_divergences": 86,
+          "both_routes_correct": 86,
+          "route_correct": 172,
+          "owner_correct": 172,
+          "edit_correct": 172,
+          "sibling_regressions": 0,
+          "patch_correct": 172,
+          "first_choice_correct": [
+            172,
+            172,
+            172,
+            172,
+            172,
+            172,
+            172
+          ],
+          "per_class": {
+            "shared-threshold": {
+              "episodes": 45,
+              "full_repairs": 45
+            },
+            "shared-bound": {
+              "episodes": 45,
+              "full_repairs": 45
+            },
+            "local-threshold": {
+              "episodes": 41,
+              "full_repairs": 41
+            },
+            "local-bound": {
+              "episodes": 41,
+              "full_repairs": 41
+            }
+          },
+          "per_member": {
+            "a": {
+              "episodes": 86,
+              "full_repairs": 86
+            },
+            "b": {
+              "episodes": 86,
+              "full_repairs": 86
+            }
+          },
+          "handler_correct": 172,
+          "per_handler": {
+            "preferred": {
+              "episodes": 86,
+              "handler_correct": 86,
+              "full_repairs": 86
+            },
+            "fallback": {
+              "episodes": 86,
+              "handler_correct": 86,
+              "full_repairs": 86
+            }
+          },
+          "rule_correct": 172,
+          "per_rule": {
+            "default": {
+              "episodes": 86,
+              "rule_correct": 86,
+              "full_repairs": 86
+            },
+            "profile": {
+              "episodes": 86,
+              "rule_correct": 86,
+              "full_repairs": 86
+            }
+          }
+        }
+      }
+    },
+    {
+      "policy_seed": 61,
+      "training": {
+        "episodes": 1602,
+        "layouts": 801,
+        "split": "train"
+      },
+      "validation": {
+        "split": "validation",
+        "manifest_sha256": "453538da8df51ee9e0a63e8071245f9de3b633e2cb8a90e58ca6241c442c75ca",
+        "policy_seed": 61,
+        "training_episodes": 1602,
+        "layout_signatures": [
+          [
+            2,
+            2,
+            2,
+            3,
+            3,
+            2,
+            4
+          ],
+          [
+            2,
+            2,
+            3,
+            2,
+            3,
+            2,
+            4
+          ],
+          [
+            2,
+            2,
+            3,
+            3,
+            2,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            2,
+            2,
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            2,
+            3,
+            2,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            3,
+            2,
+            2,
+            2,
+            4
+          ]
+        ],
+        "policies": {
+          "trained": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 226,
+            "both_repaired": 113,
+            "paired_divergences": 113,
+            "both_routes_correct": 113,
+            "route_correct": 226,
+            "owner_correct": 226,
+            "edit_correct": 226,
+            "sibling_regressions": 0,
+            "patch_correct": 226,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              226
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 55
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 55
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 58
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 58
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 113
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 113
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 126
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 100
+              }
+            },
+            "rule_correct": 226,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              }
+            }
+          },
+          "untrained": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 0,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 1,
+            "owner_correct": 110,
+            "edit_correct": 113,
+            "sibling_regressions": 340,
+            "patch_correct": 55,
+            "first_choice_correct": [
+              76,
+              40,
+              16,
+              6,
+              2,
+              2,
+              1
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 0
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 0
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 0
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 0
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 0
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 0
+              }
+            },
+            "handler_correct": 2,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 2,
+                "full_repairs": 0
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 0,
+                "full_repairs": 0
+              }
+            },
+            "rule_correct": 1,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 1,
+                "full_repairs": 0
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "masked_profile": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 113,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 113,
+            "owner_correct": 226,
+            "edit_correct": 113,
+            "sibling_regressions": 0,
+            "patch_correct": 113,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              113
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 23
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 32
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 24
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 34
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 49
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 64
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 63
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 50
+              }
+            },
+            "rule_correct": 113,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "masked_fields": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 113,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 113,
+            "owner_correct": 226,
+            "edit_correct": 113,
+            "sibling_regressions": 0,
+            "patch_correct": 113,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              113
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 23
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 32
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 24
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 34
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 49
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 64
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 63
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 50
+              }
+            },
+            "rule_correct": 113,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "always_default": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 113,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 113,
+            "owner_correct": 226,
+            "edit_correct": 113,
+            "sibling_regressions": 0,
+            "patch_correct": 113,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              113
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 23
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 32
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 24
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 34
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 49
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 64
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 63
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 50
+              }
+            },
+            "rule_correct": 113,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "reference": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 226,
+            "both_repaired": 113,
+            "paired_divergences": 113,
+            "both_routes_correct": 113,
+            "route_correct": 226,
+            "owner_correct": 226,
+            "edit_correct": 226,
+            "sibling_regressions": 0,
+            "patch_correct": 226,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              226
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 55
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 55
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 58
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 58
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 113
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 113
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 126
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 100
+              }
+            },
+            "rule_correct": 226,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              }
+            }
+          }
+        },
+        "summary": {
+          "layouts": 113,
+          "episodes": 226,
+          "full_repairs": 226,
+          "both_repaired": 113,
+          "paired_divergences": 113,
+          "both_routes_correct": 113,
+          "route_correct": 226,
+          "owner_correct": 226,
+          "edit_correct": 226,
+          "sibling_regressions": 0,
+          "patch_correct": 226,
+          "first_choice_correct": [
+            226,
+            226,
+            226,
+            226,
+            226,
+            226,
+            226
+          ],
+          "per_class": {
+            "shared-threshold": {
+              "episodes": 55,
+              "full_repairs": 55
+            },
+            "shared-bound": {
+              "episodes": 55,
+              "full_repairs": 55
+            },
+            "local-threshold": {
+              "episodes": 58,
+              "full_repairs": 58
+            },
+            "local-bound": {
+              "episodes": 58,
+              "full_repairs": 58
+            }
+          },
+          "per_member": {
+            "a": {
+              "episodes": 113,
+              "full_repairs": 113
+            },
+            "b": {
+              "episodes": 113,
+              "full_repairs": 113
+            }
+          },
+          "handler_correct": 226,
+          "per_handler": {
+            "preferred": {
+              "episodes": 126,
+              "handler_correct": 126,
+              "full_repairs": 126
+            },
+            "fallback": {
+              "episodes": 100,
+              "handler_correct": 100,
+              "full_repairs": 100
+            }
+          },
+          "rule_correct": 226,
+          "per_rule": {
+            "default": {
+              "episodes": 113,
+              "rule_correct": 113,
+              "full_repairs": 113
+            },
+            "profile": {
+              "episodes": 113,
+              "rule_correct": 113,
+              "full_repairs": 113
+            }
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "manifest_sha256": "90666d59ac5ee2ad7bb602d4918106e6a1bca5f824978058d6ba4bdce51223eb",
+        "policy_seed": 61,
+        "training_episodes": 1602,
+        "layout_signatures": [
+          [
+            2,
+            2,
+            3,
+            3,
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            2,
+            3,
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            3,
+            2,
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            3,
+            3,
+            2,
+            2,
+            4
+          ]
+        ],
+        "policies": {
+          "trained": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 172,
+            "both_repaired": 86,
+            "paired_divergences": 86,
+            "both_routes_correct": 86,
+            "route_correct": 172,
+            "owner_correct": 172,
+            "edit_correct": 172,
+            "sibling_regressions": 0,
+            "patch_correct": 172,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              172
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 45
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 45
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 41
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 41
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 86
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 86
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 86
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 86
+              }
+            },
+            "rule_correct": 172,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              }
+            }
+          },
+          "untrained": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 0,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 0,
+            "owner_correct": 90,
+            "edit_correct": 86,
+            "sibling_regressions": 212,
+            "patch_correct": 45,
+            "first_choice_correct": [
+              66,
+              34,
+              12,
+              2,
+              2,
+              0,
+              0
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 0
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 0
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 0
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 0
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 0
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 0
+              }
+            },
+            "handler_correct": 0,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 0,
+                "full_repairs": 0
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 0,
+                "full_repairs": 0
+              }
+            },
+            "rule_correct": 0,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "masked_profile": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 86,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 86,
+            "owner_correct": 172,
+            "edit_correct": 86,
+            "sibling_regressions": 0,
+            "patch_correct": 86,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              86
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 28
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 17
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 21
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 20
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 52
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 34
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              }
+            },
+            "rule_correct": 86,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "masked_fields": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 86,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 86,
+            "owner_correct": 172,
+            "edit_correct": 86,
+            "sibling_regressions": 0,
+            "patch_correct": 86,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              86
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 28
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 17
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 21
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 20
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 52
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 34
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              }
+            },
+            "rule_correct": 86,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "always_default": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 86,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 86,
+            "owner_correct": 172,
+            "edit_correct": 86,
+            "sibling_regressions": 0,
+            "patch_correct": 86,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              86
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 28
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 17
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 21
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 20
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 52
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 34
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              }
+            },
+            "rule_correct": 86,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "reference": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 172,
+            "both_repaired": 86,
+            "paired_divergences": 86,
+            "both_routes_correct": 86,
+            "route_correct": 172,
+            "owner_correct": 172,
+            "edit_correct": 172,
+            "sibling_regressions": 0,
+            "patch_correct": 172,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              172
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 45
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 45
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 41
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 41
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 86
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 86
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 86
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 86
+              }
+            },
+            "rule_correct": 172,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              }
+            }
+          }
+        },
+        "summary": {
+          "layouts": 86,
+          "episodes": 172,
+          "full_repairs": 172,
+          "both_repaired": 86,
+          "paired_divergences": 86,
+          "both_routes_correct": 86,
+          "route_correct": 172,
+          "owner_correct": 172,
+          "edit_correct": 172,
+          "sibling_regressions": 0,
+          "patch_correct": 172,
+          "first_choice_correct": [
+            172,
+            172,
+            172,
+            172,
+            172,
+            172,
+            172
+          ],
+          "per_class": {
+            "shared-threshold": {
+              "episodes": 45,
+              "full_repairs": 45
+            },
+            "shared-bound": {
+              "episodes": 45,
+              "full_repairs": 45
+            },
+            "local-threshold": {
+              "episodes": 41,
+              "full_repairs": 41
+            },
+            "local-bound": {
+              "episodes": 41,
+              "full_repairs": 41
+            }
+          },
+          "per_member": {
+            "a": {
+              "episodes": 86,
+              "full_repairs": 86
+            },
+            "b": {
+              "episodes": 86,
+              "full_repairs": 86
+            }
+          },
+          "handler_correct": 172,
+          "per_handler": {
+            "preferred": {
+              "episodes": 86,
+              "handler_correct": 86,
+              "full_repairs": 86
+            },
+            "fallback": {
+              "episodes": 86,
+              "handler_correct": 86,
+              "full_repairs": 86
+            }
+          },
+          "rule_correct": 172,
+          "per_rule": {
+            "default": {
+              "episodes": 86,
+              "rule_correct": 86,
+              "full_repairs": 86
+            },
+            "profile": {
+              "episodes": 86,
+              "rule_correct": 86,
+              "full_repairs": 86
+            }
+          }
+        }
+      }
+    },
+    {
+      "policy_seed": 109,
+      "training": {
+        "episodes": 1602,
+        "layouts": 801,
+        "split": "train"
+      },
+      "validation": {
+        "split": "validation",
+        "manifest_sha256": "453538da8df51ee9e0a63e8071245f9de3b633e2cb8a90e58ca6241c442c75ca",
+        "policy_seed": 109,
+        "training_episodes": 1602,
+        "layout_signatures": [
+          [
+            2,
+            2,
+            2,
+            3,
+            3,
+            2,
+            4
+          ],
+          [
+            2,
+            2,
+            3,
+            2,
+            3,
+            2,
+            4
+          ],
+          [
+            2,
+            2,
+            3,
+            3,
+            2,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            2,
+            2,
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            2,
+            3,
+            2,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            3,
+            2,
+            2,
+            2,
+            4
+          ]
+        ],
+        "policies": {
+          "trained": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 226,
+            "both_repaired": 113,
+            "paired_divergences": 113,
+            "both_routes_correct": 113,
+            "route_correct": 226,
+            "owner_correct": 226,
+            "edit_correct": 226,
+            "sibling_regressions": 0,
+            "patch_correct": 226,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              226
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 55
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 55
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 58
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 58
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 113
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 113
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 126
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 100
+              }
+            },
+            "rule_correct": 226,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              }
+            }
+          },
+          "untrained": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 0,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 1,
+            "owner_correct": 110,
+            "edit_correct": 113,
+            "sibling_regressions": 340,
+            "patch_correct": 55,
+            "first_choice_correct": [
+              76,
+              40,
+              16,
+              6,
+              2,
+              2,
+              1
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 0
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 0
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 0
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 0
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 0
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 0
+              }
+            },
+            "handler_correct": 2,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 2,
+                "full_repairs": 0
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 0,
+                "full_repairs": 0
+              }
+            },
+            "rule_correct": 1,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 1,
+                "full_repairs": 0
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "masked_profile": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 113,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 113,
+            "owner_correct": 226,
+            "edit_correct": 113,
+            "sibling_regressions": 0,
+            "patch_correct": 113,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              113
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 23
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 32
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 24
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 34
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 49
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 64
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 63
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 50
+              }
+            },
+            "rule_correct": 113,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "masked_fields": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 113,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 113,
+            "owner_correct": 226,
+            "edit_correct": 113,
+            "sibling_regressions": 0,
+            "patch_correct": 113,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              113
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 23
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 32
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 24
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 34
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 49
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 64
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 63
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 50
+              }
+            },
+            "rule_correct": 113,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "always_default": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 113,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 113,
+            "owner_correct": 226,
+            "edit_correct": 113,
+            "sibling_regressions": 0,
+            "patch_correct": 113,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              113
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 23
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 32
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 24
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 34
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 49
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 64
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 63
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 50
+              }
+            },
+            "rule_correct": 113,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "reference": {
+            "layouts": 113,
+            "episodes": 226,
+            "full_repairs": 226,
+            "both_repaired": 113,
+            "paired_divergences": 113,
+            "both_routes_correct": 113,
+            "route_correct": 226,
+            "owner_correct": 226,
+            "edit_correct": 226,
+            "sibling_regressions": 0,
+            "patch_correct": 226,
+            "first_choice_correct": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              226
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 55,
+                "full_repairs": 55
+              },
+              "shared-bound": {
+                "episodes": 55,
+                "full_repairs": 55
+              },
+              "local-threshold": {
+                "episodes": 58,
+                "full_repairs": 58
+              },
+              "local-bound": {
+                "episodes": 58,
+                "full_repairs": 58
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 113,
+                "full_repairs": 113
+              },
+              "b": {
+                "episodes": 113,
+                "full_repairs": 113
+              }
+            },
+            "handler_correct": 226,
+            "per_handler": {
+              "preferred": {
+                "episodes": 126,
+                "handler_correct": 126,
+                "full_repairs": 126
+              },
+              "fallback": {
+                "episodes": 100,
+                "handler_correct": 100,
+                "full_repairs": 100
+              }
+            },
+            "rule_correct": 226,
+            "per_rule": {
+              "default": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              },
+              "profile": {
+                "episodes": 113,
+                "rule_correct": 113,
+                "full_repairs": 113
+              }
+            }
+          }
+        },
+        "summary": {
+          "layouts": 113,
+          "episodes": 226,
+          "full_repairs": 226,
+          "both_repaired": 113,
+          "paired_divergences": 113,
+          "both_routes_correct": 113,
+          "route_correct": 226,
+          "owner_correct": 226,
+          "edit_correct": 226,
+          "sibling_regressions": 0,
+          "patch_correct": 226,
+          "first_choice_correct": [
+            226,
+            226,
+            226,
+            226,
+            226,
+            226,
+            226
+          ],
+          "per_class": {
+            "shared-threshold": {
+              "episodes": 55,
+              "full_repairs": 55
+            },
+            "shared-bound": {
+              "episodes": 55,
+              "full_repairs": 55
+            },
+            "local-threshold": {
+              "episodes": 58,
+              "full_repairs": 58
+            },
+            "local-bound": {
+              "episodes": 58,
+              "full_repairs": 58
+            }
+          },
+          "per_member": {
+            "a": {
+              "episodes": 113,
+              "full_repairs": 113
+            },
+            "b": {
+              "episodes": 113,
+              "full_repairs": 113
+            }
+          },
+          "handler_correct": 226,
+          "per_handler": {
+            "preferred": {
+              "episodes": 126,
+              "handler_correct": 126,
+              "full_repairs": 126
+            },
+            "fallback": {
+              "episodes": 100,
+              "handler_correct": 100,
+              "full_repairs": 100
+            }
+          },
+          "rule_correct": 226,
+          "per_rule": {
+            "default": {
+              "episodes": 113,
+              "rule_correct": 113,
+              "full_repairs": 113
+            },
+            "profile": {
+              "episodes": 113,
+              "rule_correct": 113,
+              "full_repairs": 113
+            }
+          }
+        }
+      },
+      "test": {
+        "split": "test",
+        "manifest_sha256": "90666d59ac5ee2ad7bb602d4918106e6a1bca5f824978058d6ba4bdce51223eb",
+        "policy_seed": 109,
+        "training_episodes": 1602,
+        "layout_signatures": [
+          [
+            2,
+            2,
+            3,
+            3,
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            2,
+            3,
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            3,
+            2,
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            3,
+            3,
+            2,
+            2,
+            4
+          ]
+        ],
+        "policies": {
+          "trained": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 172,
+            "both_repaired": 86,
+            "paired_divergences": 86,
+            "both_routes_correct": 86,
+            "route_correct": 172,
+            "owner_correct": 172,
+            "edit_correct": 172,
+            "sibling_regressions": 0,
+            "patch_correct": 172,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              172
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 45
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 45
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 41
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 41
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 86
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 86
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 86
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 86
+              }
+            },
+            "rule_correct": 172,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              }
+            }
+          },
+          "untrained": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 0,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 0,
+            "owner_correct": 90,
+            "edit_correct": 86,
+            "sibling_regressions": 212,
+            "patch_correct": 45,
+            "first_choice_correct": [
+              66,
+              34,
+              12,
+              2,
+              2,
+              0,
+              0
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 0
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 0
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 0
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 0
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 0
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 0
+              }
+            },
+            "handler_correct": 0,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 0,
+                "full_repairs": 0
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 0,
+                "full_repairs": 0
+              }
+            },
+            "rule_correct": 0,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "masked_profile": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 86,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 86,
+            "owner_correct": 172,
+            "edit_correct": 86,
+            "sibling_regressions": 0,
+            "patch_correct": 86,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              86
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 28
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 17
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 21
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 20
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 52
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 34
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              }
+            },
+            "rule_correct": 86,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "masked_fields": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 86,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 86,
+            "owner_correct": 172,
+            "edit_correct": 86,
+            "sibling_regressions": 0,
+            "patch_correct": 86,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              86
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 28
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 17
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 21
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 20
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 52
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 34
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              }
+            },
+            "rule_correct": 86,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "always_default": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 86,
+            "both_repaired": 0,
+            "paired_divergences": 0,
+            "both_routes_correct": 0,
+            "route_correct": 86,
+            "owner_correct": 172,
+            "edit_correct": 86,
+            "sibling_regressions": 0,
+            "patch_correct": 86,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              86
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 28
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 17
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 21
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 20
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 52
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 34
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 43
+              }
+            },
+            "rule_correct": 86,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 0,
+                "full_repairs": 0
+              }
+            }
+          },
+          "reference": {
+            "layouts": 86,
+            "episodes": 172,
+            "full_repairs": 172,
+            "both_repaired": 86,
+            "paired_divergences": 86,
+            "both_routes_correct": 86,
+            "route_correct": 172,
+            "owner_correct": 172,
+            "edit_correct": 172,
+            "sibling_regressions": 0,
+            "patch_correct": 172,
+            "first_choice_correct": [
+              172,
+              172,
+              172,
+              172,
+              172,
+              172,
+              172
+            ],
+            "per_class": {
+              "shared-threshold": {
+                "episodes": 45,
+                "full_repairs": 45
+              },
+              "shared-bound": {
+                "episodes": 45,
+                "full_repairs": 45
+              },
+              "local-threshold": {
+                "episodes": 41,
+                "full_repairs": 41
+              },
+              "local-bound": {
+                "episodes": 41,
+                "full_repairs": 41
+              }
+            },
+            "per_member": {
+              "a": {
+                "episodes": 86,
+                "full_repairs": 86
+              },
+              "b": {
+                "episodes": 86,
+                "full_repairs": 86
+              }
+            },
+            "handler_correct": 172,
+            "per_handler": {
+              "preferred": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 86
+              },
+              "fallback": {
+                "episodes": 86,
+                "handler_correct": 86,
+                "full_repairs": 86
+              }
+            },
+            "rule_correct": 172,
+            "per_rule": {
+              "default": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              },
+              "profile": {
+                "episodes": 86,
+                "rule_correct": 86,
+                "full_repairs": 86
+              }
+            }
+          }
+        },
+        "summary": {
+          "layouts": 86,
+          "episodes": 172,
+          "full_repairs": 172,
+          "both_repaired": 86,
+          "paired_divergences": 86,
+          "both_routes_correct": 86,
+          "route_correct": 172,
+          "owner_correct": 172,
+          "edit_correct": 172,
+          "sibling_regressions": 0,
+          "patch_correct": 172,
+          "first_choice_correct": [
+            172,
+            172,
+            172,
+            172,
+            172,
+            172,
+            172
+          ],
+          "per_class": {
+            "shared-threshold": {
+              "episodes": 45,
+              "full_repairs": 45
+            },
+            "shared-bound": {
+              "episodes": 45,
+              "full_repairs": 45
+            },
+            "local-threshold": {
+              "episodes": 41,
+              "full_repairs": 41
+            },
+            "local-bound": {
+              "episodes": 41,
+              "full_repairs": 41
+            }
+          },
+          "per_member": {
+            "a": {
+              "episodes": 86,
+              "full_repairs": 86
+            },
+            "b": {
+              "episodes": 86,
+              "full_repairs": 86
+            }
+          },
+          "handler_correct": 172,
+          "per_handler": {
+            "preferred": {
+              "episodes": 86,
+              "handler_correct": 86,
+              "full_repairs": 86
+            },
+            "fallback": {
+              "episodes": 86,
+              "handler_correct": 86,
+              "full_repairs": 86
+            }
+          },
+          "rule_correct": 172,
+          "per_rule": {
+            "default": {
+              "episodes": 86,
+              "rule_correct": 86,
+              "full_repairs": 86
+            },
+            "profile": {
+              "episodes": 86,
+              "rule_correct": 86,
+              "full_repairs": 86
+            }
+          }
+        }
+      }
+    }
+  ]
+}
