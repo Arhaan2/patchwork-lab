@@ -1,10 +1,10 @@
 # Patchwork Lab
 
-[Train the five-level investigator](https://arhaan2.github.io/patchwork-lab/revision.html#training) · [Replay the first divergence](https://arhaan2.github.io/patchwork-lab/revision.html#divergence) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
+[Train the six-level investigator](https://arhaan2.github.io/patchwork-lab/registry.html#training) · [Replay the handler decision](https://arhaan2.github.io/patchwork-lab/registry.html#divergence) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
 
 Patchwork Lab is an offline environment for training and evaluating defensive code-repair agents. Each episode opens with a failed policy check, its input, the observed output, and the expected output. The agent inspects a generated software ownership tree, finds the Python policy function that governs the affected component, and submits corrected source with the records that justify the edit.
 
-The original edit-selection study has 3,000 seeded systems with 1,000 leaf components each and seven or eight levels including the root and leaves. A second study uses matched pairs to ask where a repair belongs. The four-case study asks one investigator to trace the report, choose the owner and correct the source. The active-revision study adds five levels of record selection before the repair. All four studies run locally on CPU.
+The original edit-selection study has 3,000 seeded systems with 1,000 leaf components each and seven or eight levels including the root and leaves. Later studies train the investigator to choose where to patch, select an edit, and follow an active revision through five records. The six-level study adds a handler registry and asks the investigator to combine evidence from two records. All studies run locally on CPU.
 
 ## Run an episode
 
@@ -25,6 +25,35 @@ In a local checkout, open `site/index.html` in a browser to inspect the recordin
 ```sh
 patchwork-lab demo --seed 17 --format replay-js > site/replay.js
 ```
+
+## Resolve the handler at level six
+
+Two exports report the same retention failure. They ran the same exporter revision with the same schema. The agent follows the run manifest, exporter revision, configuration and policy binding to a registry that lists two source records. The preferred handler runs when the schema from the configuration falls within its supported range, including either endpoint. Otherwise the fallback runs.
+
+Change one endpoint in that registry and the effective source changes. At the fifth inspection the agent sees the changed range. At the sixth it chooses a handler record. It must still determine whether the repair belongs on a shared policy or a local override, correct the threshold or bound, and cite the six active records in order. There are eight actions available, allowing an extra inspection before submission.
+
+```sh
+patchwork-lab registry train --policy-seed 17 --output outputs/registry-policy.json
+patchwork-lab registry evaluate --checkpoint outputs/registry-policy.json --cases --output outputs/registry-test.json
+patchwork-lab registry replay --checkpoint outputs/registry-policy.json --seed 27 --output outputs/registry-replay.json
+patchwork-lab registry agent --seed 27 --member a
+```
+
+Use member `b` to open the paired case over JSON Lines. Use `train --episodes 16` to reproduce a partially trained browser checkpoint. From a source checkout, `python -m patchwork_lab.registry_study --check` reproduces the experiment and browser data.
+
+The investigator remembers the schema from the configuration it read. Its handler policy gets a feature indicating whether that schema lies inside the observed inclusive range. It learns which handler to open for each feature value from the final repair reward. The record choices leading to the registry, repair destination and edit also receive that reward.
+
+Layout seeds 0–999 supply 801 training pairs, 113 validation pairs and 86 held-out test pairs. Test routes have three three-way record choices, a branching pattern held out of training. Both handlers occur once per test pair, and each leads to all four repair classes across the test set. Sixteen registry ranges recur with different schemas that resolve to opposite handlers. Training seeds 17, 61 and 109 each verified both members of all 86 test pairs with zero healthy sibling regressions on CPU. [Experiment record](benchmarks/registry-v1.json)
+
+| Frozen investigator, training seed 17 | Correct handler source | Verified repairs | Pairs with both repairs |
+| --- | ---: | ---: | ---: |
+| Trained | 172 / 172 | 172 / 172 | 86 / 86 |
+| Before training | 1 / 172 | 1 / 172 | 0 / 86 |
+| Remembered schema hidden | 86 / 172 | 86 / 172 | 0 / 86 |
+| Registry range hidden | 86 / 172 | 86 / 172 | 0 / 86 |
+| Always open the preferred handler | 86 / 172 | 86 / 172 | 0 / 86 |
+
+In held-out layout 27, both exports use schema v6. System A's registry supports v1–v6, so the agent opens the preferred handler and corrects its numeric threshold. System B's registry supports v1–v4, so the agent opens the fallback and corrects its bound. The replay shows the earlier schema observation, both limits and the actual record selection alongside the repair verdict. [Replay the handler choice](https://arhaan2.github.io/patchwork-lab/registry.html#divergence)
 
 ## Follow the active revision through five records
 

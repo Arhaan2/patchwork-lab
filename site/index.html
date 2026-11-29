@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#edf2ef">
-  <meta name="description" content="Train a repair agent to trace a retention failure through five records, choose the owner and correct its code. Replay the active-revision pair on a held-out layout.">
+  <meta name="description" content="Train a repair agent to follow six records, use the export schema to resolve the active handler and repair its code. Compare the paths on a held-out layout.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Patchwork Lab · An EvalSim study">
   <meta property="og:description" content="Follow an investigator from a failing export to the evidence, policy owner and source edit that repair it.">
@@ -24,18 +24,18 @@
   <a class="skip" href="#training" id="skip-lab">Skip to training lab</a>
   <header class="masthead study-only">
     <a class="brand" href="https://arhaan2.github.io/evalsim-site/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>EvalSim</a>
-    <nav class="study-nav" aria-label="Study navigation"><a href="revision.html#training">Five-level investigation</a><a href="trace.html#training">End-to-end repair</a><a href="#investigation">Repair scope</a><a href="#training">Source edits</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="registry.html#training">Handler registry</a><a href="revision.html#training">Active revision</a><a href="trace.html#training">End-to-end repair</a><a href="#investigation">Repair scope</a><a href="#training">Source edits</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
   </header>
   <main>
     <section class="study-intro study-only" aria-labelledby="study-title">
       <div class="study-copy">
         <h1 id="study-title">Patchwork Lab</h1>
-        <p>Two systems report the same retention failure. Train one agent to follow five records, find the active revision and repair the code. Compare the paths on an unseen layout.</p>
-        <a href="revision.html#training" class="study-action">Train the five-level investigator</a>
-        <a href="revision.html#divergence" class="scope-link hero-replay">See where the paths diverge</a>
+        <p>Two exports report the same retention failure. Train an agent to follow six records, use the export schema to choose a handler and repair the code.</p>
+        <a href="registry.html#training" class="study-action">Train the six-level investigator</a>
+        <a href="registry.html#divergence" class="scope-link hero-replay">Compare the handler choices</a>
       </div>
       <figure class="distribution">
-        <figcaption><h2>Four-case repair study</h2><p>Replay each repair from the preceding study.</p></figcaption>
+        <figcaption><h2>Four-case repair study</h2><p>Replay each repair, or <a href="revision.html#divergence">compare the five-level revision paths</a>.</p></figcaption>
         <table class="case-map"><thead><tr><th scope="col">Owner</th><th scope="col">Wrong threshold</th><th scope="col">Reversed bound</th></tr></thead>
           <tbody><tr><th scope="row">Shared policy</th><td><a href="trace.html#replay/shared-threshold" aria-label="Replay shared threshold case">Replay</a></td><td><a href="trace.html#replay/shared-bound" aria-label="Replay shared bound case">Replay</a></td></tr>
           <tr><th scope="row">Local override</th><td><a href="trace.html#replay/local-threshold" aria-label="Replay local threshold case">Replay</a></td><td><a href="trace.html#replay/local-bound" aria-label="Replay local bound case">Replay</a></td></tr></tbody></table>
@@ -105,6 +105,7 @@
         <header class="training-heading">
           <h2 id="training-title">Training lab</h2>
           <p>Train a policy to choose one of three source edits. Freeze its choices and score them on a separate set of systems.</p>
+          <a class="scope-link trace-entry registry-entry" href="registry.html?view=lab#training">Train the six-level investigator</a>
           <a class="scope-link trace-entry revision-entry" href="revision.html?view=lab#training">Train the five-level investigator</a>
           <a class="scope-link trace-entry" href="trace.html?view=lab#training">Train the four-case investigator</a>
         </header>
@@ -156,7 +157,8 @@
             <h2 id="replay-heading">Episode replay</h2>
             <p>Follow the recorded observations, source edit, and regression verdict. Each event exposes its underlying data.</p>
             <a class="scope-link scope-switch" href="#scope-replay">Compare shared and local repairs</a>
-            <a class="scope-link trace-entry revision-entry" href="revision.html?view=replay#divergence">Replay the first different choice</a>
+            <a class="scope-link trace-entry registry-entry" href="registry.html?view=replay#divergence">Compare the handler choices</a>
+            <a class="scope-link trace-entry revision-entry" href="revision.html?view=replay#divergence">Compare the active revisions</a>
             <a class="scope-link trace-entry" href="trace.html?view=replay#replay">Replay the four-case investigation</a>
           </div>
           <p class="record" id="outcome" hidden></p>

@@ -32,7 +32,25 @@ from .revision_learning import (
 )
 
 
-def browser_course():
+def course_node(case, episode, record, children):
+    if not children:
+        return (-1, int(record["operation"] == "max"))
+    selector = (
+        episode["manifest_selector"]
+        if record["component"] == case.get("manifest")
+        else record["selector"]
+    )
+    match = next(i for i, link in enumerate(record["links"]) if link["key"] == selector)
+    # The binding feature compares two previously visible contract values.
+    owner = (
+        int(record["sibling_expected"] != episode["report"]["expected"])
+        if "sibling_expected" in record
+        else -1
+    )
+    return (match, owner, *children)
+
+
+def browser_course(get_case=compact_case, make_node=course_node, handlers=()):
     # Intern identical observable subtrees, retaining the order of all visible
     # candidates. The table of patch grades lives outside the policy inputs.
     nodes, node_ids, grades, grade_ids = [], {}, [], {}
@@ -45,31 +63,10 @@ def browser_course():
 
     def encode(case, member):
         episode = case["members"][member]
-        expected = episode["report"]["expected"]
 
         def visit(record):
-            links = record["links"]
-            if not links:
-                node = (-1, EDITS.index("bound" if record["operation"] == "max" else "threshold"))
-            else:
-                selector = (
-                    episode["manifest_selector"]
-                    if record["component"] == case["manifest"]
-                    else record["selector"]
-                )
-                match = next(i for i, link in enumerate(links) if link["key"] == selector)
-                # The only binding feature sent to the ranker is a comparison
-                # between an observed sibling contract and the opening report.
-                owner = (
-                    int(record["sibling_expected"] != expected)
-                    if "sibling_expected" in record
-                    else -1
-                )
-                node = (
-                    match,
-                    owner,
-                    *(visit(case["records"][link["component"]]) for link in links),
-                )
+            children = [visit(case["records"][link["component"]]) for link in record["links"]]
+            node = make_node(case, episode, record, children)
             return intern(node, nodes, node_ids)
 
         matrix = []
@@ -89,13 +86,14 @@ def browser_course():
             MEMBERS.index(member),
             intern(tuple(matrix), grades, grade_ids),
             SCOPES.index(episode["scope"]) * 2 + EDITS.index(episode["edit"]),
+            *((handlers.index(episode["handler"]),) if handlers else ()),
         )
 
     dataset = {}
     for split in ("train", "test"):
         rows = []
         for seed, pair in groupby(cases(DEFAULT_LAYOUTS, split), key=lambda x: x[0]):
-            case = compact_case(seed)
+            case = get_case(seed)
             rows.extend(encode(case, member) for _, member in pair)
         dataset[split] = rows
     return {**dataset, "nodes": nodes, "grades": grades}
@@ -109,48 +107,52 @@ def replay_fixture(seed):
         "records": case["records"],
         "members": {},
     }
-    # For a five-read trajectory in this tree the grade depends on the length
-    # of the active prefix and on the submitted patch. Capture every combination
-    # through step(). The two lists of cited/read IDs are attached at replay time.
     for member in MEMBERS:
-        options = []
-        for prefix in range(len(LEVELS) + 1):
-            patches = []
-            for scope in SCOPES:
-                for edit in EDITS:
-                    env = RevisionEnv()
-                    initial, _ = env.reset(seed, member)
-                    record = initial["data"]
-                    evidence = []
-                    while record["links"]:
-                        if "candidates" in record:
-                            destination = record["candidates"][scope]
-                        link = next(
-                            link
-                            for link in record["links"]
-                            if (link["key"] == record["selector"]) == (len(evidence) != prefix)
-                        )
-                        evidence.append(link["component"])
-                        obs, *_ = env.step({"type": "inspect", "component": evidence[-1]})
-                        record = obs["data"]
-                    verdict, *_ = env.step(
-                        {
-                            "type": "submit",
-                            "component": destination,
-                            "edit": edit,
-                            "evidence": evidence,
-                        }
-                    )
-                    grade = verdict["data"]
-                    del grade["evidence"], grade["first_choices"]
-                    patches.append(grade)
-            options.append(patches)
+        data = case["members"][member]
         fixture["members"][member] = {
-            "initial": initial,
-            "selector": case["members"][member]["manifest_selector"],
-            "grades": options,
+            **capture_grades(RevisionEnv, seed, member, data["route"]),
+            "selector": data["manifest_selector"],
         }
     return fixture
+
+
+def capture_grades(env_type, seed, member, route):
+    """Capture every active-prefix length and proposed patch through the real grader.
+
+    After a divergence a tree never rejoins the active route. The viewer restores the
+    visited IDs for the two trajectory-specific fields when replaying a frozen policy.
+    """
+    options = []
+    for prefix in range(len(route) + 1):
+        patches = []
+        for scope in SCOPES:
+            for edit in EDITS:
+                env = env_type()
+                initial, _ = env.reset(seed, member)
+                record, evidence = initial["data"], []
+                for level, active in enumerate(route):
+                    if "candidates" in record:
+                        destination = record["candidates"][scope]
+                    links = record["links"]
+                    if level < prefix:
+                        component = active
+                    elif level == prefix:
+                        component = next(
+                            ref["component"] for ref in links if ref["component"] != active
+                        )
+                    else:
+                        component = links[0]["component"]
+                    evidence.append(component)
+                    obs, *_ = env.step({"type": "inspect", "component": component})
+                    record = obs["data"]
+                verdict, *_ = env.step(
+                    {"type": "submit", "component": destination, "edit": edit, "evidence": evidence}
+                )
+                grade = verdict["data"]
+                del grade["evidence"], grade["first_choices"]
+                patches.append(grade)
+        options.append(patches)
+    return {"initial": initial, "grades": options}
 
 
 def artifacts():
@@ -240,24 +242,28 @@ def artifacts():
     return report, browser
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def write_artifacts(build, name, variable, description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--root", type=Path, default=Path.cwd())
     args = parser.parse_args()
-    report, browser = artifacts()
-    for name, body in (
-        ("benchmarks/revision-v1.json", json.dumps(report, indent=2) + "\n"),
-        ("site/revision-data.js", "window.PATCHWORK_REVISION = " + json_line(browser) + ";\n"),
+    report, browser = build()
+    for filename, body in (
+        (f"benchmarks/{name}-v1.json", json.dumps(report, indent=2) + "\n"),
+        (f"site/{name}-data.js", f"window.{variable} = " + json_line(browser) + ";\n"),
     ):
-        path = args.root / name
+        path = args.root / filename
         if args.check:
             if not path.is_file() or path.read_bytes() != body.encode():
-                parser.exit(1, f"Revision study artifact differs: {path}\n")
+                parser.exit(1, f"Study artifact differs: {path}\n")
         else:
             path.write_bytes(body.encode())
         print(path)
     return 0
+
+
+def main():
+    return write_artifacts(artifacts, "revision", "PATCHWORK_REVISION", __doc__)
 
 
 if __name__ == "__main__":
