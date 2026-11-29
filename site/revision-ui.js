@@ -115,6 +115,47 @@
   }
   const ready = api && data?.replay?.members?.length === 2;
   let model, score, ownPair, pair, comparison, own = false, current = 0;
+  let playbackTimer = null;
+  const hasMap = registryStudy && ready && window.RegistryMap;
+  const replayMap = hasMap && window.RegistryMap.mount(id("registry-map"), seek);
+  const previewMap = hasMap && window.RegistryMap.mount(id("registry-preview"), index => {
+    location.hash = (score ? "my-replay/" : "replay/") + (index + 1);
+  });
+
+  function updatePreview() {
+    if (!registryStudy) return;
+    const previewPair = score ? ownPair : data.replay;
+    const sourceFrame = previewPair.members[0].route.length;
+    const metric = score ? score.summary : data.trained.summary;
+    id("published-title").textContent = score ? "Your frozen replay" : "Published replay";
+    id("published-metric").textContent = metric.both_repaired + " / " + metric.layouts + " held-out pairs repaired";
+    id("preview-link").href = score ? "#my-replay/" + (sourceFrame + 1) : "#divergence";
+    if (previewMap) previewMap.update(previewPair, sourceFrame);
+  }
+
+  function stopPlayback() {
+    if (playbackTimer === null) return;
+    clearInterval(playbackTimer);
+    playbackTimer = null;
+    updatePlayButton();
+  }
+  function updatePlayButton() {
+    if (!replayMap || !comparison) return;
+    const ended = current === comparison.paths[0].length - 1;
+    id("map-play").textContent = playbackTimer !== null ? "Pause" : ended ? "Replay" : "Play";
+  }
+  function play() {
+    if (current === comparison.paths[0].length - 1) show(0, true);
+    playbackTimer = setInterval(() => {
+      show(current + 1, true);
+      if (current === comparison.paths[0].length - 1) stopPlayback();
+    }, 1800 / Number(id("map-speed").value));
+    updatePlayButton();
+  }
+  function seek(index) {
+    stopPlayback();
+    show(index, true);
+  }
 
   function drawTable(key, entries) {
     const body = id(key).tBodies[0];
@@ -143,9 +184,14 @@
     score = ownPair = null;
     id("batch").value = "all";
     update("Test on " + data.config.held_out_layouts + " held-out layouts with two members each.");
+    updatePreview();
   }
   function freeze() {
     score = api.test(model);
+    if (registryStudy) {
+      ownPair = api.replay(model);
+      updatePreview();
+    }
     const grade = score.summary;
     id("result-note").textContent = "After " + model.episodes + " training episodes, your investigator repaired both members in " + grade.both_repaired + " of " + grade.layouts + " held-out pairs.";
     const metrics = [[registryStudy ? "Six-record route" : "Five-record route", grade.route_correct]];
@@ -186,6 +232,17 @@
     id("save-policy").addEventListener("click", () => download("policy", api.checkpoint(model)));
     id("save-score").addEventListener("click", () => download("scorecard", score));
   }
+  if (replayMap) {
+    id("visual-replay").hidden = id("map-play").hidden = id("speed-control").hidden = false;
+    id("map-play").addEventListener("click", () => playbackTimer === null ? play() : stopPlayback());
+    id("map-speed").addEventListener("change", () => {
+      if (playbackTimer === null) return;
+      stopPlayback();
+      play();
+    });
+    window.addEventListener("pagehide", stopPlayback);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stopPlayback(); });
+  }
 
   function panel(frame, label) {
     const box = make("article");
@@ -221,6 +278,10 @@
     const {paths, first, evidence} = comparison;
     current = Math.max(0, Math.min(paths[0].length - 1, index));
     const frames = paths.map(path => path[current]);
+    if (replayMap) {
+      replayMap.update(pair, current);
+      updatePlayButton();
+    }
     const title = frames[0].title === frames[1].title ? frames[0].title : "Level " + current + " · Inspect records";
     id("event-title").textContent = title;
     let note = "";
@@ -297,9 +358,11 @@
     if (syncUrl) history.replaceState(null, "", "#" + (own ? "my-replay" : "replay") + "/" + (current + 1));
   }
   function route(event) {
+    stopPlayback();
     const [view, ordinal] = location.hash.slice(1).split("/");
     const wantsOwn = view === "my-replay" || view === "my-divergence";
     const replay = wantsOwn || view === "replay" || view === "divergence" || (!view && mode === "replay");
+    const enteringReplay = replay && id("replay").hidden;
     document.documentElement.toggleAttribute("data-replaying", replay);
     id("training").hidden = replay;
     id("replay").hidden = !replay;
@@ -335,11 +398,15 @@
       show(marked ? comparison.first : Number.isSafeInteger(step) && step > 0 ? step - 1 : 0, false);
     }
     if (event) id(active).focus({preventScroll: true});
+    if (event && registryStudy && enteringReplay) {
+      const top = id("replay").getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({top: Math.max(0, top - 8), behavior: "instant"});
+    }
   }
-  id("event-picker").addEventListener("change", () => show(Number(id("event-picker").value), true));
+  id("event-picker").addEventListener("change", () => seek(Number(id("event-picker").value)));
   for (const [key, offset, other] of [["previous", -1, "next"], ["next", 1, "previous"]]) {
     id(key).addEventListener("click", () => {
-      show(current + offset, true);
+      seek(current + offset);
       if (id(key).disabled) id(other).focus({preventScroll: true});
     });
   }

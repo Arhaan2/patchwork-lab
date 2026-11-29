@@ -53,7 +53,7 @@ Layout seeds 0–999 supply 801 training pairs, 113 validation pairs and 86 held
 | Registry range hidden | 86 / 172 | 86 / 172 | 0 / 86 |
 | Always open the preferred handler | 86 / 172 | 86 / 172 | 0 / 86 |
 
-In held-out layout 27, both exports use schema v6. System A's registry supports v1–v6, so the agent opens the preferred handler and corrects its numeric threshold. System B's registry supports v1–v4, so the agent opens the fallback and corrects its bound. The replay shows the earlier schema observation, both limits and the actual record selection alongside the repair verdict. [Replay the handler choice](https://arhaan2.github.io/patchwork-lab/registry.html#divergence)
+In held-out layout 27, both exports use schema v6. System A's registry supports v1–v6, so the agent opens the preferred handler and corrects its numeric threshold. System B's registry supports v1–v4, so the agent opens the fallback and corrects its bound. Play the investigation map to follow both episodes, or select a record to inspect that step. After freezing your own investigator, the map follows its choices, including a shared path when both episodes open the same source. [See the handler choice on the map](https://arhaan2.github.io/patchwork-lab/registry.html#divergence)
 
 ## Follow the active revision through five records
 
