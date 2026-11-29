@@ -132,6 +132,20 @@ class LocalizationEnv:
         self._opened = True
         return observation, 1.0, False, False, self._info(info)
 
+    def _check_group(self, action: JsonObject) -> JsonObject:
+        _fields(action, {"type", "start", "stop"})
+        if action["type"] != "check_group":
+            raise ValueError("Choose check_group or select_export.")
+        start, stop = action["start"], action["stop"]
+        if (
+            type(start) is not int
+            or type(stop) is not int
+            or not 0 <= start < stop <= len(self._batch.exports)
+        ):
+            raise ValueError("Use a nonempty, zero-based half-open interval in the manifest.")
+        failures = sum(e.fails(self._batch.request) for e in self._batch.exports[start:stop])
+        return {"start": start, "stop": stop, "checked": stop - start, "failed": failures > 0}
+
     def step(self, action: JsonObject) -> Step:
         if self._batch is None or self._ended:
             raise RuntimeError("Call reset before taking another step.")
@@ -149,18 +163,7 @@ class LocalizationEnv:
         try:
             if selecting:
                 return self._select(action)
-            _fields(action, {"type", "start", "stop"})
-            if action["type"] != "check_group":
-                raise ValueError("Choose check_group or select_export.")
-            start, stop = action["start"], action["stop"]
-            if (
-                type(start) is not int
-                or type(stop) is not int
-                or not 0 <= start < stop <= len(self._batch.exports)
-            ):
-                raise ValueError("Use a nonempty, zero-based half-open interval in the manifest.")
-            failures = sum(e.fails(self._batch.request) for e in self._batch.exports[start:stop])
-            data = {"start": start, "stop": stop, "checked": stop - start, "failed": failures > 0}
+            data = self._check_group(action)
             return self._observation("group_check", data), -0.01, False, False, self._info()
         except ValueError as exc:
             self._ended = selecting

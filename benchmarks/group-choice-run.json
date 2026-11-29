@@ -1,0 +1,12 @@
+{
+  "format": "patchwork-group-choice-study-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 5.631,
+  "artifact_sha256": {
+    "benchmarks/group-choice-v1.json": "f6fbc80b57ce9f47dfc1f08040e98196c1843521f09059508062cfaf03a903ab",
+    "site/group-choice-data.js": "29fe46fb9d7ab14d26795595f92bef041e2f3d280a546e5dc505c6f79b639383"
+  }
+}

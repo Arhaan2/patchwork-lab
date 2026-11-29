@@ -143,9 +143,9 @@ def repair_checkpoints():
     return models
 
 
-def handoff(seed, member, decisions):
+def handoff(seed, member, decisions, *, env_type=LocalizationEnv):
     """Drive another actual environment through the saved locator actions before repair."""
-    env = LocalizationEnv()
+    env = env_type()
     opening, _ = env.reset(seed, member=member)
     if opening != decisions["initial"]:
         raise ValueError("The paired batch changed across locator runs.")
@@ -158,8 +158,8 @@ def handoff(seed, member, decisions):
     return env, actual["observation"]
 
 
-def run_member(seed, member, table, decisions):
-    env, result = handoff(seed, member, decisions)
+def run_member(seed, member, table, decisions, *, env_type=LocalizationEnv):
+    env, result = handoff(seed, member, decisions, env_type=env_type)
     if not decisions["located"]:
         return dict(seed=seed, member=member, localized=False, success=False, trace=[])
     investigator = consumer.Investigator(table, "trained")

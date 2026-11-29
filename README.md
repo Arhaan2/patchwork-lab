@@ -1,6 +1,6 @@
 # Patchwork Lab
 
-[Find the failing export](https://arhaan2.github.io/patchwork-lab/localization.html#study) · [Replay the group checks and repair](https://arhaan2.github.io/patchwork-lab/localization.html#replay) · [Compare the agents at scale](https://arhaan2.github.io/patchwork-lab/scale.html#study) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
+[Compare clue-guided checks with halving](https://arhaan2.github.io/patchwork-lab/group-choice.html#study) · [Replay the first different check](https://arhaan2.github.io/patchwork-lab/group-choice.html#replay) · [Original localization pilot](https://arhaan2.github.io/patchwork-lab/localization.html#study) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
 
 Patchwork Lab is an offline environment for training and evaluating defensive code-repair agents. Each episode opens with a failed policy check, its input, the observed output, and the expected output. The agent inspects a generated software ownership tree, finds the Python policy function that governs the affected component, and submits corrected source with the records that justify the edit.
 
@@ -25,6 +25,35 @@ In a local checkout, open `site/index.html` in a browser to inspect the recordin
 ```sh
 patchwork-lab demo --seed 17 --format replay-js > site/replay.js
 ```
+
+## Choose a group using batch clues
+
+Both locators start from the same failed retention batch and the same manifest of 1,000 exports. A batch can mention a recent revision, a schedule change, or neither. The report includes the IDs of the exports on that revision and on that schedule. When the report mentions a change, the generator places the fault in the named group with probability 0.8. An unrelated change and a misleading report are both possible.
+
+At each step the locators can test half of the remaining exports or the survivors belonging to either named group. A group check returns whether it reproduced the failure. The candidate list narrows to the tested group or its complement. A locator has ten checks and one export selection. Correct selection opens the eight-level repair with a fresh ten-action budget. A healthy selection ends the episode.
+
+Locator fitting uses seeds 7000–7063. The paired evaluation uses 64 new layouts, seeds 8000–8063. Both locators receive the same clue, group memberships and legal actions, and their selected exports go through the same level-eight and scale-trained repair checkpoints. [Study and results](https://arhaan2.github.io/patchwork-lab/group-choice.html#study) · [Experiment record](benchmarks/group-choice-v1.json)
+
+On training batches the revision clue's group reproduced the fault 15 of 21 times and the schedule clue's group did so 19 of 22 times. The locator adds one hit and one miss per clue to estimate reliability. At each check it scores the available groups by estimated checks remaining plus ten times the probability of a missed export, assuming it halves after that check. It recalculates the scores after observing the result. If the budget expires with multiple candidates, it selects the highest-weight survivor, breaking ties by manifest order. Halving always isolates one export within this budget.
+
+| Held-out result | Clue-guided | Halving |
+| --- | ---: | ---: |
+| Group checks across all 64 layouts | 567 | 639 |
+| Checks per layout | 8.86 | 9.98 |
+| Correct exports | 60 / 64 | 64 / 64 |
+| End-to-end pairs repaired by each checkpoint | 60 / 64 | 64 / 64 |
+| Episodes repaired once the export was located, per checkpoint | 120 / 120 | 128 / 128 |
+
+All 32 relevant clues reduced the search cost. The locators tied on all 25 batches without a clue. In the seven batches with misleading clues, the trained locator reached its budget with multiple candidates and selected the correct export three times. Removing the clues reproduced the halving score of 639 checks and 64 correct exports.
+
+The first divergence was the opening check on layout 8000. A recent revision covered 96 exports. The trained locator checked those 96, while halving checked the first 500. Both checks reproduced the failure. The two searches isolated the same export in eight and ten checks, respectively. Layout 8017 contains the first missed export. [Replay the first divergence](https://arhaan2.github.io/patchwork-lab/group-choice.html#replay) · [Replay the first miss](https://arhaan2.github.io/patchwork-lab/group-choice.html#first-miss)
+
+```sh
+python -m patchwork_lab.group_choice_study --check
+patchwork-lab group-choice agent --seed 8000 --member a
+```
+
+In the JSON Lines session, read `data.options` to see the groups available. Send `{"type":"check_group","group":"half"}` to check the first half of the current candidates, or use an offered `revision` or `schedule` group. Use `select_export` to commit to a manifest ID, then `inspect` and `submit` for the repair.
 
 ## Locate one failing export among 1,000
 
