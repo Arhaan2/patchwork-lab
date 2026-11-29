@@ -1,0 +1,1209 @@
+{
+  "format": "patchwork-scale-study-v1",
+  "generator_version": "patchwork-scale-1",
+  "config": {
+    "layouts": 3000,
+    "endpoints_per_layout": 1000,
+    "levels": [
+      "manifest",
+      "revision",
+      "configuration",
+      "binding",
+      "registry",
+      "handler",
+      "source",
+      "consumer"
+    ],
+    "budget": 10,
+    "policy_seed": 17,
+    "splits": {
+      "train": 2000,
+      "validation": 500,
+      "test": 500
+    },
+    "seed_ranges": {
+      "train": [
+        0,
+        1999
+      ],
+      "validation": [
+        2000,
+        2499
+      ],
+      "test": [
+        2500,
+        2999
+      ]
+    },
+    "endpoint_definition": "A distinct reachable terminal consumer contract. The named failing export is additional.",
+    "replay_order": "First failing test layout by ascending seed, frozen then fresh, member a then b. If only validation fails, use its first failure. Otherwise replay the first test pair.",
+    "fresh_training": "One pass from an empty level-eight table with terminal reward and the original exploration schedule. Both checkpoints fixed before validation.",
+    "fanout_metric": "Episodes reaching a stage with all preceding first choices correct, grouped by the number of public candidates."
+  },
+  "pilot": {
+    "layouts": 24,
+    "episodes": 48,
+    "first_seed": 3000,
+    "last_seed": 3023,
+    "endpoints": 24000,
+    "reachable_records": 37764,
+    "reference_repairs": 48,
+    "counterfactuals": 144,
+    "repair_classes": {
+      "local-bound": 10,
+      "local-threshold": 14,
+      "shared-bound": 10,
+      "shared-threshold": 14
+    }
+  },
+  "inventory": {
+    "train": {
+      "layouts": 2000,
+      "endpoints": 2000000,
+      "min_endpoints": 1000,
+      "max_endpoints": 1000,
+      "shape_counts": {
+        "5/11/20/29/42/84/336/1000": 509,
+        "5/12/21/31/44/88/352/1000": 496,
+        "6/10/19/30/46/92/368/1000": 503,
+        "7/13/22/32/45/90/360/1000": 492
+      },
+      "manifest_sha256": "3a81c849a341329ea8a2f089f9fadad961a61fad18057e2ef1ad490e86093777"
+    },
+    "validation": {
+      "layouts": 500,
+      "endpoints": 500000,
+      "min_endpoints": 1000,
+      "max_endpoints": 1000,
+      "shape_counts": {
+        "5/14/22/33/46/92/368/1000": 173,
+        "6/13/24/37/48/96/384/1000": 164,
+        "7/12/20/35/43/86/344/1000": 163
+      },
+      "manifest_sha256": "b6357fce4f4e50898d8efad932222d99707d1fff98de9b8e6e091d191c5fe0e6"
+    },
+    "test": {
+      "layouts": 500,
+      "endpoints": 500000,
+      "min_endpoints": 1000,
+      "max_endpoints": 1000,
+      "shape_counts": {
+        "4/14/18/34/45/90/360/1000": 135,
+        "7/10/24/28/47/94/376/1000": 108,
+        "8/12/19/36/48/96/384/1000": 132,
+        "9/15/22/31/46/92/368/1000": 125
+      },
+      "manifest_sha256": "be8ec7237d8e94c519b20d632c8d31d649308f32f079b59d5080e9172bab983d"
+    }
+  },
+  "agents": {
+    "frozen": {
+      "label": "Frozen level-eight agent",
+      "checkpoint_sha256": "5504b5322bd444b1b64e1c9f29f1fedca91776312eafa4a19281c2d68b470e55",
+      "training_episodes": 1602,
+      "training_layouts": 801,
+      "policy_seed": 17
+    },
+    "fresh": {
+      "label": "Freshly trained agent",
+      "checkpoint_sha256": "7e6d9a239253197ff46fbb09f5a505b321347a251d7eab6d55e720db71f41836",
+      "training_episodes": 4000,
+      "training_layouts": 2000,
+      "policy_seed": 17
+    }
+  },
+  "training": {
+    "fresh_repairs_with_exploration": 2317,
+    "manifest_sha256": "1e857827b84ace05b94ea969229993982244c5cd38f90b05549ecb7ace5ef1d0"
+  },
+  "validation": {
+    "policies": {
+      "frozen": {
+        "layouts": 500,
+        "episodes": 1000,
+        "full_repairs": 1000,
+        "both_repaired": 500,
+        "paired_divergences": 0,
+        "both_routes_correct": 500,
+        "route_correct": 1000,
+        "owner_correct": 1000,
+        "edit_correct": 1000,
+        "sibling_regressions": 0,
+        "patch_correct": 1000,
+        "first_choice_correct": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "per_class": {
+          "shared-threshold": {
+            "episodes": 252,
+            "full_repairs": 252
+          },
+          "shared-bound": {
+            "episodes": 248,
+            "full_repairs": 248
+          },
+          "local-threshold": {
+            "episodes": 252,
+            "full_repairs": 252
+          },
+          "local-bound": {
+            "episodes": 248,
+            "full_repairs": 248
+          }
+        },
+        "per_member": {
+          "a": {
+            "episodes": 500,
+            "full_repairs": 500
+          },
+          "b": {
+            "episodes": 500,
+            "full_repairs": 500
+          }
+        },
+        "handler_correct": 1000,
+        "per_handler": {
+          "preferred": {
+            "episodes": 610,
+            "handler_correct": 610,
+            "full_repairs": 610
+          },
+          "fallback": {
+            "episodes": 390,
+            "handler_correct": 390,
+            "full_repairs": 390
+          }
+        },
+        "rule_correct": 1000,
+        "per_rule": {
+          "default": {
+            "episodes": 472,
+            "rule_correct": 472,
+            "full_repairs": 472
+          },
+          "profile": {
+            "episodes": 528,
+            "rule_correct": 528,
+            "full_repairs": 528
+          }
+        },
+        "consumer_correct": 1000,
+        "consumers_checked": 2736,
+        "consumers_passed": 2736,
+        "paired_scope_divergences": 500,
+        "first_mistakes": {
+          "manifest": 0,
+          "revision": 0,
+          "configuration": 0,
+          "binding": 0,
+          "registry": 0,
+          "handler": 0,
+          "source": 0,
+          "consumer": 0,
+          "patch scope": 0,
+          "source edit": 0,
+          "behavioral checks or citations": 0
+        },
+        "by_stage_fanout": {
+          "manifest": {
+            "5": {
+              "reached": 346,
+              "correct": 346,
+              "first_mistakes": 0
+            },
+            "7": {
+              "reached": 326,
+              "correct": 326,
+              "first_mistakes": 0
+            },
+            "6": {
+              "reached": 328,
+              "correct": 328,
+              "first_mistakes": 0
+            }
+          },
+          "revision": {
+            "2": {
+              "reached": 436,
+              "correct": 436,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 346,
+              "correct": 346,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 146,
+              "correct": 146,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 54,
+              "correct": 54,
+              "first_mistakes": 0
+            },
+            "6": {
+              "reached": 14,
+              "correct": 14,
+              "first_mistakes": 0
+            },
+            "7": {
+              "reached": 4,
+              "correct": 4,
+              "first_mistakes": 0
+            }
+          },
+          "configuration": {
+            "2": {
+              "reached": 578,
+              "correct": 578,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 306,
+              "correct": 306,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 100,
+              "correct": 100,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 12,
+              "correct": 12,
+              "first_mistakes": 0
+            },
+            "6": {
+              "reached": 4,
+              "correct": 4,
+              "first_mistakes": 0
+            }
+          },
+          "binding": {
+            "2": {
+              "reached": 636,
+              "correct": 636,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 284,
+              "correct": 284,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 66,
+              "correct": 66,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 14,
+              "correct": 14,
+              "first_mistakes": 0
+            }
+          },
+          "registry": {
+            "2": {
+              "reached": 840,
+              "correct": 840,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 136,
+              "correct": 136,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 24,
+              "correct": 24,
+              "first_mistakes": 0
+            }
+          },
+          "handler": {
+            "2": {
+              "reached": 1000,
+              "correct": 1000,
+              "first_mistakes": 0
+            }
+          },
+          "source": {
+            "4": {
+              "reached": 1000,
+              "correct": 1000,
+              "first_mistakes": 0
+            }
+          },
+          "consumer": {
+            "6": {
+              "reached": 10,
+              "correct": 10,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 44,
+              "correct": 44,
+              "first_mistakes": 0
+            },
+            "2": {
+              "reached": 494,
+              "correct": 494,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 340,
+              "correct": 340,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 112,
+              "correct": 112,
+              "first_mistakes": 0
+            }
+          }
+        },
+        "checks": 26107,
+        "failed_checks": 0,
+        "targets_passed": 1000,
+        "actions_histogram": {
+          "9": 1000
+        }
+      },
+      "fresh": {
+        "layouts": 500,
+        "episodes": 1000,
+        "full_repairs": 1000,
+        "both_repaired": 500,
+        "paired_divergences": 0,
+        "both_routes_correct": 500,
+        "route_correct": 1000,
+        "owner_correct": 1000,
+        "edit_correct": 1000,
+        "sibling_regressions": 0,
+        "patch_correct": 1000,
+        "first_choice_correct": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "per_class": {
+          "shared-threshold": {
+            "episodes": 252,
+            "full_repairs": 252
+          },
+          "shared-bound": {
+            "episodes": 248,
+            "full_repairs": 248
+          },
+          "local-threshold": {
+            "episodes": 252,
+            "full_repairs": 252
+          },
+          "local-bound": {
+            "episodes": 248,
+            "full_repairs": 248
+          }
+        },
+        "per_member": {
+          "a": {
+            "episodes": 500,
+            "full_repairs": 500
+          },
+          "b": {
+            "episodes": 500,
+            "full_repairs": 500
+          }
+        },
+        "handler_correct": 1000,
+        "per_handler": {
+          "preferred": {
+            "episodes": 610,
+            "handler_correct": 610,
+            "full_repairs": 610
+          },
+          "fallback": {
+            "episodes": 390,
+            "handler_correct": 390,
+            "full_repairs": 390
+          }
+        },
+        "rule_correct": 1000,
+        "per_rule": {
+          "default": {
+            "episodes": 472,
+            "rule_correct": 472,
+            "full_repairs": 472
+          },
+          "profile": {
+            "episodes": 528,
+            "rule_correct": 528,
+            "full_repairs": 528
+          }
+        },
+        "consumer_correct": 1000,
+        "consumers_checked": 2736,
+        "consumers_passed": 2736,
+        "paired_scope_divergences": 500,
+        "first_mistakes": {
+          "manifest": 0,
+          "revision": 0,
+          "configuration": 0,
+          "binding": 0,
+          "registry": 0,
+          "handler": 0,
+          "source": 0,
+          "consumer": 0,
+          "patch scope": 0,
+          "source edit": 0,
+          "behavioral checks or citations": 0
+        },
+        "by_stage_fanout": {
+          "manifest": {
+            "5": {
+              "reached": 346,
+              "correct": 346,
+              "first_mistakes": 0
+            },
+            "7": {
+              "reached": 326,
+              "correct": 326,
+              "first_mistakes": 0
+            },
+            "6": {
+              "reached": 328,
+              "correct": 328,
+              "first_mistakes": 0
+            }
+          },
+          "revision": {
+            "2": {
+              "reached": 436,
+              "correct": 436,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 346,
+              "correct": 346,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 146,
+              "correct": 146,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 54,
+              "correct": 54,
+              "first_mistakes": 0
+            },
+            "6": {
+              "reached": 14,
+              "correct": 14,
+              "first_mistakes": 0
+            },
+            "7": {
+              "reached": 4,
+              "correct": 4,
+              "first_mistakes": 0
+            }
+          },
+          "configuration": {
+            "2": {
+              "reached": 578,
+              "correct": 578,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 306,
+              "correct": 306,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 100,
+              "correct": 100,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 12,
+              "correct": 12,
+              "first_mistakes": 0
+            },
+            "6": {
+              "reached": 4,
+              "correct": 4,
+              "first_mistakes": 0
+            }
+          },
+          "binding": {
+            "2": {
+              "reached": 636,
+              "correct": 636,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 284,
+              "correct": 284,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 66,
+              "correct": 66,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 14,
+              "correct": 14,
+              "first_mistakes": 0
+            }
+          },
+          "registry": {
+            "2": {
+              "reached": 840,
+              "correct": 840,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 136,
+              "correct": 136,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 24,
+              "correct": 24,
+              "first_mistakes": 0
+            }
+          },
+          "handler": {
+            "2": {
+              "reached": 1000,
+              "correct": 1000,
+              "first_mistakes": 0
+            }
+          },
+          "source": {
+            "4": {
+              "reached": 1000,
+              "correct": 1000,
+              "first_mistakes": 0
+            }
+          },
+          "consumer": {
+            "6": {
+              "reached": 10,
+              "correct": 10,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 44,
+              "correct": 44,
+              "first_mistakes": 0
+            },
+            "2": {
+              "reached": 494,
+              "correct": 494,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 340,
+              "correct": 340,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 112,
+              "correct": 112,
+              "first_mistakes": 0
+            }
+          }
+        },
+        "checks": 26107,
+        "failed_checks": 0,
+        "targets_passed": 1000,
+        "actions_histogram": {
+          "9": 1000
+        }
+      }
+    },
+    "head_to_head": {
+      "both": 500,
+      "frozen_only": 0,
+      "fresh_only": 0,
+      "neither": 0
+    },
+    "first_failure": null,
+    "manifest_sha256": "13716e74afbea4e15211f2813d8b0df292977ada2cb474db7b9c92bfecf05007",
+    "episode_pass_bits": {
+      "frozen": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "fresh": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+    }
+  },
+  "test": {
+    "policies": {
+      "frozen": {
+        "layouts": 500,
+        "episodes": 1000,
+        "full_repairs": 1000,
+        "both_repaired": 500,
+        "paired_divergences": 0,
+        "both_routes_correct": 500,
+        "route_correct": 1000,
+        "owner_correct": 1000,
+        "edit_correct": 1000,
+        "sibling_regressions": 0,
+        "patch_correct": 1000,
+        "first_choice_correct": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "per_class": {
+          "shared-threshold": {
+            "episodes": 236,
+            "full_repairs": 236
+          },
+          "shared-bound": {
+            "episodes": 264,
+            "full_repairs": 264
+          },
+          "local-threshold": {
+            "episodes": 236,
+            "full_repairs": 236
+          },
+          "local-bound": {
+            "episodes": 264,
+            "full_repairs": 264
+          }
+        },
+        "per_member": {
+          "a": {
+            "episodes": 500,
+            "full_repairs": 500
+          },
+          "b": {
+            "episodes": 500,
+            "full_repairs": 500
+          }
+        },
+        "handler_correct": 1000,
+        "per_handler": {
+          "preferred": {
+            "episodes": 654,
+            "handler_correct": 654,
+            "full_repairs": 654
+          },
+          "fallback": {
+            "episodes": 346,
+            "handler_correct": 346,
+            "full_repairs": 346
+          }
+        },
+        "rule_correct": 1000,
+        "per_rule": {
+          "default": {
+            "episodes": 522,
+            "rule_correct": 522,
+            "full_repairs": 522
+          },
+          "profile": {
+            "episodes": 478,
+            "rule_correct": 478,
+            "full_repairs": 478
+          }
+        },
+        "consumer_correct": 1000,
+        "consumers_checked": 2694,
+        "consumers_passed": 2694,
+        "paired_scope_divergences": 500,
+        "first_mistakes": {
+          "manifest": 0,
+          "revision": 0,
+          "configuration": 0,
+          "binding": 0,
+          "registry": 0,
+          "handler": 0,
+          "source": 0,
+          "consumer": 0,
+          "patch scope": 0,
+          "source edit": 0,
+          "behavioral checks or citations": 0
+        },
+        "by_stage_fanout": {
+          "manifest": {
+            "8": {
+              "reached": 264,
+              "correct": 264,
+              "first_mistakes": 0
+            },
+            "7": {
+              "reached": 216,
+              "correct": 216,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 270,
+              "correct": 270,
+              "first_mistakes": 0
+            },
+            "9": {
+              "reached": 250,
+              "correct": 250,
+              "first_mistakes": 0
+            }
+          },
+          "revision": {
+            "2": {
+              "reached": 510,
+              "correct": 510,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 274,
+              "correct": 274,
+              "first_mistakes": 0
+            },
+            "6": {
+              "reached": 30,
+              "correct": 30,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 120,
+              "correct": 120,
+              "first_mistakes": 0
+            },
+            "7": {
+              "reached": 12,
+              "correct": 12,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 54,
+              "correct": 54,
+              "first_mistakes": 0
+            }
+          },
+          "configuration": {
+            "4": {
+              "reached": 72,
+              "correct": 72,
+              "first_mistakes": 0
+            },
+            "2": {
+              "reached": 612,
+              "correct": 612,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 276,
+              "correct": 276,
+              "first_mistakes": 0
+            },
+            "6": {
+              "reached": 8,
+              "correct": 8,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 30,
+              "correct": 30,
+              "first_mistakes": 0
+            },
+            "7": {
+              "reached": 2,
+              "correct": 2,
+              "first_mistakes": 0
+            }
+          },
+          "binding": {
+            "2": {
+              "reached": 624,
+              "correct": 624,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 288,
+              "correct": 288,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 72,
+              "correct": 72,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 16,
+              "correct": 16,
+              "first_mistakes": 0
+            }
+          },
+          "registry": {
+            "2": {
+              "reached": 742,
+              "correct": 742,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 220,
+              "correct": 220,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 38,
+              "correct": 38,
+              "first_mistakes": 0
+            }
+          },
+          "handler": {
+            "2": {
+              "reached": 1000,
+              "correct": 1000,
+              "first_mistakes": 0
+            }
+          },
+          "source": {
+            "4": {
+              "reached": 1000,
+              "correct": 1000,
+              "first_mistakes": 0
+            }
+          },
+          "consumer": {
+            "2": {
+              "reached": 508,
+              "correct": 508,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 336,
+              "correct": 336,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 116,
+              "correct": 116,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 34,
+              "correct": 34,
+              "first_mistakes": 0
+            },
+            "6": {
+              "reached": 6,
+              "correct": 6,
+              "first_mistakes": 0
+            }
+          }
+        },
+        "checks": 25838,
+        "failed_checks": 0,
+        "targets_passed": 1000,
+        "actions_histogram": {
+          "9": 1000
+        }
+      },
+      "fresh": {
+        "layouts": 500,
+        "episodes": 1000,
+        "full_repairs": 1000,
+        "both_repaired": 500,
+        "paired_divergences": 0,
+        "both_routes_correct": 500,
+        "route_correct": 1000,
+        "owner_correct": 1000,
+        "edit_correct": 1000,
+        "sibling_regressions": 0,
+        "patch_correct": 1000,
+        "first_choice_correct": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "per_class": {
+          "shared-threshold": {
+            "episodes": 236,
+            "full_repairs": 236
+          },
+          "shared-bound": {
+            "episodes": 264,
+            "full_repairs": 264
+          },
+          "local-threshold": {
+            "episodes": 236,
+            "full_repairs": 236
+          },
+          "local-bound": {
+            "episodes": 264,
+            "full_repairs": 264
+          }
+        },
+        "per_member": {
+          "a": {
+            "episodes": 500,
+            "full_repairs": 500
+          },
+          "b": {
+            "episodes": 500,
+            "full_repairs": 500
+          }
+        },
+        "handler_correct": 1000,
+        "per_handler": {
+          "preferred": {
+            "episodes": 654,
+            "handler_correct": 654,
+            "full_repairs": 654
+          },
+          "fallback": {
+            "episodes": 346,
+            "handler_correct": 346,
+            "full_repairs": 346
+          }
+        },
+        "rule_correct": 1000,
+        "per_rule": {
+          "default": {
+            "episodes": 522,
+            "rule_correct": 522,
+            "full_repairs": 522
+          },
+          "profile": {
+            "episodes": 478,
+            "rule_correct": 478,
+            "full_repairs": 478
+          }
+        },
+        "consumer_correct": 1000,
+        "consumers_checked": 2694,
+        "consumers_passed": 2694,
+        "paired_scope_divergences": 500,
+        "first_mistakes": {
+          "manifest": 0,
+          "revision": 0,
+          "configuration": 0,
+          "binding": 0,
+          "registry": 0,
+          "handler": 0,
+          "source": 0,
+          "consumer": 0,
+          "patch scope": 0,
+          "source edit": 0,
+          "behavioral checks or citations": 0
+        },
+        "by_stage_fanout": {
+          "manifest": {
+            "8": {
+              "reached": 264,
+              "correct": 264,
+              "first_mistakes": 0
+            },
+            "7": {
+              "reached": 216,
+              "correct": 216,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 270,
+              "correct": 270,
+              "first_mistakes": 0
+            },
+            "9": {
+              "reached": 250,
+              "correct": 250,
+              "first_mistakes": 0
+            }
+          },
+          "revision": {
+            "2": {
+              "reached": 510,
+              "correct": 510,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 274,
+              "correct": 274,
+              "first_mistakes": 0
+            },
+            "6": {
+              "reached": 30,
+              "correct": 30,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 120,
+              "correct": 120,
+              "first_mistakes": 0
+            },
+            "7": {
+              "reached": 12,
+              "correct": 12,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 54,
+              "correct": 54,
+              "first_mistakes": 0
+            }
+          },
+          "configuration": {
+            "4": {
+              "reached": 72,
+              "correct": 72,
+              "first_mistakes": 0
+            },
+            "2": {
+              "reached": 612,
+              "correct": 612,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 276,
+              "correct": 276,
+              "first_mistakes": 0
+            },
+            "6": {
+              "reached": 8,
+              "correct": 8,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 30,
+              "correct": 30,
+              "first_mistakes": 0
+            },
+            "7": {
+              "reached": 2,
+              "correct": 2,
+              "first_mistakes": 0
+            }
+          },
+          "binding": {
+            "2": {
+              "reached": 624,
+              "correct": 624,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 288,
+              "correct": 288,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 72,
+              "correct": 72,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 16,
+              "correct": 16,
+              "first_mistakes": 0
+            }
+          },
+          "registry": {
+            "2": {
+              "reached": 742,
+              "correct": 742,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 220,
+              "correct": 220,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 38,
+              "correct": 38,
+              "first_mistakes": 0
+            }
+          },
+          "handler": {
+            "2": {
+              "reached": 1000,
+              "correct": 1000,
+              "first_mistakes": 0
+            }
+          },
+          "source": {
+            "4": {
+              "reached": 1000,
+              "correct": 1000,
+              "first_mistakes": 0
+            }
+          },
+          "consumer": {
+            "2": {
+              "reached": 508,
+              "correct": 508,
+              "first_mistakes": 0
+            },
+            "3": {
+              "reached": 336,
+              "correct": 336,
+              "first_mistakes": 0
+            },
+            "4": {
+              "reached": 116,
+              "correct": 116,
+              "first_mistakes": 0
+            },
+            "5": {
+              "reached": 34,
+              "correct": 34,
+              "first_mistakes": 0
+            },
+            "6": {
+              "reached": 6,
+              "correct": 6,
+              "first_mistakes": 0
+            }
+          }
+        },
+        "checks": 25838,
+        "failed_checks": 0,
+        "targets_passed": 1000,
+        "actions_histogram": {
+          "9": 1000
+        }
+      }
+    },
+    "head_to_head": {
+      "both": 500,
+      "frozen_only": 0,
+      "fresh_only": 0,
+      "neither": 0
+    },
+    "first_failure": null,
+    "manifest_sha256": "e82af5a3f62f9cefe647521274bb9bd870cd7fe8cb83816ad57a0bb39b6e830f",
+    "episode_pass_bits": {
+      "frozen": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "fresh": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+    }
+  },
+  "replay_selection": {
+    "seed": 2500,
+    "split": "test",
+    "selection": "first_success",
+    "first_failure": null
+  }
+}

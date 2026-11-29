@@ -26,6 +26,7 @@ from .registry_env import MEMBERS as REGISTRY_MEMBERS
 from .registry_env import RegistryEnv
 from .revision_env import MEMBERS as REVISION_MEMBERS
 from .revision_env import RevisionEnv
+from .scale_env import ScaleEnv
 from .scope_env import ScopeEnv
 from .trace_env import MEMBERS as TRACE_MEMBERS
 from .trace_env import TraceEnv
@@ -166,6 +167,13 @@ def cli(argv: list[str] | None = None) -> int:
             consumer_learning,
             consumer_learning.MEMBERS,
         ),
+        (
+            "scale",
+            "investigate one member of a 1,000-endpoint retention layout",
+            ScaleEnv,
+            consumer_learning,
+            consumer_learning.MEMBERS,
+        ),
     )
     for name, description, environment, learning, members in studies:
         study = sub.add_parser(name, help=description)
@@ -179,6 +187,9 @@ def cli(argv: list[str] | None = None) -> int:
             required=True,
             help="select the simulated case (the report alone is sent to the agent)",
         )
+        if name == "scale":
+            # The matched-checkpoint experiment has its own pilot and split protocol.
+            continue
         fit_cmd = commands.add_parser(
             "train", help="learn inspection and repair choices from rewards"
         )

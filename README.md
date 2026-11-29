@@ -1,6 +1,6 @@
 # Patchwork Lab
 
-[Train the eight-level investigator](https://arhaan2.github.io/patchwork-lab/consumer.html#training) · [Replay the patch decision](https://arhaan2.github.io/patchwork-lab/consumer.html#divergence) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
+[Compare the agents at scale](https://arhaan2.github.io/patchwork-lab/scale.html#study) · [Replay the held-out pair](https://arhaan2.github.io/patchwork-lab/scale.html#replay) · [Train the original level-eight investigator](https://arhaan2.github.io/patchwork-lab/consumer.html#training) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
 
 Patchwork Lab is an offline environment for training and evaluating defensive code-repair agents. Each episode opens with a failed policy check, its input, the observed output, and the expected output. The agent inspects a generated software ownership tree, finds the Python policy function that governs the affected component, and submits corrected source with the records that justify the edit.
 
@@ -25,6 +25,32 @@ In a local checkout, open `site/index.html` in a browser to inspect the recordin
 ```sh
 patchwork-lab demo --seed 17 --format replay-js > site/replay.js
 ```
+
+## Eight-level repair across 3,000 layouts
+
+Each layout contains exactly 1,000 distinct terminal consumer contracts reachable by following public inspection links. The opening report names an additional failing export. A layout produces two episodes with the same IDs, source, and inspection path. Only the inheriting consumer's required retention differs. Each agent has ten actions to follow eight records, cite them in order, choose the patch destination, and correct the threshold or bound. The grader exercises the target and every registered consumer of the active rule on boundary inputs.
+
+The pilot used 24 separate seeds (3000–3023). A traversal through the public interface reached 37,764 records, including all 24,000 endpoints. The reference policy repaired both members of every pair. Reusing their verified citations, the grader rejected all 144 alternative scope/edit combinations.
+
+The corpus uses 2,000 training layouts (seeds 0–1999), 500 validation layouts (2000–2499), and 500 test layouts (2500–2999). Each split has its own set of tree shapes. The frozen policy matches the original published level-eight checkpoint from training seed 17. A second investigator starts with an empty policy table and trains once on the 4,000 scaled training episodes using the same observations, actions, exploration schedule and reward. Both checkpoints freeze before validation and test.
+
+| Checkpoint | Validation pairs repaired | Test pairs repaired | Test checks passed | Healthy consumers regressed |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen level eight | 500 / 500 | 500 / 500 | 25,838 / 25,838 | 0 |
+| Freshly trained | 500 / 500 | 500 / 500 | 25,838 / 25,838 | 0 |
+
+Both agents completed every test episode in nine actions. Test layout 2500 shows why the same source edit needs two different destinations. System A’s inheriting consumer shares the export’s 13-day cap, so both agents fixed the shared rule. System B’s consumer still requires 38 days, so both agents corrected the bound in a local override. The test measures transfer of learned choices between tree shapes with the same record fields and a known failing export.
+
+The experiment selects the first failed test episode by ascending layout seed, then agent (frozen first), then member (A first). If only validation has a failure, it records that split's first failure. If both agents pass all held-out episodes, it records test layout 2500. The replay includes both policies and both members.
+
+```sh
+python -m patchwork_lab.scale_study pilot
+python -m patchwork_lab.scale_study run --checkpoints outputs/scale
+python -m patchwork_lab.scale_study --check
+patchwork-lab scale agent --seed 2500 --member a
+```
+
+Run these commands from the repository root after the standalone setup above. The second command regenerates the scorecard and browser recording and saves the two policies. The third independently regenerates the study and checks the published files byte for byte. [Experiment record](benchmarks/scale-v1.json) · [Execution metadata](benchmarks/scale-run.json)
 
 ## Choose the patch scope at level eight
 
