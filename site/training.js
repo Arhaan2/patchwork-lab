@@ -93,7 +93,7 @@
   if (mode === "lab") {
     document.documentElement.dataset.view = "lab";
     if (window.self !== window.top) document.querySelector(".training-heading").classList.add("sr-only");
-    document.title = "Patchwork Lab · Training lab";
+    document.title = "EvalSim Patchwork Lab · Training lab";
     byId("training-title").setAttribute("aria-level", "1");
   }
 

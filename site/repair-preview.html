@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e2e8d8">
+  <title>Retention repair replay · EvalSim Patchwork Lab</title>
+  <link rel="stylesheet" href="repair-preview.css">
+  <script defer src="replay.js"></script>
+  <script defer src="repair-preview.js"></script>
+</head>
+<body>
+  <main id="player" aria-label="Recorded retention repair, seed 17">
+    <figure id="scene">
+      <img id="poster" src="repair-preview.webp" width="1250" height="486" alt="A zero-day request returned 13 days. The highlighted export sits at the start of an eight-record path to a shared policy.">
+      <div id="live-scene" hidden>
+        <div class="readings">
+          <div><span>Requested</span><strong id="requested">0 <small>days</small></strong></div>
+          <div><span id="result-label">Returned</span><strong id="actual">13 <small>days</small></strong></div>
+          <div><span>Owners traced</span><strong id="traced">0 <small>of 8</small></strong></div>
+        </div>
+        <canvas id="map" aria-hidden="true"></canvas>
+      </div>
+    </figure>
+    <nav id="landmarks" aria-label="Jump to a stage of the repair" hidden>
+      <button type="button">Report</button><button type="button">Trace</button><button type="button">Patch</button><button type="button">Verify</button>
+    </nav>
+    <div class="narration">
+      <h1 id="event-title">The retention check failed</h1>
+      <p id="description">The export returned 13 days for a zero-day request.</p>
+    </div>
+    <div id="controls" hidden>
+      <button type="button" id="previous" aria-label="Previous event" title="Previous event"><span aria-hidden="true">←</span></button>
+      <button type="button" id="play"><span class="play-icon" aria-hidden="true"></span><span id="play-label">Play</span></button>
+      <button type="button" id="next" aria-label="Next event" title="Next event"><span aria-hidden="true">→</span></button>
+      <span class="position"><span id="seed">Seed 17</span><span id="position">Event 1 of 12</span></span>
+    </div>
+    <noscript><a class="standalone-link" target="_top" href="./?view=replay#episode">Open the recorded episode</a></noscript>
+    <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+  </main>
+</body>
+</html>

@@ -225,7 +225,7 @@
       if ((name === "replay") === replay) tab.setAttribute("aria-current", "page");
       else tab.removeAttribute("aria-current");
     }
-    document.title = (replay ? "Four-case episode replay" : "Train the end-to-end investigator") + " · Patchwork Lab";
+    document.title = (replay ? "Four-case episode replay" : "Train the end-to-end investigator") + " · EvalSim Patchwork Lab";
     if (replay && ready) {
       ownReplay = view === "my-replay" && !!score;
       recordings = ownReplay ? api.replay(model) : data.replays;

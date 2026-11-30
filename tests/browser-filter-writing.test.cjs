@@ -50,7 +50,7 @@ test('the study and replay are linked and their script, style and data assets ex
   const results = 'https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/filter-writing-v1.json';
   assert.ok(read('filter-writing.html').includes('id="results-file" href="' + results + '"'));
   for (const [,asset] of read('filter-writing.html').matchAll(/(?:src|href)="([^"#]+)(?:#[^"]*)?"/g)) {
-    if (asset === results) continue;
+    if (asset === results || asset === 'https://arhaan2.github.io/evalsim-site/') continue;
     assert.ok(fs.existsSync(path.join(site,asset)),asset);
   }
 });

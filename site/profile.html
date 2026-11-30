@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#edf2ef">
   <meta name="description" content="Train an investigator to trace a retention failure through seven records. Replay a held-out pair to see how the export profile selects a rule.">
-  <meta property="og:title" content="The export profile · Patchwork Lab">
+  <meta property="og:title" content="The export profile · EvalSim Patchwork Lab">
   <meta property="og:description" content="The same export profile reaches the same handler in two systems. One field changes which retention rule applies.">
   <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/profile.html">
-  <title>The export profile · Patchwork Lab</title>
+  <title>The export profile · EvalSim Patchwork Lab</title>
+  <link rel="icon" href="evalsim-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="trace.css">
   <link rel="stylesheet" href="revision.css">
@@ -23,7 +24,10 @@
 <body>
   <a class="skip" id="jump" href="#training">Skip to training</a>
   <header class="masthead">
-    <a class="brand" id="home" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <div class="lab-identity">
+      <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
+      <a class="brand-lab" id="home" href="./">Patchwork Lab</a>
+    </div>
     <nav class="study-nav" aria-label="Study navigation"><a id="nav-training" href="#training">Training</a><a id="nav-replay" href="#replay">Paired replay</a><a class="full-only" href="https://github.com/Arhaan2/patchwork-lab#resolve-the-retention-rule-at-level-seven">Study method</a></nav>
   </header>
   <main class="trace-main">

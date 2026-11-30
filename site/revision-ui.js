@@ -484,7 +484,7 @@
     }
     const titles = {consumer:["The consumer contract", "Consumer contract replay"], profile:["The export profile", "Export profile replay"], registry:["The handler registry", "Handler registry replay"], revision:["The active-revision pair", "Active-revision replay"]};
     const title = titles[study][replay ? 1 : 0];
-    document.title = title + " · Patchwork Lab";
+    document.title = title + " · EvalSim Patchwork Lab";
     if (replay && ready) {
       own = wantsOwn && !!score;
       if (own && !ownPair) ownPair = api.replay(model);

@@ -51,7 +51,7 @@
     id("skip-lab").textContent = "Skip to " + (titles[target] || originalTitle);
     if (destination === "scope-replay") onReplayRoute?.(sessionReplay);
     if (compact) {
-      document.title = "Patchwork Lab · " + (inScope ? titles[target] : originalTitle)
+      document.title = "EvalSim Patchwork Lab · " + (inScope ? titles[target] : originalTitle)
         .replace(/^./, (letter) => letter.toUpperCase());
       if (event) {
         id(target).focus({preventScroll: true});

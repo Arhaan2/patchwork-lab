@@ -29,7 +29,6 @@
   font-weight: 550;
 }
 .scope-link:hover { color: #103c31; }
-.hero-replay { margin-inline-start: .65rem; }
 .scope-prior { margin-top: 1.25rem; }
 .study-notes .scope-prior p, .study-notes .scope-prior a { color: #e0ece4; }
 .scope-prior h3 { font-size: 1.3rem; }
@@ -127,7 +126,6 @@
   .scope-reader .transport { flex-wrap: wrap; gap: .25rem; }
 }
 @media (max-width: 24rem) {
-  .hero-replay { margin-inline-start: 0; }
   .scope-section .scope-reader-bar { display: grid; }
   .scope-reader .transport { padding-inline: .65rem; }
   .scope-reader .transport button { padding-inline: .55rem; }

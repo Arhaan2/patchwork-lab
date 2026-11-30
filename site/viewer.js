@@ -4,7 +4,7 @@
   const byId = (id) => document.getElementById(id);
   if (new URLSearchParams(location.search).get("view") === "replay") {
     document.documentElement.dataset.view = "replay";
-    document.title = "Patchwork Lab · Episode replay";
+    document.title = "EvalSim Patchwork Lab · Episode replay";
     const sectionHeading = byId("replay-heading");
     const pageHeading = document.createElement("h1");
     pageHeading.id = sectionHeading.id;
@@ -218,6 +218,10 @@
     if (Number.isSafeInteger(replay.budget) && replay.budget !== 24) args.push("--budget", replay.budget);
     byId("command").textContent = "python3.12 -m patchwork_lab demo " + args.join(" ");
   }
-  selectFrame(0, false);
+  const params = new URLSearchParams(location.search);
+  const eventNumber = Number(params.get("event"));
+  const linkedEvent = params.get("view") === "replay" && Number.isInteger(eventNumber)
+    && eventNumber >= 1 && eventNumber <= frames.length ? eventNumber - 1 : 0;
+  selectFrame(linkedEvent, false);
   byId("viewer").hidden = false;
 })();

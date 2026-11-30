@@ -1,4 +1,6 @@
-# Patchwork Lab
+# EvalSim Patchwork Lab
+
+Watch the recorded repair of a retention rule that returned 13 days when an export requested zero. Step through the eight ownership records, inspect the changed rule and see the grader’s 178 checks. The visual on the EvalSim homepage and both lab pages uses the same seed 17 recording. [Open the visual replay](https://arhaan2.github.io/patchwork-lab/#repair-visual) · [Browse all Patchwork studies on EvalSim](https://arhaan2.github.io/evalsim-site/patchwork-lab/#studies)
 
 [Code repair at 4,000 endpoints](https://arhaan2.github.io/patchwork-lab/grant-scale.html) · [Learning which exports to test](https://arhaan2.github.io/patchwork-lab/grant-choice.html)
 

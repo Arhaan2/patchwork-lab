@@ -4,16 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#edf2ef">
-  <meta name="description" content="Follow two agents from a missing partner record to a tested Python patch. Compare how they search generated repositories with 1,000 and 4,000 exports.">
+  <meta name="description" content="Follow a repair agent from a failed check to a tested patch. Replay a retention bug, train a repair policy and explore studies with up to 4,000 exports.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Patchwork Lab · An EvalSim study">
-  <meta property="og:description" content="Can two agents find a missing partner record among 4,000 exports and repair the underlying Python code? Explore the measured results and replay.">
-  <meta property="og:image" content="https://arhaan2.github.io/patchwork-lab/grant-scale-preview.png">
+  <meta property="og:title" content="EvalSim Patchwork Lab">
+  <meta property="og:site_name" content="EvalSim">
+  <meta property="og:description" content="A request for zero days returned 13. Follow the recorded investigation through eight ownership records to the repair and its 178 checks.">
+  <meta property="og:image" content="https://arhaan2.github.io/patchwork-lab/repair-preview.webp">
+  <meta property="og:image:alt" content="The opening frame of the recorded retention repair in EvalSim Patchwork Lab.">
   <meta property="og:url" content="https://arhaan2.github.io/patchwork-lab/">
   <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/">
-  <title>Patchwork Lab · An EvalSim study</title>
+  <title>EvalSim Patchwork Lab</title>
+  <link rel="icon" href="evalsim-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="scope.css">
+  <script src="repair-preview-host.js" defer></script>
   <script src="replay.js" defer></script>
   <script src="episode-trace.js" defer></script>
   <script src="viewer.js" defer></script>
@@ -25,21 +29,29 @@
 <body>
   <a class="skip" href="#training" id="skip-lab">Skip to training lab</a>
   <header class="masthead study-only">
-    <a class="brand" href="https://arhaan2.github.io/evalsim-site/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>EvalSim</a>
-    <nav class="study-nav" aria-label="Study navigation"><a href="registry.html#training">Handler registry</a><a href="revision.html#training">Active revision</a><a href="trace.html#training">End-to-end repair</a><a href="#investigation">Repair scope</a><a href="#training">Source edits</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
+    <div class="lab-identity">
+      <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
+      <a class="brand-lab" href="index.html">Patchwork Lab</a>
+    </div>
+    <nav class="study-nav" aria-label="Study navigation"><a href="https://arhaan2.github.io/evalsim-site/patchwork-lab/#studies">All studies</a><a href="#episode">Replay</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
   </header>
   <main>
     <section class="study-intro study-only" aria-labelledby="study-title">
       <div class="study-copy">
-        <h1 id="study-title">Patchwork Lab</h1>
-        <p>An approved partner’s records disappeared. Can two agents find the affected export among 4,000 and patch the Python code that dropped those records?</p>
-        <a href="grant-scale.html" class="study-action">Explore the 4,000-endpoint study</a>
-        <a href="grant-choice.html" class="scope-link hero-replay">See how the agents learned to search</a>
+        <h1 id="study-title"><span class="study-parent">EvalSim</span> Patchwork Lab</h1>
+        <p>A request for zero days of retention returned 13. Follow the agent through the code to the rule that caused it, then see how the patch holds up under testing.</p>
+        <div class="hero-actions">
+          <a href="#training" class="study-action">Train and test a policy</a>
+          <a href="grant-scale.html" class="scope-link">Explore the 4,000-endpoint study</a>
+        </div>
       </div>
-      <a class="episode-preview" href="grant-scale.html#replay/frozen/unnamed/group-1">
-        <h2>Replay the first search across 4,000 exports <span aria-hidden="true">↗</span></h2>
-        <img src="grant-scale-preview.png" width="1424" height="658" alt="The first 2,000 exports contain a mismatch. The agent keeps that group and narrows its search to half the repository.">
-      </a>
+      <figure class="repair-visual" aria-label="Recorded retention repair" id="repair-visual">
+        <div class="repair-stage">
+          <img class="repair-poster" src="repair-preview.webp" width="1250" height="486" alt="The first check failed. A request for zero days of retention returned 13.">
+          <iframe data-player="repair-preview.html" title="Explore the recorded retention repair" aria-hidden="true" tabindex="-1"></iframe>
+        </div>
+        <a class="scope-link repair-full" href="index.html?view=replay&amp;event=1#episode">Open the full 12-event replay <span aria-hidden="true">→</span></a>
+      </figure>
     </section>
     <section id="investigation" class="scope-section" aria-labelledby="investigation-title" tabindex="-1" data-ui>
       <header class="scope-heading">
@@ -105,6 +117,8 @@
         <header class="training-heading">
           <h2 id="training-title">Training lab</h2>
           <p>Train a policy to choose one of three source edits. Freeze its choices and score them on a separate set of systems.</p>
+          <a class="scope-link trace-entry" href="grant-scale.html#replay/frozen/unnamed/group-1">Replay the first search across 4,000 exports</a>
+          <a class="scope-link trace-entry" href="grant-choice.html">See how the agents learned to search</a>
           <a class="scope-link trace-entry" href="filter-writing.html#study">Compare written and supplied tenant filters</a>
           <a class="scope-link trace-entry" href="tenant-isolation.html#study">Trace a tenant isolation failure and choose the patch scope</a>
           <a class="scope-link trace-entry" href="source-patch.html#study">Compare source-writing agents with numeric edits</a>

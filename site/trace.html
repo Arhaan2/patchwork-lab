@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#edf2ef">
   <meta name="description" content="Train, freeze and replay one investigator that traces a retention failure, chooses its owner and repairs a wrong threshold or reversed bound.">
-  <meta property="og:title" content="End-to-end repair · Patchwork Lab">
+  <meta property="og:title" content="End-to-end repair · EvalSim Patchwork Lab">
   <meta property="og:description" content="Four matched cases. One investigator chooses where to patch and what to change in the source.">
   <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/trace.html">
-  <title>End-to-end repair · Patchwork Lab</title>
+  <title>End-to-end repair · EvalSim Patchwork Lab</title>
+  <link rel="icon" href="evalsim-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="trace.css">
   <script src="trace-data.js" defer></script>
@@ -18,7 +19,10 @@
 <body>
   <a class="skip" id="jump" href="#training">Skip to training</a>
   <header class="masthead">
-    <a class="brand" id="home" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <div class="lab-identity">
+      <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
+      <a class="brand-lab" id="home" href="./">Patchwork Lab</a>
+    </div>
     <nav class="study-nav" aria-label="Study navigation"><a href="#training" id="nav-train">Training</a><a href="#replay" id="nav-replay">Episode replay</a><a class="full-only" href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/trace-v1.json">Experiment record</a></nav>
   </header>
   <main class="trace-main">

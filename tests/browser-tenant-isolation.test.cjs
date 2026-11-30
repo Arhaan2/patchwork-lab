@@ -48,7 +48,7 @@ test('the tenant study and replay open offline from the lab and the preceding st
   const results = 'https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/tenant-isolation-v1.json';
   assert.ok(read('tenant-isolation.html').includes('id="results-file" href="' + results + '"'));
   for (const [,asset] of read('tenant-isolation.html').matchAll(/(?:src|href)="([^"#]+)(?:#[^"]*)?"/g)) {
-    if (asset === results) continue;
+    if (asset === results || asset === 'https://arhaan2.github.io/evalsim-site/') continue;
     assert.ok(fs.existsSync(path.join(site,asset)),asset);
   }
 });

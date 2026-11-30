@@ -61,7 +61,7 @@ test('the study and replay are linked from the local site and all required asset
   const results = 'https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/source-patch-v1.json';
   assert.ok(read('source-patch.html').includes('id="results-file" href="' + results + '"'));
   for (const [, asset] of read('source-patch.html').matchAll(/(?:src|href)="([^"#]+)(?:#[^"]*)?"/g)) {
-    if (asset === results) continue;
+    if (asset === results || asset === 'https://arhaan2.github.io/evalsim-site/') continue;
     assert.ok(fs.existsSync(path.join(dir, asset)), asset);
   }
 });
