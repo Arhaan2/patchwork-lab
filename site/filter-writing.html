@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf2ef">
+  <meta name="description" content="Compare an agent-written tenant filter with the supplied filter. Replay the same partner record with and without an explicit grant.">
+  <title>Writing the tenant filter · Patchwork Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="trace.css">
+  <link rel="stylesheet" href="scale.css">
+  <link rel="stylesheet" href="budget.css">
+  <link rel="stylesheet" href="membership.css">
+  <link rel="stylesheet" href="transfer.css">
+  <link rel="stylesheet" href="filter-writing.css">
+  <script src="filter-writing-data.js" defer></script>
+  <script src="locator-reader.js" defer></script>
+  <script src="repair-records.js" defer></script>
+  <script src="filter-writing.js" defer></script>
+</head>
+<body class="membership transfer filter-writing">
+  <a class="skip" href="#study">Skip to study</a>
+  <header class="masthead">
+    <a class="brand" href="./index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Results</a><a href="#replay">Replay</a></nav>
+  </header>
+  <main class="trace-main">
+    <header class="trace-intro" id="study" tabindex="-1">
+      <h1>Writing the tenant filter</h1>
+      <p>Two agents write a filter for an export. One system grants access to a partner’s record. The other must exclude that same record.</p>
+      <a class="study-action" id="jump" href="#replay" hidden>Compare the two grants</a>
+    </header>
+    <p class="notice" id="fallback">The episode replay uses JavaScript. <a href="filter-writing-data.js">Read the recorded study</a>.</p>
+    <section class="scale-panel" id="scores" tabindex="-1" aria-labelledby="scores-title" hidden>
+      <h2 id="scores-title">Held-out repairs</h2><p id="cohort"></p>
+      <div class="score-tables" id="tables"></div>
+      <details><summary>What the agents learned</summary><p id="method"></p></details>
+    </section>
+    <section id="replay" class="scale-replay" tabindex="-1" aria-labelledby="replay-title">
+      <header class="scale-heading"><div><h2 id="replay-title">Episode replay</h2><p id="reason" class="scale-note"></p></div><a id="permalink" href="#replay" hidden>Link to this event</a></header>
+      <div id="reader" class="scale-panel scale-reader" hidden>
+        <div class="scale-filters">
+          <label class="scale-select">Agent <select id="agent"></select></label>
+          <label class="scale-select scale-event">Event <select id="event"></select></label>
+        </div>
+        <div id="frame" class="budget-frame"></div>
+        <div class="scale-transport" aria-label="Replay controls"><button id="prev" type="button">Previous</button><span id="position" aria-live="polite"></span><button id="next" type="button">Next</button><a id="grants-link" href="#replay/grants">Partner grant comparison</a></div>
+      </div>
+    </section>
+    <footer class="scale-footer"><a href="tenant-isolation.html#study">Previous study · Tenant isolation</a><a href="index.html">All studies</a><a id="results-file" href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/filter-writing-v1.json">Per-layout results</a></footer>
+  </main>
+</body>
+</html>

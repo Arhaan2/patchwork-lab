@@ -7,6 +7,27 @@ require('../site/governing-data.js');
 const report = require('../benchmarks/governing-v1.json');
 const {replay, scores} = global.PATCHWORK_GOVERNING;
 
+test('the 3,000-pair follow-up matches its recorded grades and identifies the earlier replay', () => {
+  const scale = require('../benchmarks/governing-scale-v1.json');
+  const html = fs.readFileSync(path.join(__dirname, '../site/governing.html'), 'utf8');
+  const section = html.match(/<section[^>]* id="scale-results"[\s\S]*?<\/section>/)[0];
+  const count = n => n.toLocaleString('en-US');
+  assert.ok(html.includes('href="#scale-results"'));
+  for (const agent of Object.values(scale.scores.agents)) {
+    assert.equal(agent.pairs, scale.scores.layouts);
+    assert.ok(section.includes('repaired all ' + count(agent.pairs) + ' pairs'));
+    assert.equal(agent.cited, agent.episodes);
+    assert.ok(section.includes('all ' + count(agent.cited) + ' episodes'));
+    assert.ok(section.includes(count(agent.checks) + ' behavioral checks'));
+    assert.equal(agent.failures, 0);
+    assert.equal(agent.consumer_regressions, 0);
+  }
+  const episodes = Object.values(scale.scores.agents).reduce((n, agent) => n + agent.episodes, 0);
+  assert.equal(scale.scores.first_failure, null);
+  assert.ok(section.includes('All ' + count(episodes) + ' episodes passed'));
+  assert.ok(section.includes('href="#replay/split">earlier pilot replay'));
+});
+
 test('the scorecard distinguishes an effective numeric repair from verified attribution', () => {
   assert.deepEqual(scores, report.scores);
   for (const agent of ['frozen', 'fresh']) {

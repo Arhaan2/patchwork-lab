@@ -53,6 +53,10 @@ jobs:
           python -m patchwork_lab.edit_study --check
           python -m patchwork_lab.factor_study --check
           python -m patchwork_lab.governing_study --check
+          python -m patchwork_lab.governing_scale_study --check
+          python -m patchwork_lab.source_patch_study --check
+          python -m patchwork_lab.tenant_study --check
+          python -m patchwork_lab.filter_study --check
           python -m patchwork_lab.grant_source_study study --check
           python -m patchwork_lab.unnamed_grant_study study --check
           python -m patchwork_lab.grant_choice_study study --check

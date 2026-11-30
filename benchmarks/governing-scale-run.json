@@ -1,0 +1,11 @@
+{
+  "format": "patchwork-governing-contract-scale-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 19.129,
+  "artifact_sha256": {
+    "benchmarks/governing-scale-v1.json": "d5d2cf0f90623a6bb48f55f08ecce76fbcd3f732812dcc20d18f955600609a75"
+  }
+}

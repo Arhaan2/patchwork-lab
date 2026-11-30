@@ -25,6 +25,7 @@ from .corpus import SPLITS, benchmark, json_line, specifications
 from .environment import RepairEnv
 from .experiment import ExperimentConfig, evaluate, fit, load_checkpoint, save_json, unpack
 from .factor_env import FactorEnv
+from .filter_env import FilterEnv
 from .governing_env import GoverningEnv
 from .group_choice_env import GroupChoiceEnv
 from .learning import ACTION_LABELS, run_policy
@@ -36,7 +37,9 @@ from .revision_env import MEMBERS as REVISION_MEMBERS
 from .revision_env import RevisionEnv
 from .scale_env import ScaleEnv
 from .scope_env import ScopeEnv
+from .source_env import SourcePatchEnv
 from .telemetry_env import TelemetryEnv
+from .tenant_env import TenantEnv
 from .trace_env import MEMBERS as TRACE_MEMBERS
 from .trace_env import TraceEnv
 from .two_clue_policy import TwoClueEnv
@@ -240,16 +243,68 @@ def cli(argv: list[str] | None = None) -> int:
             consumer_learning,
             consumer_learning.MEMBERS,
         ),
+        (
+            "source-patch",
+            "investigate a telemetry converter and submit a cited Python source patch",
+            SourcePatchEnv,
+            consumer_learning,
+            consumer_learning.MEMBERS,
+        ),
+        (
+            "tenant-isolation",
+            "trace a synthetic export audit and repair its tenant filter",
+            TenantEnv,
+            consumer_learning,
+            consumer_learning.MEMBERS,
+        ),
+        (
+            "filter-writing",
+            "write a row filter for a synthetic tenant export with explicit partner grants",
+            FilterEnv,
+            consumer_learning,
+            consumer_learning.MEMBERS,
+        ),
     )
     for name, description, environment, learning, members in studies:
         study = sub.add_parser(name, help=description)
         study.set_defaults(environment=environment, learning=learning)
         commands = study.add_subparsers(dest="study_command", required=True)
         interact = commands.add_parser("agent", help="open one case over JSON Lines")
-        if name in ("group-choice", "two-clue", "telemetry", "factor", "governing"):
+        if name in (
+            "group-choice",
+            "two-clue",
+            "telemetry",
+            "factor",
+            "governing",
+            "source-patch",
+            "tenant-isolation",
+            "filter-writing",
+        ):
             interact.epilog = (
                 'To choose half membership, send {"type":"check_group","group":"assigned_half",'
                 '"exports":[...]} with half the current candidates, rounded down, in any order.'
+            )
+        if name == "source-patch":
+            interact.epilog += (
+                ' After inspecting the contract, send {"type":"submit","edit":"source",'
+                '"component":"<binding>","source":"<module>","evidence":[...],'
+                '"citation":"<inspected contract>"}. Define convert(reading) with one integer '
+                "return expression. Optional module constants and the operators +, -, *, // "
+                "are supported."
+            )
+        if name == "tenant-isolation":
+            interact.epilog += (
+                ' After inspecting the consumer contract, submit {"type":"submit",'
+                '"edit":"tenant_only","component":"<shared or local binding>",'
+                '"evidence":["<ordered inspection IDs>"],"citation":"<inspected consumer ID>"}.'
+            )
+        if name == "filter-writing":
+            interact.epilog += (
+                ' Submit {"type":"submit","edit":"source","source":"<predicate module>",'
+                '"component":"<binding>","evidence":["<ordered inspection IDs>"],'
+                '"citation":"<inspected consumer ID>"}. Define include(owner, requester, grants) '
+                "with a single boolean return expression. Grants are the active export's "
+                "explicit partner permissions."
             )
         if name == "two-clue":
             interact.add_argument(
@@ -274,6 +329,9 @@ def cli(argv: list[str] | None = None) -> int:
             "telemetry",
             "factor",
             "governing",
+            "source-patch",
+            "tenant-isolation",
+            "filter-writing",
         ):
             # These studies run matched-checkpoint experiments through their study modules.
             continue

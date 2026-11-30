@@ -46,8 +46,20 @@ class Stream:
         return self.contract.factor if self.shared_factor is None else self.shared_factor
 
     def emit(
-        self, reading: int, *, shared=None, override=None, shared_factor=None, override_factor=None
+        self,
+        reading: int,
+        *,
+        shared=None,
+        override=None,
+        shared_factor=None,
+        override_factor=None,
+        shared_converter=None,
+        override_converter=None,
     ) -> int:
+        if override_converter is not None:
+            return override_converter(reading)
+        if shared_converter is not None and self.override is None and override is None:
+            return shared_converter(reading)
         direction = override or self.override or shared or self.shared
         if override is not None or self.override is not None:
             factor = self.override_factor if override_factor is None else override_factor

@@ -22,7 +22,7 @@
   <a class="skip" href="#study">Skip to study</a>
   <header class="masthead">
     <a class="brand" href="./index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Results</a><a href="#replay">Replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Pilot results</a><a href="#scale-results">3,000-pair results</a><a href="#replay">Pilot replay</a></nav>
   </header>
   <main class="trace-main">
     <header class="trace-intro" id="study" tabindex="-1">
@@ -39,6 +39,13 @@
       <details><summary>Training, localization and reference checks</summary><p id="conditions"></p><p id="reference"></p></details>
       <details><summary>Results on earlier repair suites</summary><div id="legacy"></div></details>
     </section>
+    <section class="scale-panel" id="scale-results" tabindex="-1" aria-labelledby="scale-results-title">
+      <h2 id="scale-results-title">Governing contracts across 3,000 fresh pairs</h2>
+      <p>Both frozen repair agents repaired all 3,000 pairs. Within each pair, two unit contracts explain the same faulty reading. Changing the consumer’s active schema changes which contract the agent must cite and use to repair the converter.</p>
+      <p>Each agent cited the correct contract in all 6,000 episodes, passed 216,000 behavioral checks, and caused zero healthy-consumer regressions. The shared locator found the affected export among 1,000 candidates in nine or ten group checks. Each repair took ten actions.</p>
+      <p>All 12,000 episodes passed, so this evaluation recorded no first failure. The <a href="#replay/split">earlier pilot replay</a> shows how the active schema changes the repair.</p>
+      <p><a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/governing-scale-v1.json">All 3,000 paired results</a> · <a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/governing-scale-run.json">Recorded run</a></p>
+    </section>
     <section class="scale-replay" id="replay" tabindex="-1" aria-labelledby="replay-title">
       <header class="scale-heading"><div><h2 id="replay-title">Episode replay</h2><p id="reason" class="scale-note"></p></div><a href="#replay" id="permalink" hidden>Link to this event</a></header>
       <div id="reader" class="scale-panel scale-reader" hidden>
@@ -47,7 +54,7 @@
         <div class="scale-transport" aria-label="Replay controls"><button type="button" id="prev">Previous</button><span id="position" aria-live="polite"></span><button type="button" id="next">Next</button><a href="#replay/split">Contract split</a></div>
       </div>
     </section>
-    <footer class="scale-footer"><a href="factor.html#study">Previous study · Direction or scale?</a><a href="./index.html">All studies</a><a data-record href="../benchmarks/governing-v1.json">Per-layout results</a></footer>
+    <footer class="scale-footer"><a href="source-patch.html#study">Next study · Writing the converter patch</a><a href="factor.html#study">Previous study · Direction or scale?</a><a href="./index.html">All studies</a><a data-record href="../benchmarks/governing-v1.json">Per-layout results</a></footer>
   </main>
 </body>
 </html>

@@ -142,8 +142,8 @@ class GoverningLayout(FactorLayout):
             )
         return record
 
-    def grade(self, member, component, edit, evidence, *, factor=None, citation=None):
-        grade = super().grade(member, component, edit, evidence, factor=factor)
+    def grade(self, member, component, edit, evidence, *, factor=None, citation=None, program=None):
+        grade = super().grade(member, component, edit, evidence, factor=factor, program=program)
         expected = self._active(self.route[-1], member)
         route = [*self.route, expected["component"]]
         complete = [key for key in evidence if key in route] == route
@@ -194,15 +194,15 @@ class GoverningRepairEnv(FactorRepairEnv):
                 self._visible.add(option["component"])
         return step
 
-    def _submit(self, action):
+    def _submit(self, action, **parameters):
         # Legacy policies submit valid edits without a citation. Grade their actual
         # converter behavior even when the submission lacks the new evidence.
         if "citation" in action:
             citation = action["citation"]
             if not isinstance(citation, str) or citation not in self._inspected:
                 raise ValueError("Cite a contract record inspected in this episode.")
-            return super()._submit(action, citation=citation)
-        return super()._submit(action)
+            parameters["citation"] = citation
+        return super()._submit(action, **parameters)
 
     def _grade(self, component, edit, evidence, *, factor=None, citation=None):
         return self._layout.grade(

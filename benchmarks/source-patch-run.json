@@ -1,0 +1,15 @@
+{
+  "format": "patchwork-telemetry-source-pilot-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 1.661,
+  "artifact_sha256": {
+    "benchmarks/source-patch-v1.json": "c6d496142d3b6309afc2b4b5225868f3dccae2f54e6312f9f7d52b43b163f02f",
+    "benchmarks/source-patch-replay.json": "c605e99203ebefce88c28ee104e6736d555c68026918dde43e30439198abab24",
+    "site/source-patch-data.js": "687558207878432a9ed0235142aa96167b579d528688041bd6b12d1d827d0b95",
+    "benchmarks/source-patch-checkpoints/frozen.json": "e22c548861dbc6332af6682dd29649b3176263242951bd1df48e331cdb8600e9",
+    "benchmarks/source-patch-checkpoints/fresh.json": "611d1b3bcbc08c4983f444528438900f65d12ad80fa62ff0d4f8a9df4046ac7e"
+  }
+}

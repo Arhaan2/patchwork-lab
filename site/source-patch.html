@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf2ef">
+  <meta name="description" content="Two repair agents write Python telemetry converters. Compare their patches with frozen numeric edits on the same paired cases and replay the code that the grader ran.">
+  <title>Writing the converter patch · Patchwork Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="trace.css">
+  <link rel="stylesheet" href="scale.css">
+  <link rel="stylesheet" href="budget.css">
+  <link rel="stylesheet" href="membership.css">
+  <link rel="stylesheet" href="transfer.css">
+  <link rel="stylesheet" href="source-patch.css">
+  <script src="source-patch-data.js" defer></script>
+  <script src="locator-reader.js" defer></script>
+  <script src="repair-records.js" defer></script>
+  <script src="source-patch.js" defer></script>
+</head>
+<body class="membership transfer source-patch">
+  <a class="skip" href="#study">Skip to study</a>
+  <header class="masthead">
+    <a class="brand" href="./index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Results</a><a href="#replay">Replay</a></nav>
+  </header>
+  <main class="trace-main">
+    <header class="trace-intro" id="study" tabindex="-1">
+      <h1>Writing the converter patch</h1>
+      <p>Two agents trace a failing telemetry export to its unit contract and write a Python converter. How do their patches compare with changing the scale factor directly?</p>
+      <a id="jump" class="study-action" href="#replay" hidden>Replay the patch</a>
+    </header>
+    <p id="fallback" class="notice">The interactive replay uses JavaScript. <a href="source-patch-data.js">Read the recorded study</a>.</p>
+    <section class="scale-panel" id="scores" aria-labelledby="scores-title" tabindex="-1" hidden>
+      <h2 id="scores-title">Held-out repairs</h2>
+      <p id="cohort"></p>
+      <div class="study-table" role="region" aria-label="Agent comparison" tabindex="0">
+        <table><caption class="sr-only">Source and numeric repairs under the same grader</caption>
+          <thead><tr><th scope="col">Agent</th><th scope="col">Submission</th><th scope="col">Pairs repaired</th><th scope="col">Correct citations</th><th scope="col">Consumer regressions</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <details><summary>Training and grading</summary><p id="training"></p><p id="grading"></p></details>
+    </section>
+    <section id="replay" tabindex="-1" class="scale-replay" aria-labelledby="replay-title">
+      <header class="scale-heading"><div><h2 id="replay-title">Episode replay</h2><p id="reason" class="scale-note"></p></div><a id="permalink" href="#replay" hidden>Link to this event</a></header>
+      <div id="reader" class="scale-panel scale-reader" hidden>
+        <div class="scale-filters"><label class="scale-select scale-event">Event <select id="event"></select></label></div>
+        <div id="frame" class="budget-frame"></div>
+        <div class="scale-transport" aria-label="Replay controls"><button id="prev" type="button">Previous</button><span id="position" aria-live="polite"></span><button id="next" type="button">Next</button></div>
+      </div>
+    </section>
+    <footer class="scale-footer"><a href="tenant-isolation.html#study">Next study · Tenant isolation</a><a href="governing.html#study">Previous study · Which contract applies?</a><a href="index.html">All studies</a><a id="results-file" href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/source-patch-v1.json">Per-layout results</a></footer>
+  </main>
+</body>
+</html>

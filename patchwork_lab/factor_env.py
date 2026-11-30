@@ -108,8 +108,8 @@ class FactorLayout(TelemetryLayout):
             data["factor_edit"] = "factor"
         return data
 
-    def grade(self, member, component, edit, evidence, *, factor=None):
-        grade = super().grade(member, component, edit, evidence, factor=factor)
+    def grade(self, member, component, edit, evidence, *, factor=None, program=None):
+        grade = super().grade(member, component, edit, evidence, factor=factor, program=program)
         target = self._grading_target(member)
         required = "multiply" if target.contract.to_fine else "divide"
         defect = "factor" if target.shared == required else "direction"
@@ -131,6 +131,8 @@ class FactorLayout(TelemetryLayout):
             witness_factors=candidates,
             ambiguous_witness=len(candidates) > 1,
         )
+        if program is not None:
+            grade["edit_correct"] = grade["target_failures"] == 0
         return grade
 
 

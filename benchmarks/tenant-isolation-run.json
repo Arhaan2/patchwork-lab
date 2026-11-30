@@ -1,0 +1,13 @@
+{
+  "format": "patchwork-tenant-isolation-pilot-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 0.386,
+  "artifact_sha256": {
+    "benchmarks/tenant-isolation-v1.json": "740f3cd47dcea5ebb402ab8ae39fa357fbf16b75c260b277e19f727e8dd96671",
+    "benchmarks/tenant-isolation-replay.json": "08ec84da4178c2334182658951560559713278ef352781769c55ba4767721f88",
+    "site/tenant-isolation-data.js": "571235513bfab9e58cc3abe7a30f762b6ff997f08f25902b1fc70ff6db75f4e8"
+  }
+}

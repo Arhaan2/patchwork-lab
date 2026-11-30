@@ -6,7 +6,13 @@
 
 [Grant repair in a 1,000-endpoint repository](https://arhaan2.github.io/patchwork-lab/grant-source.html) · [Replay the source investigation](https://arhaan2.github.io/patchwork-lab/grant-source.html#replay)
 
-[Which contract applies?](site/governing.html#study) · [Paired episode replay](site/governing.html#replay) · [Direction or scale?](site/factor.html#study) · [Learning the telemetry edit](site/edit.html#study) · [Frozen transfer to telemetry](site/transfer.html#study) · [Two-clue pilot](site/two-clue.html#study) · [Three frozen locators on 3,000 layouts](site/membership-scale.html#study) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
+[Governing contracts on 3,000 pairs](https://arhaan2.github.io/patchwork-lab/governing.html#scale-results)
+
+[Filter-writing pilot](https://arhaan2.github.io/patchwork-lab/filter-writing.html#study) · [Replay the partner grant comparison](https://arhaan2.github.io/patchwork-lab/filter-writing.html#replay/grants)
+
+[Tenant isolation pilot](https://arhaan2.github.io/patchwork-lab/tenant-isolation.html#study) · [Replay a tenant export before and after repair](https://arhaan2.github.io/patchwork-lab/tenant-isolation.html#replay)
+
+[Writing the converter patch](https://arhaan2.github.io/patchwork-lab/source-patch.html#study) · [Source-patch replay](https://arhaan2.github.io/patchwork-lab/source-patch.html#replay) · [Which contract applies?](site/governing.html#study) · [Paired contract replay](site/governing.html#replay) · [Direction or scale?](site/factor.html#study) · [Learning the telemetry edit](site/edit.html#study) · [Frozen transfer to telemetry](site/transfer.html#study) · [Two-clue pilot](site/two-clue.html#study) · [Three frozen locators on 3,000 layouts](site/membership-scale.html#study) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
 
 Patchwork Lab is an offline environment for training and evaluating defensive code-repair agents. Each episode opens with a failed policy check, its input, the observed output, and the expected output. The agent inspects a generated software ownership tree, finds the Python policy function that governs the affected component, and submits corrected source with the records that justify the edit.
 
@@ -103,6 +109,82 @@ patchwork-lab grant-source study --check
 
 [Study and replay](https://arhaan2.github.io/patchwork-lab/grant-source.html#replay) · [All paired results](benchmarks/grant-source-v1.json) · [Recorded source reads and patch](benchmarks/grant-source-replay.json) · [Run metadata](benchmarks/grant-source-run.json)
 
+
+## Write the tenant filter
+
+Can a patch keep a partner's record only when the target export has an explicit grant? Each pair contains the same export, incident and records. One target manifest grants access to the partner and the other withholds it. The repair scope is the same within each pair. Half the layouts require a shared fix and half a local override. The opening audit contains a requester row and an unrelated row among its records. The grader uses full batches that also include the partner.
+
+The level-eight and scale-trained agents each learned to write `include(owner, requester, grants)` by trying 16 bounded Boolean expressions on 64 training pairs (38000–38063). The only learning signal was the terminal grade. The membership tests use the grants passed to the filter when it runs. The investigators, patch-scope decisions and one-clue locator stayed frozen. The study recorded the existing requester-only filter before training and compared both methods on the same 64 fresh pairs (39000–39063).
+
+| Held-out result for each agent | Supplied filter | Written filter |
+| --- | ---: | ---: |
+| Pairs with both members repaired | 0 / 64 | 64 / 64 |
+| Individual members repaired | 64 / 128 | 128 / 128 |
+| Authorized partner rows kept in target exports | 0 / 320 | 320 / 320 |
+| Partner rows excluded without a grant | 320 / 320 | 320 / 320 |
+| Unrelated rows excluded from target exports | 640 / 640 | 640 / 640 |
+| Requester rows kept in target exports | 896 / 896 | 896 / 896 |
+
+Both writers learned `return owner == requester or owner in grants`. Each retained all 3,552 authorized record occurrences across the target and its two consumers and caused zero healthy-consumer regressions. In the first pair, seed 39000, both methods chose the shared binding. System A grants permission for partner record `row-1-3-4a76`. The supplied filter drops it and the written filter keeps it. System B withholds the grant and both filters exclude the same record. The replay shows the submitted source and the native results for both agents.
+
+```sh
+python -m patchwork_lab.filter_study --check
+python -m patchwork_lab.filter_study --replay
+patchwork-lab filter-writing agent --seed 39000 --member a
+```
+
+[Study and replay](https://arhaan2.github.io/patchwork-lab/filter-writing.html#replay/grants) · [Per-layout results](benchmarks/filter-writing-v1.json) · [Recorded actions and manifests](benchmarks/filter-writing-replay.json) · [Run metadata](benchmarks/filter-writing-run.json)
+
+## Repair a tenant isolation failure
+
+One of 1,000 synthetic exports returns a row owned by another tenant. A frozen one-clue locator isolates the failing audit. Each investigator then follows eight records, from the audit through the binding and installed policy to an inheriting consumer’s manifest. The paired systems have the same incident and target grant. One inheritor also requires tenant-only exports, so both exports need the shared filter. The other inheritor has an explicit partner grant, so the target needs a local override.
+
+This pilot tests transfer of the released level-eight and scale-trained agents. A domain adapter compares the authorized record IDs for the same batch and supplies the tenant-only filter. Each checkpoint chooses the records and repair binding. Both agents ran without tenant-specific training on the same 64 fresh pairs, seeds 36000–36063, with up to ten group checks per layout and ten repair actions per member.
+
+| Held-out result per agent | Level-eight | Scale-trained |
+| --- | ---: | ---: |
+| Pairs with both members repaired | 64 / 64 | 64 / 64 |
+| Correct shared / local repairs | 64 / 64 of each | 64 / 64 of each |
+| Unauthorized record occurrences, before → after | 960 → 0 | 960 → 0 |
+| Authorized record occurrences retained | 2,752 / 2,752 | 2,752 / 2,752 |
+| Correct consumer citations | 128 / 128 | 128 / 128 |
+| Healthy consumer regressions | 0 | 0 |
+
+The grader compares ordered record IDs against independently generated issuance manifests. It runs six batches against the target, the inheriting consumer and an isolated consumer, for 18 comparisons per repair. The batches include mixed owners, own-only, foreign-only and empty inputs. Counts above include each appearance of a row in a graded export. Each repair used eight inspections and one submission.
+
+All held-out repairs passed. In the first pair (36000), the target must exclude `row-1-3-dc86` and retain both rows owned by `tenant-a13e`. System A also excludes that row from its inheriting export after a shared patch. System B’s inheritor is authorized to export it, so a local override preserves that grant. The replay shows both agents, both systems and every graded manifest.
+
+```sh
+python -m patchwork_lab.tenant_study --check
+python -m patchwork_lab.tenant_study --replay
+patchwork-lab tenant-isolation agent --seed 36000 --member b
+```
+
+[Study and episode replay](https://arhaan2.github.io/patchwork-lab/tenant-isolation.html#replay) · [Per-layout results](benchmarks/tenant-isolation-v1.json) · [Recorded actions and manifests](benchmarks/tenant-isolation-replay.json) · [Run metadata](benchmarks/tenant-isolation-run.json)
+
+## Write a telemetry converter patch
+
+The level-eight and scale-trained agents each learned to write a replacement `convert(reading)` module. Each writer tried 16 expressions formed from an arithmetic operator, an operand order and either the installed scale or the inspected contract’s scale. The only training signal was the terminal repair reward on 64 training pairs (seeds 32000–32063). Both writers learned to divide the reading by the scale from the governing contract.
+
+Before fitting the writers, the study recorded both frozen numeric-edit agents on 64 fresh pairs (33000–33063). For each member, a source writer follows its numeric counterpart’s investigation and selects its patch destination using the same frozen policy. The one-clue locator has ten group checks among 1,000 exports. Each repair has ten actions including submission. The shared grader evaluates the submitted arithmetic at the selected binding on 12 signed and boundary inputs for each of three streams. Verification also requires the inspected contract citation and the evidence trail.
+
+| Agent | Numeric pairs repaired | Source pairs repaired | Correct citations per method | Healthy consumer regressions per method |
+| --- | ---: | ---: | ---: | ---: |
+| Level-eight | 64 / 64 | 64 / 64 | 128 / 128 | 0 |
+| Scale-trained | 64 / 64 | 64 / 64 | 128 / 128 | 0 |
+
+All four runs passed 4,608 behavioral checks apiece. With no held-out failures, the replay shows the first successful pair, seed 33000. Both members started with a divisor of 100. The source writer emitted `reading // 1000` for A and `reading // 1024` for B. At 1,023 bytes those expressions produce one block and zero blocks respectively. The replay shows the corresponding numeric edits, submitted source and grader verdicts.
+
+Run these commands from the project directory to reproduce the pilot, re-execute the recorded pair, or open a fresh JSON Lines agent session.
+
+```sh
+python -m patchwork_lab.source_patch_study --check
+python -m patchwork_lab.source_patch_study --replay
+patchwork-lab source-patch agent --seed 33000 --member a
+```
+
+[Study and episode replay](https://arhaan2.github.io/patchwork-lab/source-patch.html#replay) · [Per-layout results](benchmarks/source-patch-v1.json) · [Recorded actions and grades](benchmarks/source-patch-replay.json) · [Run metadata](benchmarks/source-patch-run.json)
+
 ## Trace the governing unit contract
 
 Each pair has the same exports, incident, installed converter, default descriptor and two available contracts. Only the consumer’s active schema changes. One contract defines a block as 1,000 bytes and the other as 1,024. Both fit the reported reading. At 1,023 bytes they require different outputs, one block and zero blocks.
@@ -128,6 +210,21 @@ patchwork-lab governing agent --seed 26000 --member a
 ```
 
 [Study](site/governing.html#study) · [Paired contract split](site/governing.html#replay/split) · [First failed repair](site/governing.html#replay/failure) · [Per-layout results](benchmarks/governing-v1.json) · [Recorded run](benchmarks/governing-run.json)
+
+### Frozen governing agents on 3,000 fresh pairs
+
+This evaluation uses the level-eight and scale-trained agents from release `bb9f023`, including their trained governing-contract decisions. Each receives both members of the same 3,000 pairs (seeds 27000–29999). Both agents follow the same frozen one-clue search among 1,000 exports. The locator has ten group checks per layout. After export selection, each agent has ten repair actions per member, including submission. A pair counts as repaired when both members pass with the correct citation and all behavioral checks.
+
+| Held-out result | Level-eight agent | Scale-trained agent |
+| --- | ---: | ---: |
+| Correct citations to inspected governing contracts | 6,000 / 6,000 | 6,000 / 6,000 |
+| Pairs with both members repaired | 3,000 / 3,000 | 3,000 / 3,000 |
+| Behavioral checks passed | 216,000 / 216,000 | 216,000 / 216,000 |
+| Healthy consumer regressions | 0 | 0 |
+
+The locator found all 3,000 exports in 29,614 group checks. It used nine checks on 386 layouts and ten on 2,614. A separate traversal of the search trees verified the ten-check bound for all 3,000,000 possible targets. Every repair took nine inspections and one submission. All 12,000 agent episodes passed, so the first-failure replay is empty.
+
+[View the scale results](https://arhaan2.github.io/patchwork-lab/governing.html#scale-results). Reproduce the frozen evaluation from the project directory with `python -m patchwork_lab.governing_scale_study --check`. [Per-layout results](benchmarks/governing-scale-v1.json) · [Run metadata](benchmarks/governing-scale-run.json)
 
 ## Decide whether to change the direction or the scale
 

@@ -1,0 +1,17 @@
+.source-patch #scores p, .source-patch #frame p { max-width: 76ch; }
+.source-patch .study-table { margin-block: 1rem; }
+.source-patch .study-table :is(th, td) { white-space: normal; }
+.source-patch .study-table td:nth-child(n+3) { text-align: end; }
+.source-patch #frame h4 { margin-block: 1.1rem .35rem; }
+.source-patch .patch-code { padding: .85rem 1rem; background: #f9fbfa; overflow: auto; }
+.source-patch .patch-code code { display: block; font-family: var(--code); }
+.source-patch .patch-code span { display: block; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.2em; }
+.source-patch .diff-add { background: #dceee1; color: #214b36; }
+.source-patch .diff-remove { background: #f3e6e0; color: #623c31; }
+.source-patch .patch-columns { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.1rem; }
+.source-patch .patch-columns > section { min-width: 0; }
+.source-patch .grade-line { font-weight: 620; }
+.source-patch #frame details pre { max-height: 20rem; }
+@container (max-width: 38rem) {
+  .source-patch .patch-columns { grid-template-columns: minmax(0,1fr); gap: 0; }
+}

@@ -1,0 +1,15 @@
+{
+  "format": "patchwork-filter-writing-pilot-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 1.638,
+  "artifact_sha256": {
+    "benchmarks/filter-writing-v1.json": "dd7c8ef73441778ac076d8a79f1a9a6993d2c27ab076819b5bfe9630618e61f6",
+    "benchmarks/filter-writing-replay.json": "0b7c865ec8f252f45a08a803f8f3986c0f233744654e2bb4a7176da978b3c736",
+    "site/filter-writing-data.js": "2de6839f0d6c72344a6fd180dc8f95439674e6839f870644d5fa102ab31adda7",
+    "benchmarks/filter-writing-checkpoints/frozen.json": "56b07b3de2ff3b4ce767508f7784b1475be4db01e9a4e75690f41ef7baabb12f",
+    "benchmarks/filter-writing-checkpoints/fresh.json": "ed33e051b8af46b8b559d42cac4190a468064ffd2b1849379cdcd79c3b102591"
+  }
+}

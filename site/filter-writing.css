@@ -1,0 +1,24 @@
+.filter-writing .trace-intro p, .filter-writing #frame p, .filter-writing #scores p { max-width: 75ch; }
+.filter-writing .score-tables { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem 2.5rem; margin: 1rem 0; }
+.filter-writing .score-tables caption { text-align: left; font-weight: 650; margin-block: .5rem; }
+.filter-writing #scores tbody tr { color: var(--ink); }
+.filter-writing #scores tbody tr > * { font-weight: 500; }
+.filter-writing #scores table th:first-child { width: 47%; }
+.filter-writing .outcomes { max-width: 56rem; width: 100%; table-layout: auto; }
+.filter-writing .outcomes :is(th,td) { text-align: left; padding: .45rem .55rem; }
+.filter-writing .outcomes .mismatch { color: #82351f; background: #f7e6df; font-weight: 600; }
+.filter-writing .outcomes .match { color: #22543c; background: #e2eee6; }
+.filter-writing .predicate { width: fit-content; max-width: 100%; box-sizing: border-box; }
+.filter-writing #frame details pre { max-height: 20rem; }
+.filter-writing .record-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem 1.5rem; }
+.filter-writing .record-grid > div { min-width: 0; }
+.filter-writing .scale-transport a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@container (max-width: 55rem) { .filter-writing .record-grid { grid-template-columns: minmax(0,1fr); } }
+@container (max-width: 47rem) { .filter-writing .score-tables { grid-template-columns: minmax(0,1fr); } }
+@container (max-width: 32rem) {
+  .filter-writing .outcomes, .filter-writing .outcomes tbody { display: block; }
+  .filter-writing .outcomes thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .filter-writing .outcomes tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem; padding: .65rem 0; }
+  .filter-writing .outcomes :is(th,td) { padding: .25rem .35rem; }
+  .filter-writing .outcomes td::before { content: attr(data-label) / ""; display: block; font-size: .85em; font-weight: 500; }
+}

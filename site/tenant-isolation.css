@@ -1,0 +1,39 @@
+.tenant #frame, .tenant #scores { overflow-wrap: anywhere; }
+.tenant .trace-intro p, .tenant #frame p, .tenant #scores p { max-width: 74ch; }
+.tenant .scale-filters { justify-content: flex-start; }
+.tenant .study-table { margin: 1rem 0; max-width: 54rem; }
+.tenant #scores .study-table th:first-child { width: 48%; }
+.tenant .study-table :is(th,td) { width: auto; white-space: normal; }
+.tenant #scores tbody tr { color: var(--ink); }
+.tenant #scores tbody tr > * { font-weight: 500; }
+.tenant #frame details pre { max-height: 20rem; }
+.tenant .manifest { margin-block: .7rem 1.2rem; }
+.tenant .manifest table { table-layout: auto; width: 100%; }
+.tenant .manifest :is(th,td) { text-align: left; padding: .45rem .55rem; overflow-wrap: anywhere; }
+.tenant .manifest tbody th { font-weight: 560; }
+.tenant .manifest .removed { color: #1f613e; font-weight: 620; background: #e0eee4; }
+.tenant .manifest .failed { color: #893c21; font-weight: 620; background: #f6e6dd; }
+.tenant .manifest p { margin-top: .4rem; }
+.tenant .scope-note { font-weight: 600; }
+.tenant .manifest caption { text-align: left; color: var(--secondary); margin-block: .15rem .45rem; }
+.tenant .manifest-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.5rem; margin-block: .5rem; }
+.tenant .manifest-links a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+@media (max-width: 38rem) {
+  .tenant .scale-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .tenant .scale-filters label { display: grid; }
+  .tenant .scale-filters .scale-event { grid-column: 1/-1; }
+  .tenant .manifest :is(th,td) { padding: .35rem .15rem; }
+}
+@container (max-width: 30rem) {
+  .tenant .manifest table, .tenant .manifest tbody { display: block; }
+  .tenant .manifest caption { display: block; }
+  .tenant .manifest thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+  .tenant .manifest tbody tr {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .25rem .65rem; padding: .7rem 0;
+  }
+  .tenant .manifest tbody :is(td,th) { padding: .15rem; }
+  .tenant .manifest tbody td:nth-child(3) { grid-column: 1/-1; color: var(--secondary); }
+  .tenant .manifest tbody td:nth-child(4)::before { content: "Before " / ""; }
+  .tenant .manifest tbody td:nth-child(5)::before { content: "After " / ""; }
+  .tenant .manifest tbody td:nth-child(n+4)::before { display: block; font-size: .86em; font-weight: 500; }
+}

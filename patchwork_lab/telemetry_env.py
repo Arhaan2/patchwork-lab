@@ -14,6 +14,7 @@ from .localization_env import EXPORTS
 from .registry_env import RegistryEnv
 from .telemetry_stream.converters import OPERATORS, converter_source
 from .telemetry_stream.exporter import UNIT_PAIRS, Stream, UnitContract
+from .telemetry_stream.source_program import ConverterError
 
 TELEMETRY_VERSION = "patchwork-telemetry-conversion-1"
 LEVELS = ("capture", "device", "channel", "descriptor", "pipeline", "binding", "source", "consumer")
@@ -223,13 +224,16 @@ class TelemetryLayout:
             self.batch.request,
         )
 
-    def grade(self, member, component, edit, evidence, *, factor=None):
+    def grade(self, member, component, edit, evidence, *, factor=None, program=None):
         target = self._grading_target(member)
         destinations = self._destinations(target)
         scope = next((k for k, v in destinations.items() if v == component), None)
         if component is not None and scope is None:
             raise ValueError("Choose a conversion module offered by the stream binding.")
-        if edit == "factor":
+        if program is not None:
+            if edit != "source" or factor is not None:
+                raise ValueError("A source edit must contain only the replacement program.")
+        elif edit == "factor":
             if type(factor) is not int or factor < 1:
                 raise ValueError("Supply a positive integer factor.")
         elif factor is not None:
@@ -243,17 +247,31 @@ class TelemetryLayout:
         failures = baseline_failures = sibling_regressions = siblings_passed = 0
         examples = []
         diagnostic = {}
+        if program is not None:
+            diagnostic.update(
+                source_valid=program.error is None, source_error=program.error, execution_errors=0
+            )
         for stream in (target, sibling, isolated):
             before_failed = after_failed = 0
             for reading in inputs:
                 expected, before = stream.outputs(reading)
-                actual = stream.emit(
-                    reading,
-                    shared=direction if scope == "shared" else None,
-                    shared_factor=factor if scope == "shared" else None,
-                    override=direction if scope == "local" and stream is target else None,
-                    override_factor=factor if scope == "local" and stream is target else None,
-                )
+                try:
+                    actual = stream.emit(
+                        reading,
+                        shared=direction if scope == "shared" else None,
+                        shared_factor=factor if scope == "shared" else None,
+                        override=direction if scope == "local" and stream is target else None,
+                        override_factor=factor if scope == "local" and stream is target else None,
+                        shared_converter=program if scope == "shared" else None,
+                        override_converter=program
+                        if scope == "local" and stream is target
+                        else None,
+                    )
+                except ConverterError as exc:
+                    actual = None
+                    diagnostic["execution_errors"] += 1
+                    if diagnostic["source_error"] is None:
+                        diagnostic["source_error"] = str(exc)
                 before_failed += before != expected
                 after_failed += actual != expected
                 if stream is target and reading == self._boundary_reading:
@@ -271,6 +289,8 @@ class TelemetryLayout:
                     )
             baseline_failures += before_failed
             failures += after_failed
+            if program is not None and stream is target:
+                diagnostic["target_failures"] = after_failed
             if stream is not target:
                 sibling_regressions += before_failed == 0 and after_failed > 0
                 siblings_passed += after_failed == 0
@@ -293,9 +313,9 @@ class TelemetryLayout:
             evidence_complete=complete,
             active_route=self.route,
             source_before=before_source,
-            source_after=converter_source(
-                direction, target.installed_factor if factor is None else factor
-            ),
+            source_after=program.source
+            if program is not None
+            else converter_source(direction, target.installed_factor if factor is None else factor),
             examples=examples,
             summary=f"{failures} behavioral checks failed across the export and its two consumers.",
         )
