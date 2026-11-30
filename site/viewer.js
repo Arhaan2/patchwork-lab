@@ -5,6 +5,11 @@
   if (new URLSearchParams(location.search).get("view") === "replay") {
     document.documentElement.dataset.view = "replay";
     document.title = "Patchwork Lab · Episode replay";
+    const sectionHeading = byId("replay-heading");
+    const pageHeading = document.createElement("h1");
+    pageHeading.id = sectionHeading.id;
+    pageHeading.textContent = sectionHeading.textContent;
+    sectionHeading.replaceWith(pageHeading);
     const pane = document.querySelector(".reader-main");
     pane.tabIndex = 0;
     pane.setAttribute("role", "region");

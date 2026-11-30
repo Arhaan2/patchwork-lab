@@ -165,7 +165,7 @@ details pre { max-height: 24rem; overflow: auto; }
 [data-view="replay"] .study-only { display: none; }
 [data-view="replay"] .layout { display: block; max-width: none; }
 [data-view="replay"] .rail { display: none; }
-[data-view="replay"] .sheet { margin: 0; border: 0; border-radius: 0; padding: clamp(.8rem, 2.4vw, 1.4rem); }
+[data-view="replay"] .sheet { margin: 0; border: 0; border-radius: 0; padding: clamp(1rem, 2.4vw, 1.4rem); }
 [data-view="replay"] .mobile-picker { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin: 0 0 .6rem; }
 [data-view="replay"] .mobile-picker label { font-size: .85rem; color: var(--secondary); }
 [data-view="replay"] select { min-height: 2.75rem; max-width: 72%; font-size: .9rem; color: var(--ink); }
