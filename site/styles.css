@@ -165,7 +165,7 @@ details pre { max-height: 24rem; overflow: auto; }
 [data-view="replay"] .study-only { display: none; }
 [data-view="replay"] .layout { display: block; max-width: none; }
 [data-view="replay"] .rail { display: none; }
-[data-view="replay"] .sheet { margin: 0; border: 0; border-radius: 0; padding: clamp(.8rem, 2.4vw, 1.4rem); }
+[data-view="replay"] .sheet { margin: 0; border: 0; border-radius: 0; padding: clamp(1rem, 2.4vw, 1.4rem); }
 [data-view="replay"] .mobile-picker { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin: 0 0 .6rem; }
 [data-view="replay"] .mobile-picker label { font-size: .85rem; color: var(--secondary); }
 [data-view="replay"] select { min-height: 2.75rem; max-width: 72%; font-size: .9rem; color: var(--ink); }
@@ -263,4 +263,33 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: .2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .training-panel button:active:enabled { transform: none; }
+}
+
+/* Each selected observation leaves a readable decision, change and verification receipt. */
+#episode-track { display: flex; gap: 2px; background: white; }
+#episode-track i { height: 4px; flex: 1; background: #dfe7e1; }
+#episode-track .visited { background: #709282; }
+#episode-track .here { background: var(--accent); }
+.episode-decision { margin: .8rem 0 0; display: grid; gap: .25rem; }
+.episode-decision > div { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: .65rem; align-items: baseline; padding: .48rem .65rem; }
+.episode-decision dt { font-size: .86rem; color: var(--secondary); font-weight: 600; }
+.episode-decision dd { margin: 0; font-size: 1rem; line-height: 1.38; overflow-wrap: anywhere; }
+.episode-decision > div:last-child { background: var(--soft); }
+#episode-evidence { margin-top: .35rem; }
+.related-replays nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.3rem; }
+.related-replays nav a { min-height: 44px; align-content: center; }
+#episode .transport { gap: .5rem; flex-wrap: wrap; }
+#episode .transport button { flex: 0 1 auto; }
+#episode .transport #episode-play { margin-inline: auto .1rem; }
+[data-view="replay"] .reader-main { max-height: max(18rem, 50vh); }
+@media (max-width: 31rem) {
+  .episode-decision > div { grid-template-columns: 4.8rem minmax(0, 1fr); gap: .4rem; padding: .4rem; }
+  #episode .transport { padding: .6rem; }
+  #episode .transport button { padding-inline: .6rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .episode-decision > div { animation: record-arrives 420ms cubic-bezier(.2,.7,.3,1) backwards; }
+  .episode-decision > div:nth-child(2) { animation-delay: 110ms; }
+  .episode-decision > div:nth-child(3) { animation-delay: 220ms; }
+  @keyframes record-arrives { from { opacity: .35; transform: translateY(.45rem); } }
 }

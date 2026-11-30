@@ -69,8 +69,43 @@
     return rows;
   }
 
+  function explainLane(route, event, side) {
+    const report = route.initial.data;
+    if (event.kind === 'batch') return [
+      'Review the failed batch.', n(report.exports.length) + ' exports enter the search.',
+      'The export retained ' + report.actual + ' days against a requirement of ' + report.expected + '.',
+    ];
+    if (event.kind === 'group') {
+      const check = event.lanes[side];
+      if (!check) return ['Wait for export selection.', n(route.remaining.length) + ' candidates remain.',
+        'Search finished after ' + n(route.checks.length) + ' group checks.'];
+      return [check.label, n(check.before.length) + ' → ' + n(check.retained.length) + ' candidates.',
+        n(check.tested.length) + ' exports tested. ' + (check.observation.data.failed ? 'The group contains the failure.' : 'The group passed.')];
+    }
+    if (event.kind === 'selection') {
+      const selected = route.selection.observation.data;
+      return ['Select ' + route.export + '.', route.located ? 'The repair episode opens.' : 'The search ends before repair.',
+        'Observed ' + selected.actual + ' days. Required ' + selected.expected + ' days.'];
+    }
+    const frame = event.lanes[side];
+    if (!frame) return ['Search ended at export selection.', 'No repair was submitted.', 'The selected export was healthy.'];
+    if (frame.kind === 'inspect') {
+      const choice = frame.choices.find(option => option.chosen);
+      return ['Open ' + frame.selected + '.', frame.text,
+        choice ? 'The preceding record links to ' + choice.component + '.' : 'The selected record has no matching outgoing link in the preceding observation.'];
+    }
+    if (frame.kind === 'patch') {
+      const action = frame.raw.action;
+      const info = Object.fromEntries(frame.rows);
+      return [info['Source edit'] + ' on ' + action.component + '.', 'Edit submitted to the ' + info['Repair owner'].toLowerCase() + '.',
+        n(action.evidence.length) + ' records cited. The grader verdict is pending.'];
+    }
+    const verdict = frame.raw.data;
+    return ['Evaluate the submitted repair.', frame.text, n(verdict.checks) + ' behavioral checks. ' + n(verdict.sibling_regressions) + ' consumer regressions.'];
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {timeline, initialState, hashFor, parseEvent, exportColors, scoreRows};
+    module.exports = {timeline, initialState, hashFor, parseEvent, exportColors, scoreRows, explainLane};
   }
   if (typeof document === 'undefined' || !root.PATCHWORK_GROUP_CHOICE) return;
   const data = root.PATCHWORK_GROUP_CHOICE;
@@ -123,7 +158,9 @@
   }
 
   function showRepair(panel, frame) {
-    panel.append(make('strong', frame.title), make('p', frame.text), fields(frame.rows));
+    const evidence = make('details');
+    evidence.append(make('summary', 'Inspect ' + frame.title.toLowerCase()), fields(frame.rows));
+    panel.append(evidence);
     if (frame.code?.length) {
       const source = make('details');
       source.append(make('summary','Policy source'));
@@ -136,19 +173,14 @@
     const report = route.initial.data;
     const panel = make('section');
     panel.className = 'gc-lane';
-    panel.append(make('h4', names[side]));
-    if (event.kind === 'batch') {
-      panel.append(make('strong', n(report.exports.length) + ' possible exports'),
-        fields([['Required retention', report.expected + ' days'], ['Observed retention', report.actual + ' days']]));
-    } else if (event.kind === 'group') {
+    const decision = make('dl');
+    decision.className = 'episode-decision';
+    decision.append(...root.PatchworkDecision.rows(explainLane(route, event, side)));
+    panel.append(make('h4', names[side]), decision);
+    if (event.kind === 'group') {
       const check = event.lanes[side];
       if (check) {
-        panel.append(make('strong', check.label), make('p', n(check.before.length) + ' candidates before this check.'));
         drawMatrix(panel, report.exports, check);
-        panel.append(fields([
-          ['Exports tested', n(check.tested.length)], ['Group result', check.observation.data.failed ? 'Failure found' : 'All passed'],
-          ['Candidates retained', n(check.retained.length)]
-        ]));
         if (side === 'trained') {
           const ranking = make('details');
           ranking.append(make('summary','Why choose this group?'),
@@ -163,19 +195,9 @@
           options.append(make('summary','Available groups'), make('p', optionText(check.options)));
           panel.append(options);
         }
-      } else {
-        panel.append(make('strong','Search complete'),
-          make('p', 'Used ' + n(route.checks.length) + ' checks. No check at this round.'));
       }
-    } else if (event.kind === 'selection') {
-      const observed = route.selection.observation.data;
-      panel.append(make('strong', route.located ? 'Failing export located' : 'Healthy export selected'),
-        fields([['Export chosen', route.export], ['Group checks', n(route.checks.length)],
-          ['Final candidates', n(route.remaining.length)], ['Expected', observed.expected + ' days'], ['Observed', observed.actual + ' days']]));
-    } else if (event.lanes[side]) {
+    } else if (event.kind === 'repair' && event.lanes[side]) {
       showRepair(panel, event.lanes[side]);
-    } else {
-      panel.append(make('strong', 'Repair did not start'), make('p','The locator selected a healthy export. The episode ended at selection.'));
     }
     return panel;
   }

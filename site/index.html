@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="scope.css">
   <script src="replay.js" defer></script>
+  <script src="episode-trace.js" defer></script>
   <script src="viewer.js" defer></script>
   <script src="training.js" defer></script>
   <script src="scope-data.js" defer></script>
@@ -161,16 +162,7 @@
         <header class="intro">
           <div>
             <h2 id="replay-heading">Episode replay</h2>
-            <p>Follow the recorded observations, source edit, and regression verdict. Each event exposes its underlying data.</p>
-            <a class="scope-link scope-switch" href="#scope-replay">Compare shared and local repairs</a>
-            <a class="scope-link trace-entry" href="group-choice.html#replay">Replay where the locators diverge</a>
-            <a class="scope-link trace-entry" href="localization.html#replay">Replay the group checks and repair</a>
-            <a class="scope-link trace-entry" href="scale.html#replay">Replay an investigation at 1,000 endpoints</a>
-            <a class="scope-link trace-entry" href="consumer.html?view=replay#divergence">See how the consumer contract changes the patch</a>
-            <a class="scope-link trace-entry" href="profile.html?view=replay#divergence">Compare the profile rule and handler default</a>
-            <a class="scope-link trace-entry registry-entry" href="registry.html?view=replay#divergence">Replay the handler decision</a>
-            <a class="scope-link trace-entry revision-entry" href="revision.html?view=replay#divergence">Compare the active revisions</a>
-            <a class="scope-link trace-entry" href="trace.html?view=replay#replay">Replay the four-case investigation</a>
+            <p>Follow the recorded decisions from the failed check to the submitted edit and grader verdict.</p>
           </div>
           <p class="record" id="outcome" hidden></p>
         </header>
@@ -192,17 +184,32 @@
               <div class="stage"><span id="kind-mark" class="kind-mark" aria-hidden="true"></span><span id="kind"></span></div>
               <span id="position"></span>
             </div>
+            <div id="episode-track" aria-hidden="true"></div>
             <div class="reader-main">
               <h3 id="event-title"></h3>
-              <p id="detail"></p>
-              <div id="evidence"></div>
+              <dl id="episode-decision" class="episode-decision"></dl>
+              <details id="episode-evidence"><summary>Inspect event evidence</summary><p id="detail"></p><div id="evidence"></div></details>
             </div>
             <div class="transport">
               <button id="prev" class="secondary" type="button">Previous</button>
+              <button id="episode-play" class="secondary" type="button">Play replay</button>
               <button id="next" class="primary" type="button">Next event</button>
             </div>
           </section>
         </div>
+        <details class="related-replays"><summary>Other Patchwork replays</summary>
+          <nav aria-label="Other Patchwork replays">
+            <a class="scope-link scope-switch" href="#scope-replay">Compare shared and local repairs</a>
+            <a class="scope-link trace-entry" href="group-choice.html#replay">Replay where the locators diverge</a>
+            <a class="scope-link trace-entry" href="localization.html#replay">Replay the group checks and repair</a>
+            <a class="scope-link trace-entry" href="scale.html#replay">Replay an investigation at 1,000 endpoints</a>
+            <a class="scope-link trace-entry" href="consumer.html?view=replay#divergence">See how the consumer contract changes the patch</a>
+            <a class="scope-link trace-entry" href="profile.html?view=replay#divergence">Compare the profile rule and handler default</a>
+            <a class="scope-link trace-entry registry-entry" href="registry.html?view=replay#divergence">Replay the handler decision</a>
+            <a class="scope-link trace-entry revision-entry" href="revision.html?view=replay#divergence">Compare the active revisions</a>
+            <a class="scope-link trace-entry" href="trace.html?view=replay#replay">Replay the four-case investigation</a>
+          </nav>
+        </details>
       </div>
     </section>
     <article class="study-notes study-only" id="method" aria-label="Study method and reproduction">
