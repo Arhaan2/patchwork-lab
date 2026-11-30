@@ -29,3 +29,7 @@
 #gc-hashes dd { font-family: var(--code); font-size: .8rem; }
 @container (max-width: 24rem) { #gc-lanes { grid-template-columns:minmax(0,1fr); } }
 @container (max-width: 16rem) { .gc-lane dl { grid-template-columns:minmax(0,1fr); } .gc-lane dd { margin-bottom:.3rem; } }
+
+.gc-lane .episode-decision { grid-template-columns: 1fr; }
+.gc-lane .episode-decision dt { font-weight: 600; }
+.gc-lane .episode-decision > div { padding-inline: .35rem; }

@@ -86,3 +86,22 @@ test('cost, localization success and paired repair scores use every test layout'
     }
   }
 });
+
+test('decision receipts match each recorded search result and grader verdict', () => {
+  const {explainLane} = require('../site/group-choice.js');
+  for (const replay of [data.replay, data.failure_replay].filter(Boolean)) {
+    for (const agent of ['frozen', 'fresh']) for (const member of ['a', 'b']) {
+      for (const event of timeline(replay, agent, member)) for (const [side, route] of Object.entries(replay.locators)) {
+        const rows = explainLane(route, event, side);
+        assert.equal(rows.length, 3);
+        assert.ok(rows.every(row => row && !/undefined|NaN/.test(row)));
+        const lane = event.lanes?.[side];
+        if (event.kind === 'group' && lane) {
+          assert.equal(rows[1], lane.before.length.toLocaleString('en-US') + ' → ' + lane.retained.length.toLocaleString('en-US') + ' candidates.');
+          assert.ok(rows[2].includes(lane.observation.data.failed ? 'contains the failure' : 'group passed'));
+        }
+        if (lane?.kind === 'verdict') assert.ok(rows[2].includes(lane.raw.data.checks + ' behavioral checks'));
+      }
+    }
+  }
+});

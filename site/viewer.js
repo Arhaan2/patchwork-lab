@@ -27,7 +27,21 @@
     patch: "Patch submission",
     verify: "Verification",
   };
+  const play = byId("episode-play");
+  const track = byId("episode-track");
+  const markers = frames.map(() => {
+    const mark = document.createElement("i");
+    track.append(mark);
+    return mark;
+  });
   let current = 0;
+  let timer = null;
+
+  function stopPlayback() {
+    clearInterval(timer);
+    timer = null;
+    play.textContent = current === frames.length - 1 ? "Replay again" : "Play replay";
+  }
   const number = (value) => typeof value === "number" ? value.toLocaleString("en-US") : (value ?? "—");
 
   function label(key) {
@@ -106,17 +120,28 @@
       item.tabIndex = i === current ? 0 : -1;
     }
     picker.value = String(current);
+    markers.forEach((mark, i) => {
+      mark.classList.toggle("visited", i < current);
+      mark.classList.toggle("here", i === current);
+    });
     const position = "Event " + (current + 1) + " of " + frames.length;
     byId("position").textContent = position;
     byId("kind").textContent = stageNames[frame.kind] || label(frame.kind || "event");
     byId("kind-mark").dataset.kind = frame.kind || "event";
     byId("event-title").textContent = frame.label;
     byId("detail").textContent = frame.detail || "";
+    const rows = window.PatchworkDecision.describeEpisode(frames, current);
+    byId("episode-decision").replaceChildren(...window.PatchworkDecision.rows(rows));
+    const verdict = frame.kind === "verify" && Object.hasOwn(frame.data, "checks");
+    byId("outcome").hidden = !verdict;
+    if (verdict) byId("outcome").textContent = frame.data.passed ? "Repair verified" : "Repair rejected";
+    byId("episode-evidence").open = false;
     showEvidence(frame);
     document.querySelector(".reader-main").scrollTop = 0;
     previous.disabled = current === 0;
     next.disabled = current === frames.length - 1;
-    if (announce) byId("announcement").textContent = position + ". " + frame.label;
+    if (timer === null) play.textContent = next.disabled ? "Replay again" : "Play replay";
+    if (announce) byId("announcement").textContent = position + ". " + rows.join(" ");
   }
 
   for (const [index, frame] of frames.entries()) {
@@ -129,7 +154,7 @@
     button.type = "button";
     const name = subject ? frame.label + " · " + subject : frame.label;
     button.setAttribute("aria-label", "Event " + (index + 1) + ". " + name);
-    button.addEventListener("click", () => selectFrame(index));
+    button.addEventListener("click", () => { stopPlayback(); selectFrame(index); });
     item.append(button);
     eventList.append(item);
     const option = element("option", (index + 1) + ". " + name);
@@ -146,16 +171,33 @@
     };
     if (!Object.hasOwn(destinations, event.key)) return;
     event.preventDefault();
+    stopPlayback();
     selectFrame(destinations[event.key]);
     eventList.querySelector('[aria-current="step"]').focus();
   });
 
-  picker.addEventListener("change", () => selectFrame(Number(picker.value)));
+  picker.addEventListener("change", () => { stopPlayback(); selectFrame(Number(picker.value)); });
+  play.addEventListener("click", () => {
+    if (timer !== null) { stopPlayback(); return; }
+    if (current === frames.length - 1) selectFrame(0);
+    play.textContent = "Pause replay";
+    timer = setInterval(() => {
+      selectFrame(current + 1);
+      if (current === frames.length - 1) stopPlayback();
+    }, 4200);
+  });
+  byId("episode-evidence").addEventListener("toggle", event => {
+    if (event.currentTarget.open) stopPlayback();
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopPlayback(); });
+  window.addEventListener("pagehide", stopPlayback);
   previous.addEventListener("click", () => {
+    stopPlayback();
     selectFrame(current - 1);
     if (previous.disabled && !next.disabled) next.focus({ preventScroll: true });
   });
   next.addEventListener("click", () => {
+    stopPlayback();
     selectFrame(current + 1);
     if (next.disabled && !previous.disabled) previous.focus({ preventScroll: true });
   });
@@ -164,10 +206,6 @@
   byId("leaves").textContent = number(replay.leaves);
   byId("depth").textContent = number(replay.depth);
   byId("count").textContent = number(frames.length);
-  if (typeof replay.outcome === "string" && replay.outcome) {
-    byId("outcome").textContent = "Run outcome · " + replay.outcome;
-    byId("outcome").hidden = false;
-  }
   if (Number.isSafeInteger(replay.seed)) {
     const args = ["--seed", replay.seed];
     if (Number.isSafeInteger(replay.depth) && replay.depth !== 8) args.push("--depth", replay.depth);
