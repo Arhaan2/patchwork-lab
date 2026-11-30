@@ -347,6 +347,11 @@ class Case:
     def routes(self):
         return tuple(sorted(self._endpoints))
 
+    @property
+    def partner_routes(self):
+        """Public contract manifest: every route declaring support for approved partners."""
+        return tuple(sorted(self._partner_exports))
+
     def audit_exports(self, routes):
         """Execute the public audit sample on every selected route; return one mismatch bit."""
         runtime = _Runtime(self._files, {})
@@ -381,7 +386,7 @@ class Case:
             budget,
         )
 
-    def materialize(self, path):
+    def materialize(self, path, *, include_manifest=False):
         """Write an inspectable Python project. Preserve any existing nonempty directory."""
         path = Path(path)
         if path.is_symlink() or (path.exists() and (not path.is_dir() or any(path.iterdir()))):
@@ -392,6 +397,10 @@ class Case:
             destination.parent.mkdir(parents=True, exist_ok=True)
             with destination.open("x", encoding="utf-8") as file:
                 file.write(source)
+        if include_manifest:
+            with (path / "export-contracts.json").open("x", encoding="utf-8") as file:
+                json.dump({"partner_routes": self.partner_routes}, file, indent=2)
+                file.write("\n")
         return path
 
     def grade(self, session):
@@ -472,21 +481,30 @@ class Case:
         }
 
 
-def generate(seed: int, member: str, *, split: str = "test") -> Case:
+def generate(
+    seed: int, member: str, *, split: str = "test", endpoint_count: int = ENDPOINTS
+) -> Case:
     """Build the two members from the same layout RNG; only the faulty body changes."""
     if member not in ("a", "b") or split not in ("train", "test"):
         raise ValueError("member must be a or b and split must be train or test")
+    if (
+        not isinstance(endpoint_count, int)
+        or endpoint_count < PER_GROUP
+        or endpoint_count % PER_GROUP
+    ):
+        raise ValueError(f"endpoint count must be a positive multiple of {PER_GROUP}")
+    groups = endpoint_count // PER_GROUP
     rng = random.Random(seed)
     topology = (
         ("direct", "entry_adapter") if split == "train" else ("grant_adapter", "two_leaf_adapters")
     )[seed % 2]
-    target_index = rng.randrange(ENDPOINTS)
+    target_index = rng.randrange(endpoint_count)
     target_group = target_index // PER_GROUP
     loader_bug = (member == "a") == bool(rng.getrandbits(1))
-    slots = [rng.randrange(PER_GROUP) for _ in range(GROUPS)]
+    slots = [rng.randrange(PER_GROUP) for _ in range(groups)]
     slots[target_group] = target_index % PER_GROUP
-    ids = rng.sample(range(1 << 28), ENDPOINTS)
-    names = iter(rng.sample(range(1 << 28), GROUPS * 7 + 8))
+    ids = rng.sample(range(1 << 28), endpoint_count)
+    names = iter(rng.sample(range(1 << 28), groups * 7 + 8))
     files = {"run.py": RUNNER, "app/__init__.py": ""}
     endpoints = {}
     partner_exports = set()

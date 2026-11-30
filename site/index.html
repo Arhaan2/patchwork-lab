@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#edf2ef">
-  <meta name="description" content="Explore synthetic code-repair studies and follow two frozen agents from retention rules into a second codebase for telemetry unit conversion.">
+  <meta name="description" content="Follow two agents from a missing partner record to a tested Python patch. Compare how they search generated repositories with 1,000 and 4,000 exports.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Patchwork Lab · An EvalSim study">
-  <meta property="og:description" content="Follow an investigator from a failing export to the evidence, policy owner and source edit that repair it.">
+  <meta property="og:description" content="Can two agents find a missing partner record among 4,000 exports and repair the underlying Python code? Explore the measured results and replay.">
+  <meta property="og:image" content="https://arhaan2.github.io/patchwork-lab/grant-scale-preview.png">
   <meta property="og:url" content="https://arhaan2.github.io/patchwork-lab/">
   <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/">
   <title>Patchwork Lab · An EvalSim study</title>
@@ -31,14 +32,13 @@
     <section class="study-intro study-only" aria-labelledby="study-title">
       <div class="study-copy">
         <h1 id="study-title">Patchwork Lab</h1>
-        <p>A nightly audit reports missing partner records. Which of 1,000 exports lost them, and where does its code need a repair?</p>
-        <a href="unnamed-grant.html" class="study-action">Find the unnamed export</a>
-        <a href="unnamed-grant.html#replay" class="scope-link hero-replay">Replay the search and repair</a>
-        <a href="grant-source.html" class="scope-link hero-replay">Explore the earlier source repair study</a>
+        <p>An approved partner’s records disappeared. Can two agents find the affected export among 4,000 and patch the Python code that dropped those records?</p>
+        <a href="grant-scale.html" class="study-action">Explore the 4,000-endpoint study</a>
+        <a href="grant-choice.html" class="scope-link hero-replay">See how the agents learned to search</a>
       </div>
-      <a class="episode-preview" href="unnamed-grant.html#replay/frozen/unnamed/group-1">
-        <h2>The first group check <span aria-hidden="true">↗</span></h2>
-        <img src="unnamed-grant-preview.webp" width="1424" height="658" alt="The first 500 exports pass their checks. The agent continues its search among the remaining 500.">
+      <a class="episode-preview" href="grant-scale.html#replay/frozen/unnamed/group-1">
+        <h2>Replay the first search across 4,000 exports <span aria-hidden="true">↗</span></h2>
+        <img src="grant-scale-preview.png" width="1424" height="658" alt="The first 2,000 exports contain a mismatch. The agent keeps that group and narrows its search to half the repository.">
       </a>
     </section>
     <section id="investigation" class="scope-section" aria-labelledby="investigation-title" tabindex="-1" data-ui>
@@ -106,6 +106,8 @@
           <h2 id="training-title">Training lab</h2>
           <p>Train a policy to choose one of three source edits. Freeze its choices and score them on a separate set of systems.</p>
           <a class="scope-link trace-entry" href="governing.html#study">Trace the active consumer to its governing contract</a>
+          <a class="scope-link trace-entry" href="unnamed-grant.html">Find the unnamed export among 1,000 endpoints</a>
+          <a class="scope-link trace-entry" href="grant-source.html">Repair an export from a bug report and source code</a>
           <a class="scope-link trace-entry" href="grant-source.html#replay">Replay the source repair with the endpoint named</a>
           <a class="scope-link trace-entry" href="factor.html#study">Test direction and scale repairs with the unit contract visible or masked</a>
           <details><summary>Preview the direction and scale replay</summary><a class="episode-preview" href="factor.html#replay/failure"><img src="factor-preview.webp" width="1508" height="568" loading="lazy" alt="Open the first failed scale repair and its unit contract."></a></details>
@@ -216,6 +218,7 @@
           <nav aria-label="Other Patchwork replays">
             <a class="scope-link scope-switch" href="#scope-replay">Compare shared and local repairs</a>
             <a class="scope-link trace-entry" href="governing.html#replay">Replay the governing contract decisions</a>
+            <a class="scope-link trace-entry" href="unnamed-grant.html#replay">Replay the original unnamed search</a>
             <a class="scope-link trace-entry" href="governing.html#replay/split">See where the governing contracts diverge</a>
             <a class="scope-link trace-entry" href="factor.html#replay">Replay the mixed telemetry repairs</a>
             <a class="scope-link trace-entry" href="edit.html#replay">Compare the frozen and edit-trained repairs</a>

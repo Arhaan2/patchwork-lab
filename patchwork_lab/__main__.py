@@ -9,6 +9,8 @@ from pathlib import Path
 
 from . import (
     consumer_learning,
+    grant_choice_study,
+    grant_scale_study,
     grant_source_study,
     profile_learning,
     registry_learning,
@@ -134,6 +136,12 @@ def session(
 def cli(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="patchwork-lab", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    grant_choice_study.add_commands(
+        sub.add_parser("grant-choice", help="compare three searches for a failing export")
+    )
+    grant_scale_study.add_commands(
+        sub.add_parser("grant-scale", help="find and repair a fault among 4,000 exports")
+    )
     grant_source_study.add_commands(
         sub.add_parser("grant-source", help="investigate a partner export in a Python repository")
     )
@@ -346,6 +354,10 @@ def cli(argv: list[str] | None = None) -> int:
     demos.set_defaults(split="train")
     args = parser.parse_args(argv)
     try:
+        if args.command == "grant-choice":
+            return grant_choice_study.execute(args)
+        if args.command == "grant-scale":
+            return grant_scale_study.execute(args)
         if args.command == "grant-source":
             return grant_source_study.execute(args)
         if args.command == "unnamed-grant":

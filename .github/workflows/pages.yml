@@ -55,6 +55,8 @@ jobs:
           python -m patchwork_lab.governing_study --check
           python -m patchwork_lab.grant_source_study study --check
           python -m patchwork_lab.unnamed_grant_study study --check
+          python -m patchwork_lab.grant_choice_study study --check
+          python -m patchwork_lab.grant_scale_study study --check
           node --check site/viewer.js
           node --check site/scope.js
           node --check site/trace-ui.js

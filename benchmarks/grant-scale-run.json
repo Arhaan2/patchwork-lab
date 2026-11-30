@@ -1,0 +1,12 @@
+{
+  "python": "3.12.15",
+  "system": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 28.102,
+  "sha256": {
+    "benchmarks/grant-scale-v1.json": "832b0c25278b789839b855cd9eaee132c8a21e999eee4b9ac9d2a74f8cee66e8",
+    "benchmarks/grant-scale-replay.json": "b295517ff6e7d16f435dbab377574b6be1523421d16f6ecd57baeb48d7e9062b",
+    "site/grant-scale-data.js": "8aea316b3c478dde01ef4645c51b25c57c6816ec619834ef798f1e8945b88661"
+  }
+}

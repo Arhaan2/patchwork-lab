@@ -1,0 +1,17 @@
+#score-tables { display: grid; gap: 1rem; margin: 1.5rem 0; }
+.search-score { max-width: 58rem; }
+.search-score table { table-layout: fixed; }
+.search-score th, .search-score td { padding: .7rem .5rem; }
+.search-score th:first-child { width: 32%; }
+.search-score tbody tr:first-child { color: var(--ink); font-weight: inherit; }
+.search-score .method { margin: 1rem 0 0; }
+.search-score .method summary, .audited-routes summary { cursor: pointer; }
+.wide-table { overflow-x: auto; }
+.wide-table table { margin-top: 1rem; }
+.compare-check { display: inline-block; padding-block: .7rem; text-underline-offset: .2em; }
+.audited-routes summary { min-height: 2.75rem; padding-block: .65rem; }
+@media (max-width: 36rem) {
+  .search-score th, .search-score td { padding: .6rem .15rem; }
+  .search-score th:first-child { width: 28%; }
+  .wide-table table { min-width: 33rem; }
+}

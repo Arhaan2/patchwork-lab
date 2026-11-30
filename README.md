@@ -1,5 +1,7 @@
 # Patchwork Lab
 
+[Code repair at 4,000 endpoints](https://arhaan2.github.io/patchwork-lab/grant-scale.html) · [Learning which exports to test](https://arhaan2.github.io/patchwork-lab/grant-choice.html)
+
 [Finding the unnamed export](https://arhaan2.github.io/patchwork-lab/unnamed-grant.html) · [Replay the group checks and repair](https://arhaan2.github.io/patchwork-lab/unnamed-grant.html#replay)
 
 [Grant repair in a 1,000-endpoint repository](https://arhaan2.github.io/patchwork-lab/grant-source.html) · [Replay the source investigation](https://arhaan2.github.io/patchwork-lab/grant-source.html#replay)
@@ -29,6 +31,32 @@ In a local checkout, open `site/index.html` in a browser to inspect the recordin
 ```sh
 patchwork-lab demo --seed 17 --format replay-js > site/replay.js
 ```
+
+## How many exports does a repair agent need to run?
+
+Both studies start with the same incident. A nightly export is missing records that an approved partner should receive. Each generated Python repository contains many healthy exports with different access contracts. Once an agent identifies the affected export, it follows its imports and patches the loader or exporter. The grader checks current and revoked grants, owner records, unrelated records and healthy endpoints. The two source-repair agents use their previously published checkpoints and have 24 repair actions.
+
+- **[Learning which exports to test](https://arhaan2.github.io/patchwork-lab/grant-choice.html)** compares three searches at 1,000 endpoints and ten group checks. Full-inventory halving tests half of all remaining routes. Manifest halving first reads the public list of exports that promise partner records. The trained locator uses the same list and learns a group size by trying five split rules on 64 training pairs. A capacity check keeps both possible group outcomes within budget. The frozen locator is evaluated on 64 different pairs.
+- **[Code repair at 4,000 endpoints](https://arhaan2.github.io/patchwork-lab/grant-scale.html)** evaluates 64 more pairs. The three searches receive twelve group checks. A fourth control starts with the route named. The search rule selected at 1,000 is used unchanged at 4,000. Each group check executes every selected Python endpoint and returns one mismatch bit.
+
+| Endpoints | Calls per episode, full halving | Calls per episode, manifest halving | Calls per episode, trained locator | Complete pairs repaired per agent and method |
+| ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 997.59 | 515.83 | 407.61 | 64 / 64 |
+| 4,000 | 3,997.70 | 2,081.41 | 1,655.39 | 64 / 64 |
+
+The chosen rule aims to test a quarter of the remaining eligible exports. At 4,000 endpoints it saved an average of 426 calls per episode over manifest halving and used 11.72 group checks on average, compared with 11.05 for manifest halving. The learned search used fewer calls on 30 pairs, the same number on seven, and more on 27. All 1,792 held-out agent episodes passed across both studies, with zero healthy endpoint regressions. Each replay identifies its selection, either the first different group at 1,000 or the first successful unnamed run at 4,000.
+
+To reproduce the studies from a source checkout, run:
+
+```sh
+patchwork-lab grant-choice study --check
+patchwork-lab grant-scale study --check
+patchwork-lab grant-choice episode --seed 44000 --agent frozen --arm learned
+patchwork-lab grant-scale episode --seed 45000 --agent fresh --arm learned
+patchwork-lab grant-scale materialize --seed 45000 --member a --output /tmp/patchwork-4000-example
+```
+
+The generated repository includes an offline runner and the same export contract manifest used in the experiments. The [1,000-endpoint scorecard](benchmarks/grant-choice-v1.json), [fitted locator](benchmarks/grant-choice-locator.json) and [4,000-endpoint scorecard](benchmarks/grant-scale-v1.json) record the measurements and selection.
 
 ## Locate an unnamed export and repair its source
 

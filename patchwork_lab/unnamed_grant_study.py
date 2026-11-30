@@ -45,29 +45,33 @@ def evaluate(models, seed, member):
     case = grant_repo.generate(seed, member, split="test")
     for agent in AGENTS:
         for arm, ep in runs[agent].items():
-            if ep["seed"] != seed or ep["member"] != member or ep["hint"] is not None:
-                raise ValueError("unmatched incident or unexpected file hint")
-            if ep["topology"] != case.topology or ep["fault_kind"] != case.fault_kind:
-                raise ValueError("the incident changed across evaluation arms")
-            if arm == "unnamed" and case.reported_route in ep["report"]:
-                raise ValueError("the unnamed report reveals the faulty export")
-            if arm == "named" and (ep["report"] != case.report or ep["group_checks"]):
-                raise ValueError("the named control must receive the original report directly")
-            if ep["located"] != (ep["selected_route"] == case.reported_route):
-                raise ValueError("endpoint score disagrees with the generated fault")
-            if ep["correct_layer"] != (ep["path"] == case.fault_path):
-                raise ValueError("source diagnosis disagrees with the patch destination")
-            if ep["group_checks"] != len(ep["group_steps"]) or ep["group_checks"] > GROUP_BUDGET:
-                raise ValueError("group budget mismatch")
-            if ep["endpoint_executions"] != sum(s["checked"] for s in ep["group_steps"]):
-                raise ValueError("endpoint execution count differs from group trace")
-            if not 0 <= ep["actions"] <= REPAIR_BUDGET:
-                raise ValueError("source repair exceeded its action budget")
-            if ep["success"] != (ep["located"] and ep["grade"]["passed"]):
-                raise ValueError("terminal success disagrees with localization and code grade")
-            if ep["success"] and not ep["patch"]:
-                raise ValueError("a successful repair must change the generated source")
+            validate_episode(ep, case, seed, member, arm, GROUP_BUDGET)
     return case, runs
+
+
+def validate_episode(ep, case, seed, member, arm, group_budget):
+    if ep["seed"] != seed or ep["member"] != member or ep["hint"] is not None:
+        raise ValueError("unmatched incident or unexpected file hint")
+    if ep["topology"] != case.topology or ep["fault_kind"] != case.fault_kind:
+        raise ValueError("the incident changed across evaluation arms")
+    if arm != "named" and case.reported_route in ep["report"]:
+        raise ValueError("the unnamed report reveals the faulty export")
+    if arm == "named" and (ep["report"] != case.report or ep["group_checks"]):
+        raise ValueError("the named control must receive the original report directly")
+    if ep["located"] != (ep["selected_route"] == case.reported_route):
+        raise ValueError("endpoint score disagrees with the generated fault")
+    if ep["correct_layer"] != (ep["path"] == case.fault_path):
+        raise ValueError("source diagnosis disagrees with the patch destination")
+    if ep["group_checks"] != len(ep["group_steps"]) or ep["group_checks"] > group_budget:
+        raise ValueError("group budget mismatch")
+    if ep["endpoint_executions"] != sum(s["checked"] for s in ep["group_steps"]):
+        raise ValueError("endpoint execution count differs from group trace")
+    if not 0 <= ep["actions"] <= REPAIR_BUDGET:
+        raise ValueError("source repair exceeded its action budget")
+    if ep["success"] != (ep["located"] and ep["grade"]["passed"]):
+        raise ValueError("terminal success disagrees with localization and code grade")
+    if ep["success"] and not ep["patch"]:
+        raise ValueError("a successful repair must change the generated source")
 
 
 def outcome(ep):
@@ -84,6 +88,23 @@ def outcome(ep):
     record["targeted_file"] = ep["path"]
     record["patched_file"] = ep["path"] if ep["patch"] else None
     return record
+
+
+def arm_score(rows, agent, arm):
+    stat = grant_source_study.aggregate(rows, agent, arm)
+    episodes = [m["agents"][agent][arm] for row in rows for m in row["members"].values()]
+    group_checks = [ep["group_checks"] for ep in episodes]
+    stat.update(
+        located=sum(ep["located"] for ep in episodes),
+        correct_layer=sum(ep["correct_layer"] for ep in episodes),
+        group_checks=sum(group_checks),
+        mean_group_checks=sum(group_checks) / len(episodes),
+        max_group_checks=max(group_checks),
+        group_check_distribution=dict(sorted(Counter(map(str, group_checks)).items())),
+        endpoint_executions=sum(ep["endpoint_executions"] for ep in episodes),
+        failure_stages=dict(Counter(ep["failure_stage"] for ep in episodes if not ep["success"])),
+    )
+    return stat
 
 
 def summarize(rows):
@@ -104,22 +125,7 @@ def summarize(rows):
             }[unnamed, named]
             paired[label] += 1
         for arm in ARMS:
-            stat = grant_source_study.aggregate(rows, agent, arm)
-            episodes = [m["agents"][agent][arm] for row in rows for m in row["members"].values()]
-            group_checks = [ep["group_checks"] for ep in episodes]
-            stat.update(
-                located=sum(ep["located"] for ep in episodes),
-                correct_layer=sum(ep["correct_layer"] for ep in episodes),
-                group_checks=sum(group_checks),
-                mean_group_checks=sum(group_checks) / len(episodes),
-                max_group_checks=max(group_checks),
-                group_check_distribution=dict(sorted(Counter(map(str, group_checks)).items())),
-                endpoint_executions=sum(ep["endpoint_executions"] for ep in episodes),
-                failure_stages=dict(
-                    Counter(ep["failure_stage"] for ep in episodes if not ep["success"])
-                ),
-            )
-            methods[arm] = stat
+            methods[arm] = arm_score(rows, agent, arm)
         methods["paired"] = paired
         agents[agent] = methods
     return {
@@ -224,27 +230,31 @@ def execute(args):
         return int(not ep["success"])
     start = perf_counter()
     summary, files = build(args.root)
+    verify_or_write(args.root, files, METADATA, check=args.check, elapsed=perf_counter() - start)
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+def verify_or_write(root, files, metadata_path, *, check, elapsed):
     hashes = {str(path): digest(s) for path, s in files.items()}
-    if args.check:
+    if check:
         for path, content in files.items():
-            if (args.root / path).read_bytes() != content.encode():
+            if (root / path).read_bytes() != content.encode():
                 raise ValueError(f"reproduction differs for {path}")
-        if json.loads((args.root / METADATA).read_bytes())["sha256"] != hashes:
+        if json.loads((root / metadata_path).read_bytes())["sha256"] != hashes:
             raise ValueError("recorded artifact digests differ")
     else:
         for path, s in files.items():
-            (args.root / path).write_bytes(s.encode())
+            (root / path).write_bytes(s.encode())
         metadata = {
             "python": platform.python_version(),
             "system": platform.system(),
             "machine": platform.machine(),
             "device": "CPU",
-            "elapsed_seconds": round(perf_counter() - start, 3),
+            "elapsed_seconds": round(elapsed, 3),
             "sha256": hashes,
         }
-        (args.root / METADATA).write_text(json.dumps(metadata, indent=2) + "\n")
-    print(json.dumps(summary, indent=2))
-    return 0
+        (root / metadata_path).write_text(json.dumps(metadata, indent=2) + "\n")
 
 
 def main(argv=None):

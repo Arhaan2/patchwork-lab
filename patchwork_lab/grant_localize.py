@@ -13,8 +13,12 @@ UNNAMED_REPORT = (
 class GroupAudit:
     """Public inventory and one mismatch bit per group. Selection closes the audit."""
 
-    def __init__(self, routes, execute_group):
+    def __init__(self, routes, execute_group, *, budget=GROUP_BUDGET, partner_routes=None):
+        if not isinstance(budget, int) or budget < 1:
+            raise ValueError("group check budget must be a positive integer")
         self.routes = tuple(sorted(routes))
+        self.partner_routes = None if partner_routes is None else tuple(sorted(partner_routes))
+        self._budget = budget
         self.report = UNNAMED_REPORT
         self._inventory = frozenset(self.routes)
         self._candidates = self._inventory
@@ -24,7 +28,7 @@ class GroupAudit:
 
     @property
     def remaining(self):
-        return GROUP_BUDGET - len(self._steps)
+        return self._budget - len(self._steps)
 
     @property
     def selected(self):
@@ -38,7 +42,7 @@ class GroupAudit:
         if self._selected is not None:
             raise RuntimeError("the group audit is closed")
         if self.remaining == 0:
-            raise grant_repo.BudgetExhausted("ten group checks have been spent")
+            raise grant_repo.BudgetExhausted("the group check budget has been spent")
         group = tuple(routes)
         subset = frozenset(group)
         if not subset or len(group) != len(subset) or not subset <= self._inventory:
@@ -82,13 +86,25 @@ def balanced_halving(audit):
         audit.select(candidates[0])
 
 
-def rollout(checkpoint, seed, member, arm, *, locator=balanced_halving):
+def rollout(
+    checkpoint,
+    seed,
+    member,
+    arm,
+    *,
+    locator=balanced_halving,
+    endpoint_count=grant_repo.ENDPOINTS,
+    group_budget=GROUP_BUDGET,
+    split="test",
+):
     """Run each arm independently; only the endpoint selected in this run opens its source."""
     if arm not in ("named", "unnamed"):
         raise ValueError("choose the named or unnamed arm")
     strategy = grant_policy.frozen_strategy(checkpoint)
-    case = grant_repo.generate(seed, member, split="test")
-    audit = GroupAudit(case.routes, case.audit_exports)
+    case = grant_repo.generate(seed, member, split=split, endpoint_count=endpoint_count)
+    audit = GroupAudit(
+        case.routes, case.audit_exports, budget=group_budget, partner_routes=case.partner_routes
+    )
     if arm == "named":
         report = case.report
         audit.select(case.reported_route)

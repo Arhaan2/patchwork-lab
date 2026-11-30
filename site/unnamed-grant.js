@@ -2,7 +2,6 @@
 (function (root) {
   'use strict';
   const agents = {frozen: 'Level-eight agent', fresh: 'Scale-trained agent'};
-  const arms = {unnamed: 'Endpoint unnamed', named: 'Endpoint named'};
   const checks = {
     owner: 'Owner records retained', current_partner: 'Current partner records retained',
     revoked_partner: 'Revoked partner records excluded', unrelated: 'Unrelated records excluded',
@@ -17,6 +16,7 @@
 
   function eventsFor(ep) {
     const events = [{id: 'report', label: 'Opening bug report'}];
+    if (ep.manifest_reads) events.push({id: 'manifest', label: 'Read the export manifest'});
     for (const group of ep.group_steps) {
       events.push({id: 'group-' + group.number, label: 'Group check ' + group.number, group});
     }
@@ -31,12 +31,15 @@
 
   function current(replay, hash) {
     const [, candidate, condition, requested] = hash.split('/');
-    const valid = hash.startsWith('#replay/') && Object.hasOwn(agents, candidate) && Object.hasOwn(arms, condition);
+    const valid = hash.startsWith('#replay/') && Object.hasOwn(replay.episodes, candidate)
+      && Object.hasOwn(replay.episodes[candidate], condition);
     const agent = valid ? candidate : replay.agent, arm = valid ? condition : replay.arm;
     const ep = replay.episodes[agent][arm], events = eventsFor(ep);
     let initial = 'report';
     if (!ep.success) {
       initial = ep.failure_stage === 'localization' ? 'selection' : 'checks';
+    } else if (replay.reason === 'first_group_difference' && replay.group_number) {
+      initial = 'group-' + replay.group_number;
     }
     const index = events.findIndex(e => e.id === (valid && requested ? requested : initial));
     return {agent, arm, ep, events, index: Math.max(index, 0)};
@@ -57,8 +60,10 @@
   }
 
   if (typeof module === 'object' && module.exports) module.exports = {eventsFor, current, scoreRows, link};
-  if (!root.document || !root.UNNAMED_GRANT_STUDY) return;
-  const {summary, replay} = root.UNNAMED_GRANT_STUDY;
+  const study = root.GRANT_SEARCH_VIEW;
+  const data = study ? study.data : root.UNNAMED_GRANT_STUDY;
+  if (!root.document || !data) return;
+  const {summary, replay} = data;
   const byId = id => document.getElementById(id);
   function el(tag, content) {
     const node = document.createElement(tag);
@@ -79,7 +84,9 @@
     for (const [name, ...values] of rows) body.insertRow().append(heading(name, 'row'), ...values.map(v => el('td', v)));
     return grid;
   }
-  for (const [agent, name] of Object.entries(agents)) {
+  if (study) {
+    study.renderScores({el, table, agents, count, ratio});
+  } else for (const [agent, name] of Object.entries(agents)) {
     const score = summary.agents[agent], box = el('div');
     box.className = 'score';
     box.append(table(name, ['Measure', 'Unnamed', 'Named'], scoreRows(score, summary.pairs)));
@@ -91,9 +98,9 @@
   byId('cohort').textContent += ' The evaluation used ' + count(summary.pairs) + ' fresh pairs and allowed ' +
     count(summary.group_budget) + ' group checks and ' + count(summary.repair_budget) + ' repair actions per unnamed episode.';
   const chosen = replay.episodes[replay.agent][replay.arm];
-  const selection = replay.reason === 'first_failure'
-    ? 'First failure during ' + stages[chosen.failure_stage]
-    : 'All held-out repairs passed. This is the first successful unnamed run';
+  let selection = 'All held-out repairs passed. This is the first successful unnamed run';
+  if (replay.reason === 'first_failure') selection = 'First failure during ' + stages[chosen.failure_stage];
+  if (replay.reason === 'first_group_difference') selection = 'All held-out repairs passed. This recording shows the first group that differs between the manifest rule and learned search';
   byId('selection').textContent = selection + '. Layout ' + replay.seed + ', member ' + replay.member.toUpperCase() + '.';
   byId('reader').hidden = false;
   byId('fallback').hidden = true;
@@ -134,7 +141,17 @@
     const decision = g.mismatch ? 'The check found a mismatch. The agent kept the tested group.'
       : 'All tested exports matched. The agent kept the remaining group.';
     frame.append(metric, split, el('p', 'Tested ' + count(g.checked) + ' of ' + count(g.before) + ' candidate exports. ' + decision));
-    const range = el('p', 'Endpoints tested in sorted order');
+    if (g.members?.length) {
+      const details = el('details');
+      details.className = 'audited-routes';
+      details.append(el('summary', 'Show the ' + count(g.members.length) + ' tested endpoint IDs'));
+      details.addEventListener('toggle', () => {
+        if (details.open && !details.querySelector('pre')) code(details, g.members.join('\n'));
+      });
+      frame.append(details);
+      return;
+    }
+    const range = el('p', g.membership ? 'First and last tested endpoints in the ' + g.membership + ' list' : 'Endpoints tested in sorted order');
     range.className = 'range';
     frame.append(range);
     code(frame, g.first === g.last ? g.first : g.first + ' … ' + g.last);
@@ -146,8 +163,21 @@
     frame.replaceChildren(h);
     if (ev.id === 'report') {
       frame.append(el('p', ep.report));
+    } else if (ev.id === 'manifest') {
+      frame.append(el('p', 'The public manifest lists ' + count(ep.manifest_eligible) + ' partner-enabled exports among ' +
+        count(summary.endpoints) + ' endpoints. These exports form the search pool.'));
     } else if (ev.group) {
       groupResult(frame, ev.group);
+      if (study && (s.arm === 'learned' || s.arm === 'manifest')) {
+        const other = s.arm === 'learned' ? 'manifest' : 'learned';
+        const peer = replay.episodes[s.agent][other]?.group_steps.find(g => g.number === ev.group.number);
+        if (peer) {
+          const comparison = el('a', 'Compare with ' + study.labels[other].toLowerCase() + ' at check ' + peer.number + ' (' + count(peer.checked) + ' tested)');
+          comparison.href = link(s.agent, other, 'group-' + peer.number);
+          comparison.className = 'compare-check';
+          frame.append(comparison);
+        }
+      }
     } else if (ev.id === 'selection') {
       frame.append(el('p', s.arm === 'named' ? 'The control received the endpoint in the bug report.'
         : 'The agent selected an endpoint after ' + count(ep.group_checks) + ' group checks.'));
@@ -174,7 +204,8 @@
     byId('previous').disabled = s.index === 0;
     byId('next').disabled = s.index === s.events.length - 1;
     byId('permalink').href = link(s.agent, s.arm, ev.id);
-    byId('run-outcome').textContent = count(ep.group_checks) + ' group checks · ' + count(ep.actions) + ' repair actions';
+    byId('run-outcome').textContent = count(ep.group_checks) + ' group checks · ' +
+      (study ? count(ep.endpoint_executions) + ' endpoint calls · ' : '') + count(ep.actions) + ' repair actions';
   }
   let state;
   function load() { state = current(replay, location.hash); render(state); }
