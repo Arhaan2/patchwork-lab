@@ -1,0 +1,17 @@
+.membership .budget-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.membership .bound-panel { margin-top: 1rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1rem 2rem; align-items: center; }
+.membership .study-table { overflow-x: auto; }
+.membership .study-table table { width: 100%; table-layout: auto; }
+.membership .study-table th, .membership .study-table td { overflow-wrap: normal; }
+.membership .study-table td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.membership .export-list { overflow: auto; max-height: 12rem; padding: .6rem; background: white; }
+.membership .assignment { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.4rem; margin-block: 1rem; }
+.membership .assignment h4 { margin: 0 0 .5rem; }
+.membership .steps { display: flex; gap: .22rem; max-width: 19rem; margin: .45rem 0; }
+.membership .steps i { flex: 1; height: .68rem; background: #507467; }
+.membership .steps i.spare { background: #d3dfd8; }
+.membership .budget-frame details { max-width: 75ch; }
+.membership .budget-frame summary { cursor: pointer; }
+@media (max-width: 56rem) { .membership .bound-panel { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 45rem) { .membership .budget-options { grid-template-columns: minmax(0,1fr); } }
+@container (max-width: 28rem) { .membership .assignment { grid-template-columns: minmax(0,1fr); } }

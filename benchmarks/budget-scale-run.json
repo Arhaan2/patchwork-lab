@@ -1,0 +1,12 @@
+{
+  "format": "patchwork-budget-scale-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 33.765,
+  "artifact_sha256": {
+    "benchmarks/budget-scale-v1.json": "c00a253e23781304c2c36fbb0735b6a0277464c27b10cf9e3bdfa5d7ad9b0602",
+    "site/budget-scale-data.js": "194b4413104253ec524b42ae80102ad12302a82fc2e81bbb8c7bde47c66cfb80"
+  }
+}

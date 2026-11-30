@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf2ef">
+  <meta name="description" content="Compare the budget-aware locator with halving on 3,000 fresh pairs. Follow both searches from the batch clue to the verified repairs.">
+  <title>Fallback versus halving · Patchwork Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="trace.css">
+  <link rel="stylesheet" href="scale.css">
+  <link rel="stylesheet" href="budget.css">
+  <link rel="stylesheet" href="budget-scale.css">
+  <script src="budget-scale-data.js" defer></script>
+  <script src="locator-reader.js" defer></script>
+  <script src="budget-scale.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#study">Skip to study</a>
+  <header class="masthead">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#replay">Replay</a></nav>
+  </header>
+  <main class="trace-main">
+    <header class="trace-intro" id="study" tabindex="-1">
+      <h1>Fallback versus halving</h1>
+      <p>On each of 3,000 fresh layouts, two locators get ten checks to find one failing export among 1,000. The same two frozen agents then attempt both repairs.</p>
+      <a id="jump" class="study-action" href="#replay" hidden>Replay the featured layout</a>
+    </header>
+    <p id="fallback" class="notice">The interactive results require JavaScript. <a data-record href="../benchmarks/budget-scale-v1.json">Read the experiment record</a>.</p>
+    <div id="scores" class="scale-grid" hidden>
+      <section class="scale-panel">
+        <h2>Search and repair</h2>
+        <p class="scale-note" id="manifest"></p>
+        <table><caption class="sr-only">Search costs and end-to-end repairs on the same layouts</caption><thead><tr><th scope="col">Measure</th><th scope="col">Fallback</th><th scope="col">Halving</th></tr></thead><tbody id="measures"></tbody></table>
+      </section>
+      <section class="scale-panel">
+        <h2>Paired check savings</h2>
+        <p id="net"></p>
+        <dl class="paired-counts"><div><dt>Fewer checks</dt><dd id="fewer"></dd></div><div><dt>Same checks</dt><dd id="equal"></dd></div><div><dt>More checks</dt><dd id="more"></dd></div></dl>
+        <p id="uncertainty"></p>
+        <details><summary>How the interval is calculated</summary><p id="sampling"></p></details>
+      </section>
+    </div>
+    <section class="scale-replay" id="replay" tabindex="-1" aria-labelledby="replay-title">
+      <header class="scale-heading"><div><h2 id="replay-title">Paired episode replay</h2><p id="reason" class="scale-note"></p></div><a href="#replay" id="permalink" hidden>Link to this event</a></header>
+      <div id="reader" class="scale-panel scale-reader" hidden>
+        <div class="scale-filters"><label class="scale-select scale-event">Event <select id="event"></select></label></div>
+        <div id="frame" class="budget-frame"></div>
+        <div class="scale-transport" aria-label="Replay controls"><button type="button" id="prev">Previous</button><span id="position" aria-live="polite"></span><button type="button" id="next">Next</button><a href="#replay" id="featured">Featured decision</a></div>
+      </div>
+    </section>
+    <footer class="scale-footer"><a href="membership.html#study">Clue-guided halving pilot</a><a href="budget.html#study">64-pair fallback pilot</a><a href="./">All Patchwork Lab studies</a><a data-record href="../benchmarks/budget-scale-v1.json">Per-layout results</a></footer>
+  </main>
+</body>
+</html>

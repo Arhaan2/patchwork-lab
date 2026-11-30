@@ -25,7 +25,10 @@ _SIGNALS = {
 
 @lru_cache(maxsize=8)
 def _batch_context(seed: int) -> tuple[str, dict[str, frozenset[str]]]:
-    batch = _batch(seed)
+    return _cohorts_for_batch(seed, _batch(seed))
+
+
+def _cohorts_for_batch(seed, batch) -> tuple[str, dict[str, frozenset[str]]]:
     exports = [e.component for e in batch.exports]
     rng = random.Random(hashlib.sha256(f"{GROUP_CHOICE_VERSION}/{seed}".encode()).digest())
     signal = rng.choice(tuple(_SIGNALS))
@@ -48,12 +51,33 @@ def _batch_context(seed: int) -> tuple[str, dict[str, frozenset[str]]]:
     return signal, cohorts
 
 
+def offered_groups(ids, cohorts):
+    """Named, distinct checks available for the current public candidate list."""
+    if len(ids) < 2:
+        return {}
+    offered = {"half": frozenset(ids[: len(ids) // 2])}
+    for group, members in cohorts.items():
+        subset = frozenset(members).intersection(ids)
+        if 0 < len(subset) < len(ids) and subset not in offered.values():
+            offered[group] = subset
+    return offered
+
+
+def group_options(groups):
+    return [
+        {"group": group, "label": _GROUP_LABELS[group], "count": len(members)}
+        for group, members in groups.items()
+    ]
+
+
 class GroupChoiceEnv(LocalizationEnv):
     """Group tests consume the original localization budget. Repair uses the native handoff."""
 
+    _load_context = staticmethod(_batch_context)
+
     def reset(self, seed: int, member: str = MEMBERS[0]) -> tuple[JsonObject, JsonObject]:
         opening, info = super().reset(seed, member)
-        self._signal, self._cohorts = _batch_context(seed)
+        self._signal, self._cohorts = self._load_context(seed)
         self._survivors = self._batch.exports
         manifest = opening["data"]["exports"]
         opening["data"].update(
@@ -67,30 +91,40 @@ class GroupChoiceEnv(LocalizationEnv):
 
     def _choices(self) -> JsonObject:
         ids = [e.component for e in self._survivors]
-        self._offered = {}
-        if len(ids) > 1 and self._checks < self.group_budget:
-            self._offered["half"] = frozenset(ids[: len(ids) // 2])
-            for group, members in self._cohorts.items():
-                subset = members.intersection(ids)
-                if 0 < len(subset) < len(ids) and subset not in self._offered.values():
-                    self._offered[group] = subset
+        self._offered = (
+            offered_groups(ids, self._cohorts) if self._checks < self.group_budget else {}
+        )
         return {
             "candidates": ids,
             "clue": {"signal": self._signal, "label": _SIGNALS[self._signal]},
-            "options": [
-                {"group": group, "label": _GROUP_LABELS[group], "count": len(members)}
-                for group, members in self._offered.items()
-            ],
+            "options": group_options(self._offered),
         }
 
     def _check_group(self, action: JsonObject) -> JsonObject:
-        _fields(action, {"type", "group"})
+        assigned = isinstance(action, dict) and action.get("group") == "assigned_half"
+        _fields(action, {"type", "group", "exports"} if assigned else {"type", "group"})
         if action["type"] != "check_group":
             raise ValueError("Choose check_group or select_export.")
         group = _string(action["group"], "group")
-        if group not in self._offered:
-            raise ValueError("Choose a group from the current options.")
-        members = self._offered[group]
+        if assigned:
+            exports = action["exports"]
+            if (
+                not isinstance(exports, list)
+                or not exports
+                or not all(isinstance(x, str) for x in exports)
+            ):
+                raise ValueError("Provide a nonempty list of export IDs for the assigned half.")
+            members = frozenset(exports)
+            if len(members) != len(exports) or len(members) != len(self._survivors) // 2:
+                raise ValueError(
+                    "Choose half the current candidates, rounded down, without duplicates."
+                )
+            if not members.issubset(e.component for e in self._survivors):
+                raise ValueError("An assigned export is outside the current candidates.")
+        else:
+            if group not in self._offered:
+                raise ValueError("Choose a group from the current options.")
+            members = self._offered[group]
         failed = (
             sum(e.fails(self._batch.request) for e in self._survivors if e.component in members) > 0
         )

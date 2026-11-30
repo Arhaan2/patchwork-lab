@@ -22,6 +22,7 @@ FORMAT = "patchwork-group-choice-study-v1"
 TRAIN = range(7000, 7064)
 TEST = range(8000, 8064)
 LOCATORS = ("trained", "halving")
+SUPPORTED_LOCATORS = (*LOCATORS, "clue_blind", "budget_aware")
 SIGNALS = ("revision", "schedule")
 MISS_COST = 10
 
@@ -117,8 +118,48 @@ def evaluate_options(state, cohorts, weights, budget, penalty):
     return options
 
 
+def budget_guard(ranked_groups, options, candidate_count, checks_left):
+    """Choose the best ranked group whose two outcomes can still be bisected to one ID."""
+    capacity = 1 << (checks_left - 1)
+
+    def branches(group):
+        option = options[group]
+        count = len(option["tested"])
+        return dict(
+            group=group, label=option["label"], if_failed=count, if_healthy=candidate_count - count
+        )
+
+    preferred = branches(ranked_groups[0])
+    for group in ranked_groups:
+        chosen = branches(group)
+        if max(chosen["if_failed"], chosen["if_healthy"]) <= capacity:
+            return dict(
+                checks_left=checks_left,
+                capacity=capacity,
+                preferred=preferred,
+                chosen=chosen,
+                rejected=group != preferred["group"],
+            )
+    raise ValueError("No offered group can resolve both outcomes within the remaining budget.")
+
+
+def choose_group(state, cohorts, weights, remaining, penalty, name):
+    """Rank the public menu used by the original locator policies."""
+    if name not in SUPPORTED_LOCATORS:
+        raise ValueError("Unknown locator.")
+    options = evaluate_options(state, cohorts, weights, remaining, penalty)
+    if name == "halving":
+        return options, "half", None
+    # Deterministic ties favor halving and then a stable group name.
+    ranked = sorted(options, key=lambda g: (options[g]["loss_numerator"], g != "half", g))
+    if name == "budget_aware":
+        guard = budget_guard(ranked, options, len(state["candidates"]), remaining)
+        return options, guard["chosen"]["group"], guard
+    return options, ranked[0], None
+
+
 def locate(env, opening, checkpoint, name):
-    if name not in (*LOCATORS, "clue_blind"):
+    if name not in SUPPORTED_LOCATORS:
         raise ValueError("Unknown locator.")
     batch = opening["data"]
     cohorts = {kind: set(ids) for kind, ids in batch["cohorts"].items()}
@@ -127,14 +168,8 @@ def locate(env, opening, checkpoint, name):
     checks = []
     while view["remaining"] and len(view["data"]["candidates"]) > 1:
         state = view["data"]
-        options = evaluate_options(
-            state, cohorts, weights, view["remaining"], checkpoint["miss_cost"]
-        )
-        # Deterministic ties favor halving and then a stable group name.
-        group = (
-            "half"
-            if name == "halving"
-            else min(options, key=lambda g: (options[g]["loss_numerator"], g != "half", g))
+        options, group, guard = choose_group(
+            state, cohorts, weights, view["remaining"], checkpoint["miss_cost"], name
         )
         choice = options[group]
         step = previous.transition(env, {"type": "check_group", "group": group})
@@ -144,6 +179,7 @@ def locate(env, opening, checkpoint, name):
         checks.append(
             dict(
                 **step,
+                **({"guard": guard} if guard is not None else {}),
                 before=state["candidates"],
                 tested=choice["tested"],
                 retained=view["data"]["candidates"],
@@ -184,15 +220,27 @@ def first_difference(left, right):
     return None
 
 
-def repair_pair(seed, model, location):
+def repair_pair(seed, model, location, *, env_type=GroupChoiceEnv):
     members = [
-        previous.run_member(seed, m, model["policy"], location, env_type=GroupChoiceEnv)
-        for m in MEMBERS
+        previous.run_member(seed, m, model["policy"], location, env_type=env_type) for m in MEMBERS
     ]
     return dict(
         seed=seed,
         members=members,
         divergence=paired.divergences(members) if location["located"] else None,
+    )
+
+
+def repair_scores(pair):
+    members = pair["members"]
+    opened = [m for m in members if m["localized"]]
+    return dict(
+        episodes=len(members),
+        started=len(opened),
+        verified=sum(m["success"] for m in members),
+        pairs=int(all(m["success"] for m in members)),
+        checks=sum(m["trace"][-1]["observation"]["data"]["checks"] for m in opened),
+        regressions=sum(m["sibling_regressions"] for m in opened),
     )
 
 
@@ -266,16 +314,7 @@ def compare(models, checkpoint, seeds=TEST):
             for agent, model in models.items():
                 pair = repair_pair(seed, model, run)
                 run["agents"][agent] = pair
-                members = pair["members"]
-                opened = [m for m in members if m["localized"]]
-                row["repairs"][agent] = dict(
-                    episodes=len(members),
-                    started=len(opened),
-                    verified=sum(m["success"] for m in members),
-                    pairs=int(all(m["success"] for m in members)),
-                    checks=sum(m["trace"][-1]["observation"]["data"]["checks"] for m in opened),
-                    regressions=sum(m["sibling_regressions"] for m in opened),
-                )
+                row["repairs"][agent] = repair_scores(pair)
         paths = {n: locations[n] for n in LOCATORS}
         if featured is None or (difference and earliest is None):
             featured = dict(

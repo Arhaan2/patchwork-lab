@@ -1,0 +1,12 @@
+.factor .prior-suites { margin-block-start: 1rem; }
+.factor #legacy p { margin: .5rem 0; }
+.factor .decision-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; }
+.factor .decision-grid code { color: inherit; overflow-wrap: anywhere; }
+.factor .study-table th, .factor .study-table td { white-space: normal; }
+.factor .study-table th:not(:first-child), .factor .study-table td { text-align: right; }
+.factor .domain-grid { gap: 1.5rem; }
+.factor .domain-grid small { display: block; color: var(--secondary); }
+.factor .contract-line { margin: .6rem 0 1rem; font-weight: 560; }
+@media (max-width: 60rem) {
+  .factor .domain-grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -71,26 +71,33 @@ def _batch(seed: int) -> _Batch:
 class LocalizationEnv:
     """Ten batch checks, one irrevocable export selection, then ten native repair actions."""
 
+    _repair_type = ScaleEnv
+    _load_batch = staticmethod(_batch)
+    _request_field = "requested_days"
+
     def __init__(self, *, budget: int = BUDGET, group_budget: int = GROUP_BUDGET):
         if type(group_budget) is not int or group_budget < 1:
             raise ValueError("Group budget must be a positive integer.")
-        self._repair = ScaleEnv(budget=budget)
+        self._repair = self._repair_type(budget=budget)
         self.budget = budget
         self.group_budget = group_budget
         self._batch: _Batch | None = None
         self._ended = True
 
+    def _batch_for_member(self, seed, member):
+        return self._load_batch(seed)
+
     def reset(self, seed: int, member: str = MEMBERS[0]) -> tuple[JsonObject, JsonObject]:
         if member not in MEMBERS:
             raise ValueError("Choose member a or b.")
         split_for_seed(seed)
-        self._batch = _batch(seed)
+        self._batch = self._batch_for_member(seed, member)
         self._seed, self._member = seed, member
         self._checks = 0
         self._opened = self._ended = False
         data = {
             "exports": [export.component for export in self._batch.exports],
-            "requested_days": self._batch.request,
+            self._request_field: self._batch.request,
             "expected": self._batch.expected,
             "actual": self._batch.actual,
             "failures": 1,

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf2ef">
+  <meta name="description" content="Compare two frozen locators on 64 matched layouts. Replay how a second batch clue changes which exports can be found in nine checks.">
+  <title>Learning from a second clue · Patchwork Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="trace.css">
+  <link rel="stylesheet" href="scale.css">
+  <link rel="stylesheet" href="budget.css">
+  <link rel="stylesheet" href="budget-scale.css">
+  <link rel="stylesheet" href="membership.css">
+  <link rel="stylesheet" href="two-clue.css">
+  <script src="two-clue-data.js" defer></script>
+  <script src="locator-reader.js" defer></script>
+  <script src="two-clue.js" defer></script>
+</head>
+<body class="membership two-clue">
+  <a class="skip" href="#study">Skip to study</a>
+  <header class="masthead">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#bound">Check bound</a><a href="#replay">Replay</a></nav>
+  </header>
+  <main class="trace-main">
+    <header class="trace-intro" id="study" tabindex="-1">
+      <h1>Learning from a second clue</h1>
+      <p>Of 1,000 exports, 24 can be found in nine checks. Does a second batch clue help the failing export earn one of those places?</p>
+      <a id="jump" class="study-action" href="#replay" hidden>Replay the first change</a>
+    </header>
+    <p id="fallback" class="notice">The scorecard and replay require JavaScript. <a href="two-clue-data.js">Read the recorded study data</a>.</p>
+    <div id="scores" hidden>
+      <div class="scale-grid">
+        <section class="scale-panel">
+          <h2>Search and repair</h2>
+          <p id="manifest" class="scale-note"></p>
+          <div class="study-table" tabindex="0" role="region" aria-label="Search and repair results">
+            <table><caption class="sr-only">Recorded group checks, discoveries and repairs</caption><thead><tr><th scope="col">Measure</th><th scope="col">One clue</th><th scope="col">Two clues</th></tr></thead><tbody id="measures"></tbody></table>
+          </div>
+        </section>
+        <section class="scale-panel">
+          <h2>Who got a shorter search?</h2>
+          <p id="net"></p>
+          <dl class="paired-counts"><div><dt>Promoted</dt><dd id="promotions"></dd></div><div><dt>Same depth</dt><dd id="unchanged"></dd></div><div><dt>Demoted</dt><dd id="demotions"></dd></div></dl>
+          <p class="scale-note" id="interval"></p>
+          <p id="absent"></p>
+          <details><summary>How the locator learned the second clue</summary><p id="calibration"></p><p>The second locator starts with the frozen one-clue weights. It adjusts them using the frequency of the second signal within each primary signal and group-membership combination. A missing second signal keeps the original ordering.</p></details>
+        </section>
+      </div>
+      <section id="bound" class="scale-panel bound-panel" tabindex="-1">
+        <div><h2>Every possible failing export</h2><p id="bound-summary"></p><p class="scale-note">This check tries each export as the target. The repair scorecard uses the observed failure in each pair.</p></div>
+        <div class="study-table" tabindex="0" role="region" aria-label="Exhaustive search depths"><table><caption class="sr-only">Number of exports at each search depth</caption><thead><tr id="depth-head"></tr></thead><tbody id="depths"></tbody></table></div>
+      </section>
+    </div>
+    <section class="scale-replay" id="replay" tabindex="-1" aria-labelledby="replay-title">
+      <header class="scale-heading"><div><h2 id="replay-title">Episode replay</h2><p id="reason" class="scale-note"></p></div><a href="#replay" id="permalink" hidden>Link to this event</a></header>
+      <div id="reader" class="scale-panel scale-reader" hidden>
+        <div class="scale-filters"><label class="scale-select scale-event">Event <select id="event"></select></label></div>
+        <div id="frame" class="budget-frame"></div>
+        <div class="scale-transport" aria-label="Replay controls"><button type="button" id="prev">Previous</button><span id="position" aria-live="polite"></span><button type="button" id="next">Next</button><a href="#replay" id="featured">First change</a></div>
+      </div>
+    </section>
+    <footer class="scale-footer"><a href="transfer.html#study">Next study · From retention to telemetry</a><a href="membership-scale.html#study">Earlier one-clue study</a><a href="./">All Patchwork Lab studies</a><a data-record href="../benchmarks/two-clue-v1.json">Per-layout results</a></footer>
+  </main>
+</body>
+</html>

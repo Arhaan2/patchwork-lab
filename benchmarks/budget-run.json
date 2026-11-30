@@ -1,0 +1,12 @@
+{
+  "format": "patchwork-budget-aware-study-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 5.044,
+  "artifact_sha256": {
+    "benchmarks/budget-v1.json": "ae392e27c83396732e17df94db2caf5b24e046717b7af299f53f660bf98d0dd4",
+    "site/budget-data.js": "e737229bf5439408a2820540ae1c174acf17c8057e4ee5e827f3c6971277e109"
+  }
+}

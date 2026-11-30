@@ -1,0 +1,20 @@
+.transfer .scale-panel h3 { margin: 1.25rem 0 .25rem; }
+.transfer .scale-panel h3:first-child { margin-top: 0; }
+.transfer .comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem 1rem; margin: 1rem 0; }
+.transfer .comparison div { padding: .65rem .8rem; background: #e4ede7; }
+.transfer .comparison dt { color: var(--secondary); }
+.transfer .comparison dd { margin: .15rem 0 0; font-size: clamp(1.4rem, 3vw, 2.15rem); font-weight: 570; font-variant-numeric: tabular-nums; }
+.transfer .failure-note { padding-inline-start: .85rem; border-inline-start: .25rem solid #a2633d; font-weight: 550; }
+.transfer pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; background: #fff; font: .9rem/1.5 var(--code); }
+.transfer .scale-heading p, .transfer .scale-note { overflow-wrap: anywhere; }
+.transfer .budget-frame h4 { margin: 1rem 0 .2rem; }
+.transfer .scale-transport a { margin-inline-start: auto; }
+@container (max-width: 22rem) {
+  .transfer .comparison { grid-template-columns: 1fr; }
+}
+.transfer .scale-fields { display: block; }
+.transfer .scale-fields div { display: grid; grid-template-columns: minmax(7rem, .45fr) minmax(0, 1fr); column-gap: .75rem; margin: .2rem 0; }
+.transfer .scale-fields dd { margin: 0; }
+@container (max-width: 22rem) {
+  .transfer .scale-fields div { grid-template-columns: minmax(0, 1fr); }
+}

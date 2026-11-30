@@ -1,0 +1,15 @@
+{
+  "format": "patchwork-governing-contract-study-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 4.84,
+  "artifact_sha256": {
+    "benchmarks/governing-baseline.json": "2d4aa0dd8dd49dd9ca7a10fedce54840c0567ac15a472ae0c247fbc39ea8211c",
+    "benchmarks/governing-v1.json": "b34316918442e097c621fed3df5331538ae90056da739eeacf860eb51bc5f07b",
+    "site/governing-data.js": "45c2c4f3b249de6a08ee8da22134050f9655ac0375121093a5ca054710b2bdce",
+    "benchmarks/governing-checkpoints/frozen.json": "99061f35171249e502b6845bd194bf0f86bce00ca47b52069b245fe1e22e6cf5",
+    "benchmarks/governing-checkpoints/fresh.json": "4631110061ab72b9b0eb777d037e5cef3b3b17ec18ad835922f4d24a2a9727ce"
+  }
+}

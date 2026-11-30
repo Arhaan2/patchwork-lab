@@ -1,0 +1,28 @@
+#scores table { margin-top: .6rem; }
+#scores .scale-panel p { margin: .65rem 0; }
+#net { font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 550; line-height: 1.3; }
+.paired-counts { margin: 1rem 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.paired-counts dt { font-size: .95rem; color: var(--secondary); }
+.paired-counts dd { font-variant-numeric: tabular-nums; font-size: clamp(1.4rem, 2vw, 1.85rem); }
+.partition { display: flex; height: .8rem; margin: .65rem 0; }
+.partition span { min-width: 0; background: #cad9d0; }
+.partition .retained { background: #36735e; }
+.branch-totals { display: grid; gap: .22rem; }
+.branch-totals div { display: flex; justify-content: space-between; gap: .4rem; }
+.branch-totals dd { font-variant-numeric: tabular-nums; font-weight: 550; }
+.branch-readout .choice-name { font-size: 1.16rem; font-weight: 600; line-height: 1.22; }
+.branch-readout { min-width: 0; }
+.branch-readout h4 { margin: 0; color: var(--secondary); font-size: 1rem; font-weight: 550; }
+.budget-frame .branch-readout .choice-name { margin: .25rem 0 .6rem; }
+.budget-frame .result-line { font-weight: 550; }
+.member-result { margin: .65rem 0; }
+.member-result dt { font-weight: 600; }
+.member-result dd, .branch-totals dd, .paired-counts dd { margin: 0; }
+.member-result dd { margin-bottom: .6rem; }
+.budget-frame details pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; background: white; font: .89rem/1.45 var(--code); }
+.scale-panel summary, .scale-select select, .scale-transport button { touch-action: manipulation; }
+@container (max-width: 20rem) {
+  .paired-counts { grid-template-columns: minmax(0,1fr); gap: .3rem; }
+  .paired-counts div { display:flex; align-items: baseline; justify-content: space-between; }
+  .scale-panel table { table-layout: fixed; overflow-wrap: anywhere; }
+}

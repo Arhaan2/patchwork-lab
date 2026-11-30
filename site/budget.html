@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf2ef">
+  <meta name="description" content="Compare two ways to find a failing export in ten checks. Replay the first group the locator rejects and the group it checks instead.">
+  <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/budget.html">
+  <title>Budget-aware fallback · Patchwork Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="trace.css">
+  <link rel="stylesheet" href="scale.css">
+  <link rel="stylesheet" href="budget.css">
+  <script src="budget-data.js" defer></script>
+  <script src="budget.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#study">Skip to study</a>
+  <header class="masthead">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#replay">Replay</a></nav>
+  </header>
+  <main class="trace-main">
+    <header class="trace-intro" id="study" tabindex="-1">
+      <h1>Budget-aware fallback</h1>
+      <p>A batch clue suggests where one of 1,000 exports failed. Before checking a group, the locator asks whether either answer would leave enough checks to identify the export.</p>
+      <a id="jump-to-replay" href="#replay" class="study-action">Replay the first rejected group</a>
+    </header>
+    <p class="notice" id="fallback">Enable JavaScript to explore the results and replay. <a data-record href="../benchmarks/budget-v1.json">Read the experiment record</a>.</p>
+    <div id="scores" class="budget-scores" hidden></div>
+    <section class="scale-replay" id="replay" tabindex="-1" aria-labelledby="replay-title">
+      <header class="scale-heading"><div><h2 id="replay-title">Group-check replay</h2><p class="scale-note" id="layout"></p></div><a id="permalink" href="#replay" hidden>Link to this event</a></header>
+      <div class="scale-panel scale-reader" id="reader" hidden>
+        <div class="scale-filters"><label class="scale-select scale-event">Event <select id="event"></select></label></div>
+        <div class="budget-frame" id="frame"></div>
+        <div class="scale-transport" aria-label="Replay controls"><button type="button" id="prev">Previous</button><span id="position" aria-live="polite"></span><button type="button" id="next">Next</button><a href="#replay" id="first">First rejected group</a></div>
+      </div>
+    </section>
+    <footer class="scale-footer"><a href="budget-scale.html#study">Compare 3,000 fresh layouts</a><a href="group-choice.html#study">Original group-choice pilot</a><a href="./">All Patchwork Lab studies</a><a data-record href="../benchmarks/budget-v1.json">Experiment record</a></footer>
+  </main>
+</body></html>

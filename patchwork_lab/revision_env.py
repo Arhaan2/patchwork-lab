@@ -237,6 +237,20 @@ class RevisionEnv:
         )
         return grade
 
+    def _submit(self, action, **parameters):
+        _fields(action, {"type", "component", "edit", "evidence", *parameters})
+        evidence = action["evidence"]
+        if not isinstance(evidence, list) or not all(
+            isinstance(key, str) and key in self._inspected for key in evidence
+        ):
+            raise ValueError("Cite only records inspected in this episode.")
+        return self._grade(
+            _string(action["component"], "component"),
+            _string(action["edit"], "edit"),
+            evidence,
+            **parameters,
+        )
+
     def step(self, action: JsonObject) -> Step:
         if self._layout is None or self._ended:
             raise RuntimeError("Call reset before taking another step.")
@@ -255,17 +269,7 @@ class RevisionEnv:
                 self._visible.update(link["component"] for link in data["links"])
                 event, reward = "inspection", -0.01
             elif terminated:
-                _fields(action, {"type", "component", "edit", "evidence"})
-                evidence = action["evidence"]
-                if not isinstance(evidence, list) or not all(
-                    isinstance(key, str) and key in self._inspected for key in evidence
-                ):
-                    raise ValueError("Cite only records inspected in this episode.")
-                data = self._grade(
-                    _string(action["component"], "component"),
-                    _string(action["edit"], "edit"),
-                    evidence,
-                )
+                data = self._submit(action)
                 self._success = data["passed"]
                 event, reward = "submission", 1.0 if self._success else -1.0
             else:

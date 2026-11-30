@@ -1,0 +1,15 @@
+.two-clue .budget-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.two-clue .assignment { gap: 1rem; margin-block: 1rem; }
+.two-clue .assignment > section { padding-block-start: .4rem; }
+.two-clue .assignment h4 { font-size: 1rem; color: var(--secondary); }
+.two-clue .assignment strong { font-size: clamp(1.4rem, 2.7vw, 2rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; }
+.two-clue .steps { gap: .18rem; max-width: 16rem; margin: .6rem 0; }
+.two-clue .steps i { background: #376b58; }
+.two-clue .steps i.spare { background: transparent; outline: 1px dashed #789686; outline-offset: -1px; }
+.two-clue .evidence { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .4rem 1rem; }
+.two-clue .evidence dt { font-weight: 600; }
+.two-clue .evidence dd { margin: .2rem 0 .5rem; }
+.two-clue .reason { font-weight: 550; }
+@container (max-width: 30rem) {
+  .two-clue .assignment, .two-clue .budget-options, .two-clue .evidence { grid-template-columns: minmax(0, 1fr); }
+}

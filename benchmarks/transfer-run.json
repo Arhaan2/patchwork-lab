@@ -1,0 +1,12 @@
+{
+  "format": "patchwork-telemetry-transfer-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 1.371,
+  "artifact_sha256": {
+    "benchmarks/transfer-v1.json": "331181e333230eab3dbfce7a12fc0f2bc3362d151d0dd129ea3f20118df263bd",
+    "site/transfer-data.js": "54c0808a66f5948d3ac9305a31ca70528ccadedba54280cb917f971d8d08d46c"
+  }
+}

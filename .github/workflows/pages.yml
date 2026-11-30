@@ -44,6 +44,15 @@ jobs:
           python -m patchwork_lab.scale_study --check
           python -m patchwork_lab.localization_study --check
           python -m patchwork_lab.group_choice_study --check
+          python -m patchwork_lab.budget_study --check
+          python -m patchwork_lab.budget_scale_study --check
+          python -m patchwork_lab.membership_study --check
+          python -m patchwork_lab.membership_scale_study --check
+          python -m patchwork_lab.two_clue_study --check
+          python -m patchwork_lab.transfer_study --check
+          python -m patchwork_lab.edit_study --check
+          python -m patchwork_lab.factor_study --check
+          python -m patchwork_lab.governing_study --check
           node --check site/viewer.js
           node --check site/scope.js
           node --check site/trace-ui.js

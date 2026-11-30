@@ -1,0 +1,29 @@
+.governing .pair-figures, .governing .schema-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 2vw, 1.6rem);
+  margin: 1rem 0;
+}
+.governing .pair-figures section { padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); }
+.governing .pair-figures h3 { margin: 0; font-size: 1rem; }
+.governing .pair-figures strong { display: block; margin-block: .15rem; color: var(--accent); font-size: clamp(1.75rem, 4vw, 2.6rem); line-height: 1.15; }
+.governing .pair-figures p { margin: .2rem 0; }
+.governing .schema-pair > section { min-width: 0; padding: .85rem 1rem; border-top: .2rem solid #36735e; background: #e6eee8; overflow-wrap: anywhere; }
+.governing .schema-pair > section:nth-child(2) { border-color: #536b82; background: #e8edf1; }
+.governing .schema-pair h4 { margin: 0; }
+.governing .schema-pair h5 { margin: .8rem 0 .15rem; font: inherit; font-weight: 650; }
+.governing .schema-pair .schema-path { padding: 0; margin: .8rem 0; list-style: none; }
+.governing .schema-path li { border-inline-start: 2px solid #9bac9f; padding: 0 0 .65rem .7rem; }
+.governing .schema-path li:last-child { padding-bottom: .1rem; }
+.governing .schema-path small, .governing .schema-path code { display: block; }
+.governing .schema-path small { color: var(--secondary); }
+.governing .schema-path code { font-family: var(--code); font-size: .92rem; }
+.governing .witness { padding-top: .5rem; border-top: 1px solid #bdcbc1; font-size: 1.15rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+.governing .study-table { margin: .8rem 0; }
+.governing .study-table :is(td, th) { white-space: normal; }
+.governing .study-table td { text-align: end; }
+.governing #frame p { max-width: 80ch; }
+.governing pre { max-height: 22rem; }
+@container (max-width: 36rem) {
+  .governing .pair-figures, .governing .schema-pair { grid-template-columns: minmax(0, 1fr); }
+}

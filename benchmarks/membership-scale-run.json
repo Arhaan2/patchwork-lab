@@ -1,0 +1,13 @@
+{
+  "format": "patchwork-membership-scale-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "workers": 6,
+  "elapsed_seconds": 31.397,
+  "artifact_sha256": {
+    "benchmarks/membership-scale-v1.json": "f52b510296823e8afdd57d10d8e02838fcd5cc7b2c581f2601ed64f62edae157",
+    "site/membership-scale-data.js": "7b3b2081f0db812ae0b6bde8bfa17f556ecb9368d8ce99d3ec64a8f658252dca"
+  }
+}

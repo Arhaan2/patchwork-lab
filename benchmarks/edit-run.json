@@ -1,0 +1,14 @@
+{
+  "format": "patchwork-telemetry-edit-study-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 3.888,
+  "artifact_sha256": {
+    "benchmarks/edit-v1.json": "a21fc304380d6e2e28c7231808574a75b7fe8c26f00724e420e8b22ef172bebe",
+    "site/edit-data.js": "53ed79b610129336637f86cba4f587810af814e168d42f369cf84f643b3875b9",
+    "benchmarks/edit-checkpoints/frozen.json": "adbf8c117de6634da28688cce16e7cd1828169eb75b8ea3f674f9012ea0f0ff9",
+    "benchmarks/edit-checkpoints/fresh.json": "862b7662f5ad7b521b70e1799eb3596f6426f6741d71d95277cf55c1e07d0d14"
+  }
+}

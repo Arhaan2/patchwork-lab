@@ -57,9 +57,12 @@ class Investigator(profile.Investigator):
         else:
             different = consumer["expected"] != report["expected"]
             owner = self.choose("owner:" + ("different" if different else "same"), int(different))
+        return paired.SCOPES[owner], self.select_edit()
+
+    def select_edit(self):
         operation = self.source["operation"]
         edit = self.choose("edit:" + operation, int(operation == "max"))
-        return paired.SCOPES[owner], paired.EDITS[edit]
+        return paired.EDITS[edit]
 
     def diagnostics(self, grade):
         return {

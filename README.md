@@ -1,6 +1,6 @@
 # Patchwork Lab
 
-[Compare clue-guided checks with halving](https://arhaan2.github.io/patchwork-lab/group-choice.html#study) · [Replay the first different check](https://arhaan2.github.io/patchwork-lab/group-choice.html#replay) · [Original localization pilot](https://arhaan2.github.io/patchwork-lab/localization.html#study) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
+[Which contract applies?](site/governing.html#study) · [Paired episode replay](site/governing.html#replay) · [Direction or scale?](site/factor.html#study) · [Learning the telemetry edit](site/edit.html#study) · [Frozen transfer to telemetry](site/transfer.html#study) · [Two-clue pilot](site/two-clue.html#study) · [Three frozen locators on 3,000 layouts](site/membership-scale.html#study) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
 
 Patchwork Lab is an offline environment for training and evaluating defensive code-repair agents. Each episode opens with a failed policy check, its input, the observed output, and the expected output. The agent inspects a generated software ownership tree, finds the Python policy function that governs the affected component, and submits corrected source with the records that justify the edit.
 
@@ -24,6 +24,183 @@ In a local checkout, open `site/index.html` in a browser to inspect the recordin
 
 ```sh
 patchwork-lab demo --seed 17 --format replay-js > site/replay.js
+```
+
+## Trace the governing unit contract
+
+Each pair has the same exports, incident, installed converter, default descriptor and two available contracts. Only the consumer’s active schema changes. One contract defines a block as 1,000 bytes and the other as 1,024. Both fit the reported reading. At 1,023 bytes they require different outputs, one block and zero blocks.
+
+After the one-clue locator selects an export, a repair agent follows eight records to its consumer. The consumer supplies an active schema and two schema-to-contract references. The ninth inspection opens one contract. The tenth action submits the patch with its citation. The grader runs the proposed converter on the export and two consumers, checks the cited record against the agent’s inspection history, and reports behavior separately from citation.
+
+The study records both existing agents on 64 held-out pairs before fitting either agent. Each explores the matching and alternative schema references on 128 separate training pairs. Only the rewards for this choice update the policy. Evaluation uses the same environment with frozen checkpoints. The locator, scope selection and numeric-edit policies carry over from the preceding study.
+
+| Result for each agent on the 64 fresh pairs | Before training | After training |
+| --- | ---: | ---: |
+| Members citing the governing contract | 0 / 128 | 128 / 128 |
+| Members passing every behavioral check | 64 / 128 | 128 / 128 |
+| Pairs with both repairs verified | 0 / 64 | 64 / 64 |
+| Healthy consumer regressions | 0 | 0 |
+
+Each updated agent passed 4,608 behavioral checks. All 768 member transcripts across both agents and the three earlier suites matched their archived records. The locator found the export on all 64 layouts in 629 group checks, and all 64,000 possible targets fit the ten-check budget.
+
+On layout 26000, both systems reported that 2,552 bytes should yield two blocks. The baseline used the descriptor’s default divisor of 1,024 in both local overrides. Its uncited patch happened to behave correctly for A. On B it returned zero blocks at 1,023 bytes, where B’s contract required one. The fitted agent followed and cited each schema’s contract and used 1,024 for A and 1,000 for B.
+
+```sh
+python -m patchwork_lab.governing_study --check
+patchwork-lab governing agent --seed 26000 --member a
+```
+
+[Study](site/governing.html#study) · [Paired contract split](site/governing.html#replay/split) · [First failed repair](site/governing.html#replay/failure) · [Per-layout results](benchmarks/governing-v1.json) · [Recorded run](benchmarks/governing-run.json)
+
+## Decide whether to change the direction or the scale
+
+A telemetry converter can apply the wrong operator or use the wrong numeric factor. A factor edit must supply a positive integer. Each layout has a shared-fix member and a local-override member. The native grader runs the edited converter on the export, an inheriting consumer and a consumer with its own override.
+
+Both released direction-trained agents ran on the 64 fresh mixed pairs (seeds 24000–24063) before training. Each subsequently trained only its edit selection on 128 separate telemetry pairs (23000–23127), using the original one-clue locator and investigation policy. One member of each training pair had a visible contract and the other had a masked contract. The learner tried the existing direction edit and numeric candidates from the installed code, descriptor and reported input/output. It received the terminal behavioral reward for each submission. Evaluation used the same updated checkpoint for visible and masked runs.
+
+| Held-out pairs repaired by each agent | Direction-trained baseline | Updated, contract visible | Updated, contract masked |
+| --- | ---: | ---: | ---: |
+| Wrong direction | 32 / 32 | 32 / 32 | 32 / 32 |
+| Wrong numeric factor | 0 / 32 | 32 / 32 | 16 / 32 |
+| All mixed pairs | 32 / 64 | 64 / 64 | 48 / 64 |
+
+All three arms recorded zero regressions in previously healthy consumers. The updated agents each passed the earlier 64 telemetry and 64 retention pairs. Every member transcript and grade on those suites matched the earlier direction-trained checkpoint. The public reference repaired every mixed pair and passed all 3,072 behavioral checks.
+
+The first baseline failure occurred on layout 24000. The converter multiplied 2,236 meters by 60. The contract required multiplication by 100. The baseline flipped the direction, while the visible updated agent installed 100 in a local override. On layout 24001, dividing the reported 2,234 by either 1,000 or 1,024 gave 2 whole units. The masked agent chose 745, another divisor consistent with that reading. On the additional input 1,023 it returned 1 where the contract required 0. The visible agent used the specified 1,024. This comparison measures these learned choices on the generated cases.
+
+Run `python -m patchwork_lab.factor_study --check` from the repository directory to reproduce the training, scores and replays. Interact with the simulator using `patchwork-lab factor agent --seed 24001 --member a`, with optional `--mask-contract`. [Study](site/factor.html#study) · [First failure](site/factor.html#replay/failure) · [First masked failure](site/factor.html#replay/masked) · [Per-layout results](benchmarks/factor-v1.json) · [Run metadata](benchmarks/factor-run.json)
+
+## Learn the telemetry edit and retest retention
+
+The level-eight and scale-trained repair agents each learn how to edit a telemetry converter from native behavioral grades on 128 training pairs (seeds 20000–20127). The fitted parameters cover two source operations, `multiply` and `divide`. Each agent keeps its released checkpoint for investigation, patch scope and retention edits, and uses the same frozen one-clue locator.
+
+The comparison gives each original agent and its updated copy the same 64 fresh telemetry pairs (21000–21063) and 64 fresh retention pairs (22000–22063). Each pair has two consumer contracts. The evaluation records the actual patch, checks for regressions in healthy consumers and compares the retention decisions and grades member by member.
+
+| Pairs fully repaired | Level-eight baseline | Level-eight updated | Scale-trained baseline | Scale-trained updated |
+| --- | ---: | ---: | ---: | ---: |
+| Telemetry | 0 / 64 | 64 / 64 | 0 / 64 | 64 / 64 |
+| Retention | 64 / 64 | 64 / 64 | 64 / 64 | 64 / 64 |
+
+Each updated agent passed 3,072 telemetry and 3,436 retention behavioral checks. All four arms recorded zero regressions in previously healthy consumers. For each agent, all 128 retention transcripts and grades matched its frozen baseline exactly. The locator used 627 group checks on telemetry and 630 on retention.
+
+The first failure belonged to the frozen level-eight baseline on telemetry layout 21000, member A. The faulty export divided 2,012 kilograms by 1,000 and reported 2 grams. Both agents in the replay chose the local override. The baseline stopped without an edit. Its updated counterpart multiplied by 1,000, produced 2,012,000 grams and passed all 24 checks. Both updated agents passed every held-out case.
+
+Run `python -m patchwork_lab.edit_study --check` from the repository directory to reproduce training, evaluation and the replay. The saved edit tables include the training rewards and the fingerprint of the base checkpoint they extend. [Study](site/edit.html#study) · [First-failure replay](site/edit.html#replay) · [Per-layout results](benchmarks/edit-v1.json) · [Level-eight edit table](benchmarks/edit-checkpoints/frozen.json) · [Scale-trained edit table](benchmarks/edit-checkpoints/fresh.json) · [Run metadata](benchmarks/edit-run.json)
+
+## Transfer from retention policies to telemetry conversions
+
+The second codebase converts telemetry readings between units. An export applies its scale factor in the wrong direction. The pilot tests whether the released level-eight and scale-trained repair agents can trace the failed conversion, choose a shared fix or a local override, and correct it before learning from telemetry examples.
+
+The [conversion functions](patchwork_lab/telemetry_stream/converters.py) implement the arithmetic. The [exporter](patchwork_lab/telemetry_stream/exporter.py) applies shared conversions and channel overrides. A failing reading can be traced from the capture through the device, channel, descriptor, pipeline and binding to the conversion source and its inheriting consumer.
+
+Both agents use the same frozen one-clue locator and the same 64 fresh layout pairs (seeds 19000–19063). The locator gets ten group checks among 1,000 exports. The repair agents receive the selected export and investigate members A and B separately. A reference repair through the public interface provides a solvability check for each member.
+
+| Result on the held-out telemetry cases | Level-eight agent | Scale-trained agent | Unit-aware reference |
+| --- | ---: | ---: | ---: |
+| Complete eight-record investigations | 128 / 128 | 128 / 128 | 128 / 128 |
+| Correct shared or local decisions | 128 / 128 | 128 / 128 | 128 / 128 |
+| Submitted repairs | 0 | 0 | 128 |
+| Pairs fully repaired | 0 / 64 | 0 / 64 | 64 / 64 |
+
+The one-clue locator found all 64 failing exports in 628 group checks. Every possible target met the ten-check bound. The frozen agents' edit tables cover the retention operators `min` and `max`. On telemetry's multiply and divide operators, both stopped before submitting a patch. The reference passed all 3,072 behavioral checks with zero consumer regressions.
+
+The first failure was layout 19000, member A, with the level-eight agent. After nine group checks, the agent traced an export that reported 50,100 meters for a 501-centimeter reading. The contract calls for 5 whole meters. The agent chose the local override and reached the multiply instruction. Its checkpoint had no edit for that instruction. The replay includes the unchanged-code grade and the reference's local division by 100.
+
+Reproduce the pilot from the repository directory with `python -m patchwork_lab.transfer_study --check`. To interact with the first held-out layout over JSON Lines, run `patchwork-lab telemetry agent --seed 19000 --member a`. [Study and replay](site/transfer.html#replay) · [Per-layout results](benchmarks/transfer-v1.json) · [Run metadata](benchmarks/transfer-run.json)
+
+## Allocate the 24 shorter paths using a second clue
+
+The pilot gives the locator a second, fallible report about the same batch. A revision clue can be accompanied by a schedule report, and a schedule clue by a revision report. The locator learns how often that second report appears from 512 separate calibration layouts (seeds 17000–17511). On each calibration layout it discovers the failed export through ordinary group checks. When the second report is absent, the two-clue locator uses the frozen one-clue ordering.
+
+The comparison uses 64 fresh paired layouts (seeds 18000–18063). Both locators see the same manifest, cohorts, primary clue and fault. Only the two-clue locator sees the additional report. Each layout contributes one paired check count. After locating the export, the frozen level-eight and scale-trained repair agents each investigate and repair members A and B. The evaluator also follows both answers to every group check to verify the ten-check budget for every possible target.
+
+| Measured on the 64 held-out pairs | Frozen one-clue locator | Two-clue locator |
+| --- | ---: | ---: |
+| Total group checks | 632 | 633 |
+| Failing exports found in nine checks | 8 | 7 |
+| Pairs repaired by each frozen repair agent | 64 / 64 | 64 / 64 |
+| Maximum checks over 64,000 possible targets | 10 | 10 |
+
+The second report appeared on eight layouts. It moved the failing export from ten checks to nine once and from nine to ten twice. The other 61 targets kept their depth. Across all 64 pairs, the mean saving was −0.016 checks per layout (paired 95% bootstrap interval −0.078 to +0.031). All 512 member repairs passed with zero consumer regressions.
+
+The first move was a demotion on layout 18008. The failing export `export-8237acf2` was in the revision group and outside the newly flagged schedule group. Exports in both groups moved ahead of it, using up the 24 nine-check paths. Both agents still corrected the threshold for each member, with a local override for A and a shared fix for B.
+
+Reproduce the pilot from the project directory with `python -m patchwork_lab.two_clue_study --check`. [Study](site/two-clue.html#study) · [Replay](site/two-clue.html#replay) · [Per-layout results](benchmarks/two-clue-v1.json) · [Run metadata](benchmarks/two-clue-run.json)
+
+## Three frozen locators on 3,000 fresh layouts
+
+Seeds 14000–16999 are disjoint from the 64-layout clue-guided halving pilot and the earlier 3,000-layout fallback comparison. Each locator sees the same batch clues, has ten group checks and selects one export. Both frozen repair agents then attempt both members of the layout pair. Each layout contributes one observation to the paired cost comparison.
+
+For each locator, the search verifier follows both possible answers to each check until it reaches an individual export. With 1,000 possible targets per layout, this covers nine million locator, layout and export combinations. The actual repairs are graded separately. The predeclared criterion for repeatable savings requires a positive lower bound on the paired 95% interval for mean checks saved by clue-guided halving against fallback, the ten-check bound for every export, and complete repairs with zero consumer regressions.
+
+| Locator | Total group checks | Net checks saved vs fallback | Pairs repaired by each frozen agent | Worst case over 3,000,000 possible targets |
+| --- | ---: | ---: | ---: | ---: |
+| Clue-guided halving | 29,615 | +255 | 3,000 / 3,000 | 10 checks |
+| Budget-aware fallback | 29,870 | 0 | 3,000 / 3,000 | 10 checks |
+| Ordinary halving | 29,928 | −58 | 3,000 / 3,000 | 10 checks |
+
+Clue-guided halving met the repeatability criterion. It saved one check on 346 layouts, tied the fallback on 2,563 and spent one extra on 91. Its mean saving was 0.085 checks per layout (paired 95% bootstrap interval 0.0717–0.0980). Ordinary halving tied the fallback on 2,942 layouts and needed one extra check on 58. For each locator, each frozen agent verified all 6,000 member repairs and passed 158,116 behavioral checks with zero consumer regressions.
+
+The first count difference was layout 14000. The schedule clue correctly identified a cohort of 144 containing the failing export, `export-4df938b5`. Only 24 cohort members could receive nine-check paths. The guided assignment moved the target from a nine-check path to a ten-check path. Fallback and ordinary halving each found it in nine. Both agents then corrected the bound in the shared rule for member A and in a local override for member B.
+
+The replay prioritizes the earliest failure anywhere in the run. If every layout passes, it shows the first layout in ascending seed order where any two locators use different numbers of checks. Open the study locally, or reproduce the recorded results with `python -m patchwork_lab.membership_scale_study --check` in a standalone checkout. [Study](site/membership-scale.html#study) · [Replay](site/membership-scale.html#replay) · [Per-layout results](benchmarks/membership-scale-v1.json) · [Run metadata](benchmarks/membership-scale-run.json)
+
+## Choose which exports to put in each half
+
+Exact halving gives 24 of 1,000 exports a nine-check path. The other 976 require ten. Clue-guided halving keeps the same split sizes. At the start of a batch, it assigns exports with the highest frozen clue weights to the shortest paths, breaking weight ties by manifest order. Without a clue it uses the original order. Each check submits the IDs in the chosen half and receives one batch result.
+
+The pilot compares clue-guided halving, the budget-aware fallback and ordinary halving on the same 64 new layouts (seeds 13000–13063). Both frozen repair agents attempt both members after the locator selects an export. The search verifier also considers each of the 1,000 exports as the possible failure, keeping the clue and group memberships fixed. Each branch must end at the correct singleton within ten checks. These counterfactual searches measure the bound. Repairs are graded on the actual failing export.
+
+| Locator | Group checks | Pairs repaired by each frozen agent | Worst case over 64,000 possible targets |
+| --- | ---: | ---: | ---: |
+| Clue-guided halving | 631 | 64 / 64 | 10 checks |
+| Budget-aware fallback | 636 | 64 / 64 | 10 checks |
+| Ordinary halving | 638 | 64 / 64 | 10 checks |
+
+Clue-guided halving saved one check against the fallback on eight layouts, tied on 53 and spent one more on three. That is five checks saved in total. The paired 95% bootstrap interval for mean savings was −0.016 to 0.172 checks per layout. The three locators made identical checks on all 24 layouts without a clue. Every agent verified both repairs on every layout with zero consumer regressions.
+
+The first win was layout 13000. A revision clue named a group of 64 exports. Clue-guided halving gave all 24 short paths to exports in that group. The failing export, `export-492ad003`, moved from a ten-check path to a nine-check path. The fallback and ordinary halving each took ten. Both repair agents corrected the bound in the shared rule for member A and in a local override for member B.
+
+Run `python -m patchwork_lab.membership_study --check` from a standalone checkout to reproduce the pilot. In the `patchwork-lab group-choice agent` session, send a `check_group` action with `group` set to `assigned_half`. Its `exports` array must contain distinct IDs for exactly half the current candidates, rounded down. [Study](site/membership.html#study) · [Replay](site/membership.html#replay) · [Per-layout results](benchmarks/membership-v1.json) · [Run metadata](benchmarks/membership-run.json)
+
+## Fallback versus halving on 3,000 fresh layouts
+
+Seeds 10000–12999 are disjoint from both 64-pair pilots, locator fitting and repair-agent training. Each layout has 1,000 exports and one failing retention check. Both locators see the same clues and can spend ten group checks before selecting one export. Each selected export goes to both frozen repair agents. Each agent must verify repairs to both members of the layout pair for it to count as repaired.
+
+Paired savings are the halving count minus the fallback count on the same layout. Each layout contributes once, even though both agents repair two members each. The 95% interval measures uncertainty in mean checks saved per layout by resampling whole layout pairs. The replay gives precedence to the earliest failed layout in either search or repair. When every pair passes, it shows the first layout where checking a clue group safely identifies the export in fewer checks than halving.
+
+| Result | Budget-aware fallback | Halving |
+| --- | ---: | ---: |
+| Group checks across 3,000 layouts | 29,863 | 29,920 |
+| Exports isolated within ten checks | 3,000 / 3,000 | 3,000 / 3,000 |
+| Pairs repaired by frozen level-eight agent | 3,000 / 3,000 | 3,000 / 3,000 |
+| Pairs repaired by frozen scale-trained agent | 3,000 / 3,000 | 3,000 / 3,000 |
+
+The fallback saved one check on 60 layouts, tied on 2,937 and spent one more on three. The net saving was 57 checks (0.19%), or 0.019 per layout (paired bootstrap 95% interval 0.0140–0.0243). Each agent passed 157,306 behavioral checks under each locator with zero consumer regressions.
+
+On layout 10054 the locators had the same three candidates after eight checks. The fallback checked the one on the changed schedule and found the failing export, `export-dcb53183`. A healthy result would have left two candidates and one check to distinguish them. Halving checked the first candidate in manifest order, which was healthy, then spent its tenth check finding the same export. Both repair agents corrected the bound in the shared rule for member A and in a local override for member B.
+
+Run `python -m patchwork_lab.budget_scale_study --check` from a standalone checkout to reproduce the recorded comparison. [Study](site/budget-scale.html#study) · [Replay](site/budget-scale.html#replay) · [Per-layout results](benchmarks/budget-scale-v1.json) · [Run metadata](benchmarks/budget-scale-run.json)
+
+## Keep both group-check outcomes within budget
+
+The budget-aware locator uses the group-choice pilot's frozen clue weights. Before spending a check, it counts how many exports would remain under each answer. With nine checks remaining after the opening check, either answer may leave at most 512 candidates. The locator takes the best eligible group under the original scoring rule, with halving always available. The same test runs again after each observed result.
+
+The experiment first reruns the original 64 paired layouts (seeds 8000–8063), then compares the frozen rule with halving on 64 fresh pairs (9000–9063). Both locators receive the same clues, legal groups and ten-check budget for 1,000 exports. After selection, the frozen level-eight and scale-trained agents each attempt both members of the pair. A pair counts as repaired only if the agent verifies both repairs.
+
+| Paired layouts | Budget-aware checks | Halving checks | Pairs repaired by each agent with either locator |
+| --- | ---: | ---: | ---: |
+| Original 64 | 638 | 639 | 64 / 64 |
+| Fresh 64 | 633 | 635 | 64 / 64 |
+
+The earlier clue-guided policy missed four exports on the original layouts. The fallback recovered all four. On the fresh layouts it saved one check on each of two layouts and tied halving on the other 62. Each frozen agent verified all 128 member repairs per split with zero consumer regressions under either locator.
+
+On layout 8000 the locator first proposed checking the 96 exports on the recent revision. A healthy result would have left 904 candidates with nine checks left. It rejected the proposal, tested the first 500 exports, observed the failure and kept those 500. The proposal consumed no checks. [Replay the first rejection](site/budget.html#replay) · [Per-layout outcomes](benchmarks/budget-v1.json) · [Execution metadata](benchmarks/budget-run.json)
+
+Open `site/budget.html` locally to explore the scorecard and replay. From the repository root, this command regenerates both and checks their bytes against the recorded run.
+
+```sh
+python -m patchwork_lab.budget_study --check
 ```
 
 ## Choose a group using batch clues

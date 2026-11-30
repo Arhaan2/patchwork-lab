@@ -1,0 +1,12 @@
+{
+  "format": "patchwork-membership-study-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 7.601,
+  "artifact_sha256": {
+    "benchmarks/membership-v1.json": "15eafaf92dde4eaf1758ba28cf6147603e60fbaa04612464bada3c62b6dfdd83",
+    "site/membership-data.js": "1c9688dd4a78bb1c9223f2ad66b690a071c8785b982c7c2c86518a7313417a86"
+  }
+}

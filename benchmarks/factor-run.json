@@ -1,0 +1,14 @@
+{
+  "format": "patchwork-contract-factor-study-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 6.128,
+  "artifact_sha256": {
+    "benchmarks/factor-v1.json": "aab45390a6fd46bc4400a1912b810a6eae4c19a6d480d4dcd2633fadfed26bc4",
+    "site/factor-data.js": "cd5d2c15127f9ccfc16312edc3a1bb446c20e4e28d07eca38a5d1c8c1bd48a2e",
+    "benchmarks/factor-checkpoints/frozen.json": "96b4417bc55a158a9c86f032682d1e00cff9cef1e8d3a31a15032c779369e283",
+    "benchmarks/factor-checkpoints/fresh.json": "eb583256056d9e59e7a5a00d1664a134a1c21af2525351fb9934b64a6ef9b2f4"
+  }
+}

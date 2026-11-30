@@ -1,0 +1,23 @@
+.edit .domain-grid, .edit .decision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+}
+.edit .domain-grid > section { min-width: 0; }
+.edit .domain-grid caption { text-align: start; color: var(--secondary); font-size: .9rem; }
+.edit .domain-grid tbody + tbody th, .edit .domain-grid tbody + tbody td { border-top: 1px solid #cad9d0; }
+.edit .domain-grid .study-table td { white-space: normal; }
+.edit .domain-grid .domain-summary { font-size: .96rem; }
+.edit .decision-grid > section { min-width: 0; padding: .8rem 1rem; background: #e4ede7; border-top: .2rem solid #36735e; }
+.edit .decision-grid > section.failed { background: #f1e9df; border-color: #a2633d; }
+.edit .decision-grid h4 { margin: 0; color: var(--secondary); }
+.edit .decision-grid .verdict { margin: .35rem 0; font-size: 1.4rem; font-weight: 570; }
+.edit .decision-grid p { overflow-wrap: anywhere; }
+.edit #scores details { margin-top: .75rem; }
+.edit #frame pre { max-height: 24rem; }
+@container (max-width: 38rem) {
+  .edit .domain-grid, .edit .decision-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 48rem) {
+  .edit .domain-grid { grid-template-columns: minmax(0, 1fr); }
+}

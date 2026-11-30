@@ -1,0 +1,12 @@
+{
+  "format": "patchwork-two-clue-study-v1",
+  "python": "3.12.15",
+  "os": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 7.113,
+  "artifact_sha256": {
+    "benchmarks/two-clue-v1.json": "917ad1431d9c08e77c846927bbc6b6f6e3a338895ecc8bd8d6b11b2b4d6b0a27",
+    "site/two-clue-data.js": "29f975421e264ede0f2cab73b4df3491867f71978bf3cca1ff12b29c3f5c2671"
+  }
+}

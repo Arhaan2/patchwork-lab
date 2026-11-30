@@ -20,6 +20,8 @@ from .consumer_env import ConsumerEnv
 from .corpus import SPLITS, benchmark, json_line, specifications
 from .environment import RepairEnv
 from .experiment import ExperimentConfig, evaluate, fit, load_checkpoint, save_json, unpack
+from .factor_env import FactorEnv
+from .governing_env import GoverningEnv
 from .group_choice_env import GroupChoiceEnv
 from .learning import ACTION_LABELS, run_policy
 from .localization_env import LocalizationEnv
@@ -30,8 +32,10 @@ from .revision_env import MEMBERS as REVISION_MEMBERS
 from .revision_env import RevisionEnv
 from .scale_env import ScaleEnv
 from .scope_env import ScopeEnv
+from .telemetry_env import TelemetryEnv
 from .trace_env import MEMBERS as TRACE_MEMBERS
 from .trace_env import TraceEnv
+from .two_clue_policy import TwoClueEnv
 
 
 def replay(trace: dict) -> dict:
@@ -192,12 +196,53 @@ def cli(argv: list[str] | None = None) -> int:
             consumer_learning,
             consumer_learning.MEMBERS,
         ),
+        (
+            "two-clue",
+            "use two batch reports to locate a simulated export and repair its retention policy",
+            TwoClueEnv,
+            consumer_learning,
+            consumer_learning.MEMBERS,
+        ),
+        (
+            "telemetry",
+            "locate a faulty telemetry export and repair its unit conversion",
+            TelemetryEnv,
+            consumer_learning,
+            consumer_learning.MEMBERS,
+        ),
+        (
+            "factor",
+            "diagnose a telemetry conversion and repair its direction or numeric scale",
+            FactorEnv,
+            consumer_learning,
+            consumer_learning.MEMBERS,
+        ),
+        (
+            "governing",
+            "trace the active consumer schema and cite the unit contract for a factor repair",
+            GoverningEnv,
+            consumer_learning,
+            consumer_learning.MEMBERS,
+        ),
     )
     for name, description, environment, learning, members in studies:
         study = sub.add_parser(name, help=description)
         study.set_defaults(environment=environment, learning=learning)
         commands = study.add_subparsers(dest="study_command", required=True)
         interact = commands.add_parser("agent", help="open one case over JSON Lines")
+        if name in ("group-choice", "two-clue", "telemetry", "factor", "governing"):
+            interact.epilog = (
+                'To choose half membership, send {"type":"check_group","group":"assigned_half",'
+                '"exports":[...]} with half the current candidates, rounded down, in any order.'
+            )
+        if name == "two-clue":
+            interact.add_argument(
+                "--mask-secondary", action="store_true", help="show only the original batch clue"
+            )
+        if name == "factor":
+            interact.add_argument(
+                "--mask-contract", action="store_true", help="hide the unit contract during repair"
+            )
         interact.add_argument("--seed", type=int, default=17, help="ownership layout seed")
         interact.add_argument(
             "--member",
@@ -205,7 +250,15 @@ def cli(argv: list[str] | None = None) -> int:
             required=True,
             help="select the simulated case (the report alone is sent to the agent)",
         )
-        if name in ("scale", "localization", "group-choice"):
+        if name in (
+            "scale",
+            "localization",
+            "group-choice",
+            "two-clue",
+            "telemetry",
+            "factor",
+            "governing",
+        ):
             # These studies run matched-checkpoint experiments through their study modules.
             continue
         fit_cmd = commands.add_parser(
@@ -287,8 +340,15 @@ def cli(argv: list[str] | None = None) -> int:
     try:
         if hasattr(args, "study_command"):
             if args.study_command == "agent":
+                options = {
+                    key: getattr(args, key)
+                    for key in ("mask_secondary", "mask_contract")
+                    if hasattr(args, key)
+                }
                 return session(
-                    args.environment(budget=args.learning.BUDGET), args.seed, member=args.member
+                    args.environment(budget=args.learning.BUDGET, **options),
+                    args.seed,
+                    member=args.member,
                 )
             if args.study_command == "train":
                 prefix = {"episodes": args.episodes} if hasattr(args, "episodes") else {}
