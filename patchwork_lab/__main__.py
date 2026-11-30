@@ -15,6 +15,7 @@ from . import (
     revision_learning,
     scope_learning,
     trace_learning,
+    unnamed_grant_study,
 )
 from .baseline import run_baseline
 from .consumer_env import ConsumerEnv
@@ -135,6 +136,9 @@ def cli(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     grant_source_study.add_commands(
         sub.add_parser("grant-source", help="investigate a partner export in a Python repository")
+    )
+    unnamed_grant_study.add_commands(
+        sub.add_parser("unnamed-grant", help="find the affected export and repair its source")
     )
     studies = (
         (
@@ -344,6 +348,8 @@ def cli(argv: list[str] | None = None) -> int:
     try:
         if args.command == "grant-source":
             return grant_source_study.execute(args)
+        if args.command == "unnamed-grant":
+            return unnamed_grant_study.execute(args)
         if hasattr(args, "study_command"):
             if args.study_command == "agent":
                 options = {

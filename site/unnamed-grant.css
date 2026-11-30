@@ -1,0 +1,5 @@
+#frame .group-count { font-size: clamp(1.7rem, 4.5vw, 3rem); line-height: 1.15; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.group-split { display: flex; gap: .25rem; max-width: 40rem; margin: 1rem 0 .5rem; }
+.group-split span { height: .9rem; background: #ced9d1; }
+.group-split .kept { background: var(--accent); }
+#frame .range { margin-top: 1rem; }

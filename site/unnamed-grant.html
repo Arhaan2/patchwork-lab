@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf2ef">
+  <meta name="description" content="Can a repair agent find an unnamed export among 1,000 endpoints and restore approved partner records? Compare the group checks and source repairs.">
+  <title>Find the missing export · Patchwork Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="grant-source.css">
+  <link rel="stylesheet" href="unnamed-grant.css">
+  <script src="unnamed-grant-data.js" defer></script>
+  <script src="unnamed-grant.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#replay">Skip to episode replay</a>
+  <header class="masthead">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#scores">Results</a><a href="#replay">Replay</a></nav>
+  </header>
+  <main>
+    <header class="grant-intro" id="study" tabindex="-1">
+      <h1>Find the missing export</h1>
+      <p>A nightly audit reports missing partner records. Can an agent find the failing export among 1,000 endpoints, trace the missing records to the loader or exporter, and patch the code?</p>
+      <a class="study-action" href="#replay">Replay the investigation</a>
+    </header>
+    <p class="notice" id="fallback">The episode reader requires JavaScript. <a href="unnamed-grant-data.js">Read the recorded data</a>.</p>
+    <section id="scores" tabindex="-1" aria-labelledby="score-heading">
+      <h2 id="score-heading">Does naming the endpoint matter?</h2>
+      <p id="cohort">Each agent receives the same pairs in both conditions. Each pair places the fault in the loader in one repository and the exporter in the other.</p>
+      <div class="columns" id="score-tables"></div>
+      <details class="method"><summary>How the two runs work</summary>
+        <p>In the unnamed run a fixed search procedure checks half the remaining endpoints at a time. Each group check runs those exports and returns one result about the group. The named control opens with the affected endpoint. Both runs use the same frozen source-repair policy, receive no file hint, and have a separate repair budget of 24 actions.</p>
+        <p>The grader checks the target export against its contract and runs the other 999 endpoints to catch regressions. A pair passes when both repositories are repaired.</p>
+      </details>
+    </section>
+    <section id="replay" tabindex="-1" aria-labelledby="replay-heading">
+      <h2 id="replay-heading">Episode replay</h2>
+      <p id="selection"></p>
+      <div id="reader" hidden>
+        <div class="selectors">
+          <label>Agent <select id="agent"><option value="frozen">Level-eight agent</option><option value="fresh">Scale-trained agent</option></select></label>
+          <label>Bug report <select id="arm"><option value="unnamed">Endpoint unnamed</option><option value="named">Endpoint named</option></select></label>
+        </div>
+        <div class="workbench">
+          <div class="event-picker">
+            <label for="event">Recorded event</label><select id="event"></select><p id="run-outcome"></p>
+          </div>
+          <article id="frame" aria-labelledby="event-heading"></article>
+          <div class="controls" aria-label="Replay controls">
+            <button type="button" id="previous">Previous</button><span id="position" aria-live="polite"></span><button type="button" id="next">Next</button><a id="permalink" href="#replay">Link to this event</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer><a href="index.html">All Patchwork Lab studies</a><a href="grant-source.html">Previous source-repair pilot</a><a href="unnamed-grant-data.js">Recorded data</a></footer>
+  </main>
+</body>
+</html>

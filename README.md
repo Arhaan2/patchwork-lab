@@ -1,5 +1,7 @@
 # Patchwork Lab
 
+[Finding the unnamed export](https://arhaan2.github.io/patchwork-lab/unnamed-grant.html) · [Replay the group checks and repair](https://arhaan2.github.io/patchwork-lab/unnamed-grant.html#replay)
+
 [Grant repair in a 1,000-endpoint repository](https://arhaan2.github.io/patchwork-lab/grant-source.html) · [Replay the source investigation](https://arhaan2.github.io/patchwork-lab/grant-source.html#replay)
 
 [Which contract applies?](site/governing.html#study) · [Paired episode replay](site/governing.html#replay) · [Direction or scale?](site/factor.html#study) · [Learning the telemetry edit](site/edit.html#study) · [Frozen transfer to telemetry](site/transfer.html#study) · [Two-clue pilot](site/two-clue.html#study) · [Three frozen locators on 3,000 layouts](site/membership-scale.html#study) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
@@ -27,6 +29,24 @@ In a local checkout, open `site/index.html` in a browser to inspect the recordin
 ```sh
 patchwork-lab demo --seed 17 --format replay-js > site/replay.js
 ```
+
+## Locate an unnamed export and repair its source
+
+An overnight audit finds approved partner records missing somewhere among 1,000 callable Python exports. The unnamed report contains no route or filename. Each agent starts a separate search with the same sorted route inventory. It tests half the remaining routes at a time. A group check actually runs every selected endpoint and returns one bit indicating whether any output differs from its contract. An owner-only export has a different expected result from a partner-enabled export.
+
+After at most ten group checks, the agent selects one route. Its frozen source-repair policy has a separate 24-action budget to inspect the code and submit a patch. The named control starts with the affected route and receives the same repair budget. Neither condition supplies the faulty file. This experiment uses a fixed halving procedure and the two previously trained repair checkpoints.
+
+Both conditions run on the same 64 fresh pairs, seeds 42000–42063. The paired repositories share the route and incident. One drops the grant in the loader and the other ignores it in the exporter. Each repair is graded on the grant rules and all 999 other endpoints. The scorecard records group checks and the number of endpoint executions they required separately.
+
+Both agents repaired all 64 pairs in both conditions. Each agent identified the affected export in all 128 unnamed episodes, using nine group checks in four episodes and ten in the other 124. Across those 128 searches the audit made 127,708 endpoint calls. Each agent averaged 10.03 source-repair actions in either condition. No healthy endpoint regressed. All 512 held-out episodes passed, so the recording shows the first unnamed success, a loader repair on seed 42000, member A.
+
+```sh
+patchwork-lab unnamed-grant episode --seed 42000 --member a --agent frozen --arm unnamed
+patchwork-lab unnamed-grant episode --seed 42000 --member a --agent frozen --arm named
+patchwork-lab unnamed-grant study --check
+```
+
+[Study and replay](https://arhaan2.github.io/patchwork-lab/unnamed-grant.html#replay) · [Paired results](benchmarks/unnamed-grant-v1.json) · [Recorded episode](benchmarks/unnamed-grant-replay.json) · [Run metadata](benchmarks/unnamed-grant-run.json)
 
 ## Find a missing grant in a Python repository
 

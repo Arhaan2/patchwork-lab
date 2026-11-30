@@ -219,12 +219,13 @@ class BudgetExhausted(RuntimeError):
 class Session:
     """Public agent interface, with no grader labels in observations."""
 
-    def __init__(self, files, target, slug, report, hint, budget):
+    def __init__(self, files, target, slug, report, hint, budget, accepts_partners=True):
         if budget < 1:
             raise ValueError("budget must be positive")
         self._files = files
         self._target = target
         self._slug = slug
+        self._accepts_partners = accepts_partners
         self._changes = {}
         self._submitted = False
         self._budget = budget
@@ -263,7 +264,7 @@ class Session:
         actual = _Runtime(self._files, self._changes).call(self._target, rows, requester, entries)
         result = {
             "route": self._slug,
-            "expected": ["own", "partner"],
+            "expected": [r[0] for r in _expected(rows, requester, entries, self._accepts_partners)],
             "actual": [r[0] for r in actual],
         }
         self._record("reproduce", **result)
@@ -314,6 +315,14 @@ def _expected(rows, requester, entries, accepts_partners):
     return [row for row in rows if row[1] in allowed]
 
 
+def _incident_report(route):
+    return (
+        f"Approved partner records are missing from the nightly export {route}. "
+        "The owner still receives its own records. Keep current partner grants working "
+        "and exclude revoked grants and unrelated records."
+    )
+
+
 class Case:
     """Generator and evaluator state; only Session is handed to a repair policy."""
 
@@ -327,10 +336,39 @@ class Case:
         self._results = {}
         self.fault_kind = kind
         self.fault_path = path
-        self.report = (
-            f"Approved partner records are missing from the nightly export {slug}. "
-            "The owner still receives its own records. Keep current partner grants working "
-            "and exclude revoked grants and unrelated records."
+        self.report = _incident_report(slug)
+
+    @property
+    def reported_route(self):
+        """The named control's endpoint, available to the evaluator."""
+        return self._slug
+
+    @property
+    def routes(self):
+        return tuple(sorted(self._endpoints))
+
+    def audit_exports(self, routes):
+        """Execute the public audit sample on every selected route; return one mismatch bit."""
+        runtime = _Runtime(self._files, {})
+        rows, owner, entries = _public_fixture()
+        expected = {mode: _expected(rows, owner, entries, mode) for mode in (False, True)}
+        mismatch = False
+        for route in routes:
+            actual = runtime.call(self._endpoints[route], rows, owner, entries)
+            if actual != expected[route in self._partner_exports]:
+                mismatch = True
+        return mismatch
+
+    def selected_session(self, route, budget=DEFAULT_BUDGET):
+        """Bind source inspection and reproduction to the caller's explicit selection."""
+        return Session(
+            self._files,
+            self._endpoints[route],
+            route,
+            _incident_report(route),
+            None,
+            budget,
+            route in self._partner_exports,
         )
 
     def session(self, hint=False, budget=DEFAULT_BUDGET):

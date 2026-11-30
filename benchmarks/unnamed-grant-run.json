@@ -1,0 +1,12 @@
+{
+  "python": "3.12.15",
+  "system": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 3.268,
+  "sha256": {
+    "benchmarks/unnamed-grant-v1.json": "95641566e0d3047b9b3ed2582ed9647a8df0aea6917345944e5f92a84a204fca",
+    "benchmarks/unnamed-grant-replay.json": "7f07d93d6d316b7f2753a3ec0f6e439932c501bc6535b5125e53e85f6454881e",
+    "site/unnamed-grant-data.js": "66f308abdbd862c6b9d2dd2cfb54555e0075d0de2ed837be60906f9f931e5e09"
+  }
+}

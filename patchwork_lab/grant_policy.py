@@ -211,12 +211,17 @@ class _Investigation:
 def _episode(checkpoint, seed, member, file_hint, split, strategy):
     case = grant_repo.generate(seed, member, split=split)
     session = case.session(hint=file_hint, budget=BUDGET)
+    return run_session(checkpoint, case, session, member, strategy)
+
+
+def run_session(checkpoint, case, session, member, strategy):
+    """Run the source policy against the provided session, then grade the original incident."""
     investigation = _Investigation(session, checkpoint, strategy)
     investigation.run()
     # The evaluator, outside the policy, owns all private fixtures and diagnosis.
     grade = case.grade(session)
     return {
-        "seed": seed,
+        "seed": case.seed,
         "member": member,
         "hint": session.hint,
         "report": session.report,
@@ -283,11 +288,15 @@ def train(agent, seeds, root):
     return checkpoint
 
 
-def rollout(checkpoint, seed, member, file_hint=False, *, split="test"):
+def frozen_strategy(checkpoint):
     if (
         checkpoint["format"] != FORMAT
         or checkpoint["parent_sha256"] != PARENTS.get(checkpoint["agent"])
         or checkpoint["strategy"] not in STRATEGIES
     ):
         raise ValueError("Use a released-lineage source checkpoint.")
-    return _episode(checkpoint, seed, member, file_hint, split, checkpoint["strategy"])
+    return checkpoint["strategy"]
+
+
+def rollout(checkpoint, seed, member, file_hint=False, *, split="test"):
+    return _episode(checkpoint, seed, member, file_hint, split, frozen_strategy(checkpoint))
