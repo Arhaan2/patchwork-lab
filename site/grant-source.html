@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf2ef">
+  <meta name="description" content="Two agents trace missing partner records across generated Python repositories with 1,000 endpoints. Compare their repairs with and without a file hint.">
+  <title>Finding the missing partner records · Patchwork Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="grant-source.css">
+  <script src="grant-source-data.js" defer></script>
+  <script src="grant-source.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#study">Skip to study</a>
+  <header class="masthead">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Patchwork Lab</a>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Results</a><a href="#replay">Replay</a></nav>
+  </header>
+  <main>
+    <header class="grant-intro" id="study" tabindex="-1">
+      <h1>Missing partner records</h1>
+      <p>Approved partner records have disappeared from an export. Two agents get the same bug report and a Python codebase with 1,000 endpoints. Can they find the faulty file and repair it?</p>
+      <a href="#replay" class="study-action">Open the episode replay</a>
+    </header>
+
+    <p class="notice" id="fallback">The recorded results and episode replay require JavaScript. <a href="grant-source-data.js">Read the study data</a>.</p>
+    <section id="scores" aria-labelledby="score-heading" tabindex="-1">
+      <h2 id="score-heading">Does a file hint help?</h2>
+      <p>In each pair, the loader drops a valid grant in one repository. In the other, the exporter ignores a grant it received. A pair counts as repaired when both versions pass the behavioral checks.</p>
+      <p id="cohort"></p>
+      <div id="score-tables" class="columns"></div>
+      <details class="method"><summary>What the agents learned</summary>
+        <p>Each agent tried four strategies for choosing a function to edit and a replacement from comparable functions in the repository. During training, a complete repair earned a point and a failed repair lost one. The evaluator then froze the best-scoring strategy for each agent. Both conditions use the same search, file-reading and editing tools.</p>
+      </details>
+    </section>
+
+    <section id="replay" aria-labelledby="replay-heading" tabindex="-1">
+      <h2 id="replay-heading">Episode replay</h2>
+      <p id="selection"></p>
+      <div id="reader" hidden>
+        <div class="selectors">
+          <label>Agent <select id="agent"><option value="frozen">Level-eight agent</option><option value="fresh">Scale-trained agent</option></select></label>
+          <label>Starting information <select id="arm"><option value="blind">Bug report only</option><option value="hinted">Bug report and file hint</option></select></label>
+        </div>
+        <div class="workbench">
+          <div class="event-picker">
+            <label for="event">Recorded event</label>
+            <select id="event"></select>
+            <p id="run-outcome"></p>
+          </div>
+          <article id="frame" aria-labelledby="event-heading" tabindex="-1"></article>
+          <div class="controls" aria-label="Replay controls">
+            <button type="button" id="previous">Previous</button>
+            <span id="position" aria-live="polite"></span>
+            <button type="button" id="next">Next</button>
+            <a id="permalink" href="#replay">Link to this event</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer><a href="index.html">All Patchwork Lab studies</a><a href="https://github.com/Arhaan2/patchwork-lab">Source repository</a><a href="grant-source-data.js">Recorded study data</a></footer>
+  </main>
+</body>
+</html>

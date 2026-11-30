@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import (
     consumer_learning,
+    grant_source_study,
     profile_learning,
     registry_learning,
     revision_learning,
@@ -132,6 +133,9 @@ def session(
 def cli(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="patchwork-lab", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    grant_source_study.add_commands(
+        sub.add_parser("grant-source", help="investigate a partner export in a Python repository")
+    )
     studies = (
         (
             "scope",
@@ -338,6 +342,8 @@ def cli(argv: list[str] | None = None) -> int:
     demos.set_defaults(split="train")
     args = parser.parse_args(argv)
     try:
+        if args.command == "grant-source":
+            return grant_source_study.execute(args)
         if hasattr(args, "study_command"):
             if args.study_command == "agent":
                 options = {

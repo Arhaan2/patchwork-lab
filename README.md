@@ -1,5 +1,7 @@
 # Patchwork Lab
 
+[Grant repair in a 1,000-endpoint repository](https://arhaan2.github.io/patchwork-lab/grant-source.html) · [Replay the source investigation](https://arhaan2.github.io/patchwork-lab/grant-source.html#replay)
+
 [Which contract applies?](site/governing.html#study) · [Paired episode replay](site/governing.html#replay) · [Direction or scale?](site/factor.html#study) · [Learning the telemetry edit](site/edit.html#study) · [Frozen transfer to telemetry](site/transfer.html#study) · [Two-clue pilot](site/two-clue.html#study) · [Three frozen locators on 3,000 layouts](site/membership-scale.html#study) · [EvalSim environment page](https://arhaan2.github.io/evalsim-site/patchwork-lab/)
 
 Patchwork Lab is an offline environment for training and evaluating defensive code-repair agents. Each episode opens with a failed policy check, its input, the observed output, and the expected output. The agent inspects a generated software ownership tree, finds the Python policy function that governs the affected component, and submits corrected source with the records that justify the edit.
@@ -25,6 +27,33 @@ In a local checkout, open `site/index.html` in a browser to inspect the recordin
 ```sh
 patchwork-lab demo --seed 17 --format replay-js > site/replay.js
 ```
+
+## Find a missing grant in a Python repository
+
+The bug report names a nightly export whose approved partner records disappeared. A generated repository has 1,000 callable Python endpoints in 40 route modules, shared services and per-export dependencies. Both members of a pair have the same report, identifiers and call graph. In one, the loader discards current partner grants. In the other, the exporter receives those grants and ignores them. Healthy endpoints include both owner-only and partner-enabled exports.
+
+The level-eight and scale-trained agents each retain their released policy’s preference for matching signatures. A fixed source walker reproduces the report, searches for its route, follows Python imports and reads comparison implementations. On 64 training pairs (40000–40063), each agent tries four combinations of where to look and which sibling return expression to copy. A terminal behavioral grade teaches it which combination to use. The resulting one-file patch runs against generated records. The grader accepts alternative Python predicates in its bounded expression grammar.
+
+Both agents were frozen and tested on 64 new pairs (41000–41063). Two held-out call graphs put adapters between the service and its dependencies. Each agent got the same 24-action budget in both conditions. The only additional information in the hinted condition was the faulty file path. Each grade checks exact target output on four private batches and exercises the other 999 endpoints on one batch.
+
+| Agent | Both members repaired, report only | Both members repaired, file hint | Mean actions, report only / file hint | Healthy endpoint regressions |
+| --- | ---: | ---: | ---: | ---: |
+| Level-eight | 64 / 64 | 64 / 64 | 10.02 / 5.02 | 0 |
+| Scale-trained | 64 / 64 | 64 / 64 | 10.02 / 5.02 | 0 |
+
+All 512 held-out episodes passed. The replay shows the first unhinted success, seed 41000, member A. The study selects the earliest failure if one occurs, in seed, member, agent and hint-condition order. These results measure targeted edits on generated repositories that contain a comparable healthy implementation.
+
+From the root of a source checkout with Patchwork Lab installed, materialize a repository, inspect its endpoints, replay a policy, or reproduce the complete comparison:
+
+```sh
+patchwork-lab grant-source materialize --seed 41000 --member a --output /tmp/patchwork-grant-example
+python /tmp/patchwork-grant-example/run.py --list
+patchwork-lab grant-source episode --seed 41000 --member a --agent frozen
+patchwork-lab grant-source episode --seed 41000 --member a --agent fresh --hint
+patchwork-lab grant-source study --check
+```
+
+[Study and replay](https://arhaan2.github.io/patchwork-lab/grant-source.html#replay) · [All paired results](benchmarks/grant-source-v1.json) · [Recorded source reads and patch](benchmarks/grant-source-replay.json) · [Run metadata](benchmarks/grant-source-run.json)
 
 ## Trace the governing unit contract
 

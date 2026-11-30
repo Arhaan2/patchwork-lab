@@ -1,0 +1,14 @@
+{
+  "python": "3.12.15",
+  "system": "Darwin",
+  "machine": "arm64",
+  "device": "CPU",
+  "elapsed_seconds": 5.568,
+  "sha256": {
+    "benchmarks/grant-source-checkpoints/frozen.json": "b68f1bb1fbdf880100ee8e5403ee6174ce4fc6642b9603b01998180c7268eb81",
+    "benchmarks/grant-source-checkpoints/fresh.json": "6368b5a987de0eae4696c4a00f9e828e0776d72e97d4695669f61871e9abfe91",
+    "benchmarks/grant-source-v1.json": "ce16ea112ca7545673c6b4b041bdde89c4d03db36074c52fb879dd7abd459886",
+    "benchmarks/grant-source-replay.json": "e6eace847a1852f0b9ec541d357bcf30cba2aa16e4c0c965a1dc1cd0844dabe9",
+    "site/grant-source-data.js": "03ea35d49c6e83486bd71f0fe4a3ece3146731f5d6af09444dc2b9fe19b1d422"
+  }
+}
