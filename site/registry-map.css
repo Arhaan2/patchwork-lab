@@ -4,13 +4,12 @@
   --rm-a: #197361;
   --rm-b: #35699a;
   --rm-pending: #a5b6af;
-  --rm-paper: #f3f7f3;
+  --rm-paper: var(--paper);
   container-type: inline-size;
   min-width: 0;
   color: #183d32;
   font-variant-numeric: tabular-nums;
   background: var(--rm-paper);
-  border-radius: .55rem;
   overflow: clip;
 }
 .registry-map .rm-board {
@@ -31,7 +30,7 @@
   max-width: 100%; min-width: min(100%, 2.75rem); min-height: 2.75rem;
   display: flex; flex-direction: column; justify-content: flex-start; align-items: center;
   margin: 0; padding: .16rem .12rem .12rem;
-  border: 0; border-radius: .3rem; outline-offset: .1rem;
+  border: 0; outline-offset: .1rem;
   color: var(--ink); background: transparent; font: inherit; line-height: 1.15; text-align: center;
 }
 .registry-map .rm-station[data-map-members="a"] { --ink: var(--rm-a); }
@@ -48,7 +47,7 @@
 .registry-map .rm-station[data-reached="false"] .rm-point { background: var(--rm-paper); color: var(--ink); border-color: var(--rm-pending); }
 .registry-map .rm-station[aria-current="step"] .rm-point { outline: 2px solid var(--ink); outline-offset: 2px; }
 .registry-map .rm-label {
-  max-width: 100%; margin-top: .37rem; padding-inline: .14rem; border-radius: .2rem;
+  max-width: 100%; margin-top: .37rem; padding-inline: .14rem;
   background: var(--rm-paper); font-size: .86rem; font-weight: 600; overflow-wrap: anywhere;
 }
 .registry-map .rm-station[data-reached="false"] .rm-label { font-weight: 450; }
@@ -58,20 +57,20 @@
 .registry-map button.rm-station:active .rm-point { transform: scale(.92); }
 .rm-detail { padding: 0 .9rem .9rem; }
 .rm-detail[hidden] { display: none; }
-.rm-ranges { padding: .65rem .8rem; border-radius: .4rem; background: white; }
+.rm-ranges { padding: .65rem .8rem; background: white; }
 .rm-range { display: grid; grid-template-columns: max-content minmax(0, 1fr) 4.2em; gap: .65rem; align-items: center; min-height: 1.65rem; }
 .rm-range[data-range-member="a"] { --color: var(--rm-a); }
 .rm-range[data-range-member="b"] { --color: var(--rm-b); }
 .rm-system, .rm-range-label { font-size: .84rem; font-weight: 600; }
 .rm-range-label { text-align: end; white-space: nowrap; }
 .rm-track { display: block; position: relative; height: .2rem; background: #e1e9e3; }
-.rm-interval { position: absolute; left: var(--start); right: calc(100% - var(--end)); top: 50%; transform: translateY(-50%); min-width: 3px; height: .5rem; border-radius: .12rem; background: var(--color); }
+.rm-interval { position: absolute; left: var(--start); right: calc(100% - var(--end)); top: 50%; transform: translateY(-50%); min-width: 3px; height: .5rem; background: var(--color); }
 .rm-pin { position: absolute; top: 50%; left: var(--schema); transform: translate(-50%, -50%); height: 1.12rem; width: .2rem; border-inline: 1px solid white; box-sizing: content-box; background: #193c30; }
 .rm-key { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .36rem; margin-bottom: .3rem; font-size: .82rem; color: #365748; }
-.rm-key-range { width: 1.05rem; height: .35rem; background: #779b89; border-radius: .08rem; }
+.rm-key-range { width: 1.05rem; height: .35rem; background: #779b89; }
 .rm-key-pin { margin-left: .55rem; width: .17rem; height: .7rem; background: #193c30; }
-.registry-map .rm-profile { background: white; border-collapse: separate; border-spacing: 0; border-radius: 0 0 .4rem .4rem; table-layout: fixed; overflow-wrap: anywhere; }
-.rm-profile caption { background: white; border-radius: .4rem .4rem 0 0; text-align: left; font-size: .95rem; font-weight: 650; padding: .65rem .75rem .25rem; }
+.registry-map .rm-profile { background: white; border-collapse: separate; border-spacing: 0; table-layout: fixed; overflow-wrap: anywhere; }
+.rm-profile caption { background: white; text-align: left; font-size: .95rem; font-weight: 650; padding: .65rem .75rem .25rem; }
 .trace-main .rm-profile :is(th, td) { text-align: left; padding: .25rem .75rem; vertical-align: baseline; }
 .trace-main .rm-profile :is(thead, tbody) th:first-child { width: 21%; }
 .trace-main .rm-profile thead th { font-size: .8rem; }

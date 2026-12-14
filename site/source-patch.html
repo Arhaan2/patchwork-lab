@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="Two repair agents write Python telemetry converters. Compare their patches with frozen numeric edits on the same paired cases and replay the code that the grader ran.">
   <title>Writing the converter patch · EvalSim Patchwork Lab</title>
   <link rel="icon" href="evalsim-mark.svg" type="image/svg+xml">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="membership.css">
   <link rel="stylesheet" href="transfer.css">
   <link rel="stylesheet" href="source-patch.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="source-patch-data.js" defer></script>
   <script src="locator-reader.js" defer></script>
   <script src="repair-records.js" defer></script>
@@ -21,18 +22,29 @@
 </head>
 <body class="membership transfer source-patch">
   <a class="skip" href="#study">Skip to study</a>
-  <header class="masthead">
+  <header class="lab-bar">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="./index.html">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Results</a><a href="#replay">Replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Results</a><a href="#replay">Replay</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main class="trace-main">
     <header class="trace-intro" id="study" tabindex="-1">
       <h1>Writing the converter patch</h1>
-      <p>Two agents trace a failing telemetry export to its unit contract and write a Python converter. How do their patches compare with changing the scale factor directly?</p>
-      <a id="jump" class="study-action" href="#replay" hidden>Replay the patch</a>
+      <div class="study-overview">
+        <div class="study-question">
+          <p>Two agents trace a failing telemetry export to its unit contract and write a Python converter. How do their patches compare with changing the scale factor directly?</p>
+          <a id="jump" class="study-action" href="#replay" hidden>Replay the patch</a>
+        </div>
+        <figure class="study-comparison">
+          <figcaption>Held-out pairs repaired by each agent</figcaption>
+          <dl>
+              <div><dt>Numeric edits</dt><dd>64<meter aria-hidden="true" value="64" max="64"></meter></dd></div>
+              <div><dt>Written source</dt><dd>64<meter aria-hidden="true" value="64" max="64"></meter></dd></div>
+          </dl>
+        </figure>
+      </div>
     </header>
     <p id="fallback" class="notice">The interactive replay uses JavaScript. <a href="source-patch-data.js">Read the recorded study</a>.</p>
     <section class="scale-panel" id="scores" aria-labelledby="scores-title" tabindex="-1" hidden>

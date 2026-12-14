@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="Compare two frozen locators on 64 matched layouts. Replay how a second batch clue changes which exports can be found in nine checks.">
   <title>Learning from a second clue · EvalSim Patchwork Lab</title>
   <link rel="icon" href="evalsim-mark.svg" type="image/svg+xml">
@@ -14,24 +14,36 @@
   <link rel="stylesheet" href="budget-scale.css">
   <link rel="stylesheet" href="membership.css">
   <link rel="stylesheet" href="two-clue.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="two-clue-data.js" defer></script>
   <script src="locator-reader.js" defer></script>
   <script src="two-clue.js" defer></script>
 </head>
 <body class="membership two-clue">
   <a class="skip" href="#study">Skip to study</a>
-  <header class="masthead">
+  <header class="lab-bar">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="./">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#bound">Check bound</a><a href="#replay">Replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#bound">Check bound</a><a href="#replay">Replay</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main class="trace-main">
     <header class="trace-intro" id="study" tabindex="-1">
       <h1>Learning from a second clue</h1>
-      <p>Of 1,000 exports, 24 can be found in nine checks. Does a second batch clue help the failing export earn one of those places?</p>
-      <a id="jump" class="study-action" href="#replay" hidden>Replay the first change</a>
+      <div class="study-overview">
+        <div class="study-question">
+          <p>Of 1,000 exports, 24 can be found in nine checks. Does a second batch clue help the failing export earn one of those places?</p>
+          <a id="jump" class="study-action" href="#replay" hidden>Replay the first change</a>
+        </div>
+        <figure class="study-comparison">
+          <figcaption>Group checks across 64 test layouts</figcaption>
+          <dl>
+              <div><dt>One clue</dt><dd>632<meter aria-hidden="true" value="632" max="640"></meter></dd></div>
+              <div><dt>Two clues</dt><dd>633<meter aria-hidden="true" value="633" max="640"></meter></dd></div>
+          </dl>
+        </figure>
+      </div>
     </header>
     <p id="fallback" class="notice">The scorecard and replay require JavaScript. <a href="two-clue-data.js">Read the recorded study data</a>.</p>
     <div id="scores" hidden>

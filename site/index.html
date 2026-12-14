@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="Follow a repair agent from a failed check to a tested patch. Replay a retention bug, train a repair policy and explore studies with up to 4,000 exports.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="EvalSim Patchwork Lab">
@@ -17,6 +17,8 @@
   <link rel="icon" href="evalsim-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="scope.css">
+  <link rel="stylesheet" href="lab.css">
+  <script src="directory.js" defer></script>
   <script src="repair-preview-host.js" defer></script>
   <script src="replay.js" defer></script>
   <script src="episode-trace.js" defer></script>
@@ -28,128 +30,44 @@
 </head>
 <body>
   <a class="skip" href="#training" id="skip-lab">Skip to training lab</a>
-  <header class="masthead study-only">
+  <header class="lab-bar study-only">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="index.html">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="https://arhaan2.github.io/evalsim-site/patchwork-lab/#studies">All studies</a><a href="#episode">Replay</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#studies">Studies</a><a href="#episode">Replay</a><a href="#method">Method</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main>
     <section class="study-intro study-only" aria-labelledby="study-title">
       <div class="study-copy">
         <h1 id="study-title"><span class="study-parent">EvalSim</span> Patchwork Lab</h1>
-        <p>A request for zero days of retention returned 13. Follow the agent through the code to the rule that caused it, then see how the patch holds up under testing.</p>
+        <p>Trace a failed export to its source. Train a policy to choose an edit, then test it on unseen systems.</p>
         <div class="hero-actions">
-          <a href="#training" class="study-action">Train and test a policy</a>
-          <a href="grant-scale.html" class="scope-link">Explore the 4,000-endpoint study</a>
+          <a href="#training" class="study-action">Train a policy</a>
+          <a href="#studies" class="scope-link">27 studies <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <figure class="repair-visual" aria-label="Recorded retention repair" id="repair-visual">
-        <div class="repair-stage">
-          <img class="repair-poster" src="repair-preview.webp" width="1250" height="486" alt="The first check failed. A request for zero days of retention returned 13.">
-          <iframe data-player="repair-preview.html" title="Explore the recorded retention repair" aria-hidden="true" tabindex="-1"></iframe>
+      <div class="repair-story">
+        <div class="repair-brief">
+          <h2>Zero days in. <br>Thirteen out.</h2>
+          <p>The export treated its retention cap as a minimum. Eight ownership records led the agent to the rule.</p>
+          <code><s>max</s> → <strong>min</strong></code>
+          <p>The edit passed all 178 checks in this recorded synthetic case.</p>
         </div>
-        <a class="scope-link repair-full" href="index.html?view=replay&amp;event=1#episode">Open the full 12-event replay <span aria-hidden="true">→</span></a>
-      </figure>
-    </section>
-    <section id="investigation" class="scope-section" aria-labelledby="investigation-title" tabindex="-1" data-ui>
-      <header class="scope-heading">
-        <div><h2 id="investigation-title">Repair scope</h2>
-          <p>Train an investigator to choose a record to inspect and decide where to apply a retention rule. A pair earns a pass when both repairs satisfy every component’s contract.</p></div>
-        <a class="scope-link" href="#scope-replay">Watch the paired replay</a>
-      </header>
-      <div class="scope-work training-panel" id="scope-work" hidden>
-        <div class="session-header"><h3>Train the investigator</h3><span id="scope-phase"></span></div>
-        <div class="training-fields">
-          <div class="batch-control"><label for="scope-batch">Training batch</label>
-            <select id="scope-batch"><option value="16">16 episodes</option><option value="64">64 episodes</option><option value="all" selected>All remaining</option></select>
+        <figure class="repair-visual" aria-label="Recorded retention repair" id="repair-visual">
+          <div class="repair-stage">
+            <img class="repair-poster" src="repair-preview.webp" width="1250" height="486" alt="The first check failed. A request for zero days of retention returned 13.">
+            <iframe data-player="repair-preview.html" title="Explore the recorded retention repair" aria-hidden="true" tabindex="-1"></iframe>
           </div>
-          <div class="training-actions">
-            <button type="button" class="lab-primary" id="scope-train">Train batch</button>
-            <button type="button" id="scope-test">Freeze and test</button>
-            <button type="button" class="lab-reset" id="scope-reset">Reset session</button>
-          </div>
-        </div>
-        <div class="training-progress"><span id="scope-count"></span><progress id="scope-progress" aria-labelledby="scope-count"></progress></div>
-        <p class="session-status" id="scope-status" role="status"></p>
-        <section class="scope-results" id="scope-results" aria-labelledby="scope-results-title" hidden>
-          <h3 id="scope-results-title" tabindex="-1">Held-out pairs</h3>
-          <p id="scope-score-note"></p>
-          <table class="scope-table">
-            <caption class="sr-only">Frozen policies tested on the same matched pairs</caption>
-            <thead><tr><th scope="col">Policy</th><th scope="col">Both repaired</th><th scope="col">Sibling regressions</th></tr></thead>
-            <tbody id="scope-scores"></tbody>
-          </table>
-          <a class="scope-link" href="#my-scope-replay" id="scope-session-link">Replay my investigator</a>
-          <div class="export-actions"><button type="button" id="scope-checkpoint">Download policy</button><button type="button" id="scope-scorecard">Download scorecard</button></div>
-        </section>
+          <a class="scope-link repair-full" href="index.html?view=replay&amp;event=1#episode">Open this event in the full replay <span aria-hidden="true">→</span></a>
+        </figure>
       </div>
-      <p class="notice scope-fallback">The interactive investigator needs JavaScript and the study data. <a href="https://github.com/Arhaan2/patchwork-lab#readme">Run the experiment locally</a>.</p>
-      <a class="scope-link scope-return" href="#training">Return to source-edit training</a>
-    </section>
-    <section id="scope-replay" class="scope-section" aria-labelledby="scope-replay-title" tabindex="-1" data-ui>
-      <span id="my-scope-replay"></span>
-      <header class="scope-heading">
-        <div><h2 id="scope-replay-title">Paired episode replay</h2>
-          <p id="scope-record-note">Follow the published investigator through the same failure in two systems. Step through both recordings together to see which sibling record changes the repair.</p></div>
-        <a class="scope-link" href="#investigation">Train an investigator</a>
-      </header>
-      <div id="scope-reader" class="scope-reader" hidden>
-        <div class="scope-reader-bar"><label for="scope-stage">Replay event</label><select id="scope-stage"></select><a class="scope-link" id="scope-alternate" href="#scope-replay" hidden>View published replay</a></div>
-        <fieldset class="scope-member-controls">
-          <legend class="sr-only">Compare systems at this event</legend>
-          <label><input type="radio" name="scope-member" value="a" checked> System A</label>
-          <label><input type="radio" name="scope-member" value="b"> System B</label>
-        </fieldset>
-        <div class="scope-cases" id="scope-cases" data-member="a"></div>
-        <div class="transport">
-          <button type="button" class="secondary" id="scope-prev">Previous</button>
-          <span id="scope-position"></span>
-          <button type="button" class="primary" id="scope-next">Next event</button>
-        </div>
-      </div>
-      <p class="notice scope-fallback">The paired replay needs JavaScript and the recorded episodes. <a href="https://github.com/Arhaan2/patchwork-lab#readme">Read the study and reproduction instructions</a>.</p>
-      <a class="scope-link scope-return" href="#episode">Return to the source-edit replay</a>
     </section>
     <section id="training" class="training-lab" aria-labelledby="training-title" tabindex="-1">
       <div class="training-inner">
         <header class="training-heading">
           <h2 id="training-title">Training lab</h2>
           <p>Train a policy to choose one of three source edits. Freeze its choices and score them on a separate set of systems.</p>
-          <a class="scope-link trace-entry" href="grant-scale.html#replay/frozen/unnamed/group-1">Replay the first search across 4,000 exports</a>
-          <a class="scope-link trace-entry" href="grant-choice.html">See how the agents learned to search</a>
-          <a class="scope-link trace-entry" href="filter-writing.html#study">Compare written and supplied tenant filters</a>
-          <a class="scope-link trace-entry" href="tenant-isolation.html#study">Trace a tenant isolation failure and choose the patch scope</a>
-          <a class="scope-link trace-entry" href="source-patch.html#study">Compare source-writing agents with numeric edits</a>
-          <a class="scope-link trace-entry" href="governing.html#study">Trace the active consumer to its governing contract</a>
-          <a class="scope-link trace-entry" href="governing.html#scale-results">See the governing-contract results on 3,000 fresh pairs</a>
-          <a class="scope-link trace-entry" href="unnamed-grant.html">Find the unnamed export among 1,000 endpoints</a>
-          <a class="scope-link trace-entry" href="grant-source.html">Repair an export from a bug report and source code</a>
-          <a class="scope-link trace-entry" href="grant-source.html#replay">Replay the source repair with the endpoint named</a>
-          <a class="scope-link trace-entry" href="factor.html#study">Test direction and scale repairs with the unit contract visible or masked</a>
-          <details><summary>Preview the direction and scale replay</summary><a class="episode-preview" href="factor.html#replay/failure"><img src="factor-preview.webp" width="1508" height="568" loading="lazy" alt="Open the first failed scale repair and its unit contract."></a></details>
-          <a class="scope-link trace-entry" href="edit.html#study">Compare edit-trained and frozen agents on both codebases</a>
-          <details><summary>Preview the earlier direction-edit replay</summary><a class="episode-preview" href="edit.html#replay/failure"><img src="edit-preview.webp" width="1508" height="540" loading="lazy" alt="Open the matched telemetry direction repairs."></a></details>
-          <a class="scope-link trace-entry" href="transfer.html#study">Test frozen agents on telemetry conversions</a>
-          <a class="scope-link trace-entry" href="two-clue.html#study">Compare one and two clues on 64 fresh pairs</a>
-          <details><summary>Preview the frozen transfer replay</summary><a class="episode-preview" href="transfer.html#replay/failure"><img src="transfer-preview.webp" width="1508" height="550" loading="lazy" alt="Open the first failed telemetry episode before edit training."></a></details>
-          <details><summary>Preview the two-clue replay</summary><a class="episode-preview" href="two-clue.html#replay/assignment"><img src="two-clue-preview.webp" width="1526" height="490" loading="lazy" alt="Open the replay where the second clue moved the failing export from rank 4 to rank 29."></a></details>
-          <a class="scope-link trace-entry" href="membership-scale.html#study">Compare all three frozen locators on 3,000 layouts</a>
-          <a class="scope-link trace-entry" href="membership.html#study">Compare three locators on 64 fresh pairs</a>
-          <a class="scope-link trace-entry" href="budget-scale.html#study">Compare fallback and halving on 3,000 fresh layouts</a>
-          <a class="scope-link trace-entry" href="budget.html#study">Compare the budget-aware fallback with halving</a>
-          <a class="scope-link trace-entry" href="group-choice.html#study">Compare clue-guided checks with halving</a>
-          <a class="scope-link trace-entry" href="localization.html#study">Find one failing export among 1,000</a>
-          <a class="scope-link trace-entry" href="scale.html#study">Compare investigators across 3,000 layouts</a>
-          <a class="scope-link trace-entry" href="consumer.html?view=lab#training">Train the eight-level investigator</a>
-          <a class="scope-link trace-entry" href="consumer.html?view=lab#divergence">Replay the patch decision</a>
-          <a class="scope-link trace-entry" href="profile.html?view=lab#training">Train the seven-level investigator</a>
-          <a class="scope-link trace-entry" href="profile.html?view=lab#divergence">Replay the retention rule decision</a>
-          <a class="scope-link trace-entry registry-entry" href="registry.html?view=lab#training">Train the six-level investigator</a>
-          <a class="scope-link trace-entry" href="registry.html?view=lab#divergence">Replay the handler decision</a>
-          <a class="scope-link trace-entry revision-entry" href="revision.html?view=lab#training">Train the five-level investigator</a>
-          <a class="scope-link trace-entry" href="trace.html?view=lab#training">Train the four-case investigator</a>
         </header>
         <noscript><p class="notice">Enable JavaScript to train and test a policy in your browser. The experiment record and reproduction instructions are available below.</p></noscript>
         <p id="lab-error" class="notice" hidden>The training trials could not load. Keep training-data.js beside this page or reload the study.</p>
@@ -184,6 +102,38 @@
             <div class="code-pair"><div><h4>Observed source</h4><pre id="trial-before"></pre></div><div><h4>Submitted edit</h4><pre id="trial-after"></pre></div></div>
           </details>
         </div>
+        <details class="compact-studies">
+          <summary>More training and replay studies</summary>
+          <a class="scope-link trace-entry" href="grant-scale.html#replay/frozen/unnamed/group-1">Replay the first search across 4,000 exports</a>
+          <a class="scope-link trace-entry" href="grant-choice.html">See how the agents learned to search</a>
+          <a class="scope-link trace-entry" href="filter-writing.html#study">Compare written and supplied tenant filters</a>
+          <a class="scope-link trace-entry" href="tenant-isolation.html#study">Trace a tenant isolation failure and choose the patch scope</a>
+          <a class="scope-link trace-entry" href="source-patch.html#study">Compare source-writing agents with numeric edits</a>
+          <a class="scope-link trace-entry" href="governing.html#study">Trace the active consumer to its governing contract</a>
+          <a class="scope-link trace-entry" href="governing.html#scale-results">See the governing-contract results on 3,000 fresh pairs</a>
+          <a class="scope-link trace-entry" href="unnamed-grant.html">Find the unnamed export among 1,000 endpoints</a>
+          <a class="scope-link trace-entry" href="grant-source.html">Repair an export from a bug report and source code</a>
+          <a class="scope-link trace-entry" href="grant-source.html#replay">Replay the source repair with the endpoint named</a>
+          <a class="scope-link trace-entry" href="factor.html#study">Test direction and scale repairs with the unit contract visible or masked</a>
+          <a class="scope-link trace-entry" href="edit.html#study">Compare edit-trained and frozen agents on both codebases</a>
+          <a class="scope-link trace-entry" href="transfer.html#study">Test frozen agents on telemetry conversions</a>
+          <a class="scope-link trace-entry" href="two-clue.html#study">Compare one and two clues on 64 fresh pairs</a>
+          <a class="scope-link trace-entry" href="membership-scale.html#study">Compare all three frozen locators on 3,000 layouts</a>
+          <a class="scope-link trace-entry" href="membership.html#study">Compare three locators on 64 fresh pairs</a>
+          <a class="scope-link trace-entry" href="budget-scale.html#study">Compare fallback and halving on 3,000 fresh layouts</a>
+          <a class="scope-link trace-entry" href="budget.html#study">Compare the budget-aware fallback with halving</a>
+          <a class="scope-link trace-entry" href="group-choice.html#study">Compare clue-guided checks with halving</a>
+          <a class="scope-link trace-entry" href="localization.html#study">Find one failing export among 1,000</a>
+          <a class="scope-link trace-entry" href="scale.html#study">Compare investigators across 3,000 layouts</a>
+          <a class="scope-link trace-entry" href="consumer.html?view=lab#training">Train the eight-level investigator</a>
+          <a class="scope-link trace-entry" href="consumer.html?view=lab#divergence">Replay the patch decision</a>
+          <a class="scope-link trace-entry" href="profile.html?view=lab#training">Train the seven-level investigator</a>
+          <a class="scope-link trace-entry" href="profile.html?view=lab#divergence">Replay the retention rule decision</a>
+          <a class="scope-link trace-entry registry-entry" href="registry.html?view=lab#training">Train the six-level investigator</a>
+          <a class="scope-link trace-entry" href="registry.html?view=lab#divergence">Replay the handler decision</a>
+          <a class="scope-link trace-entry revision-entry" href="revision.html?view=lab#training">Train the five-level investigator</a>
+          <a class="scope-link trace-entry" href="trace.html?view=lab#training">Train the four-case investigator</a>
+        </details>
       </div>
     </section>
     <section id="episode" class="layout" aria-labelledby="replay-heading" tabindex="-1">
@@ -261,7 +211,134 @@
         </details>
       </div>
     </section>
+    <section id="investigation" class="scope-section" aria-labelledby="investigation-title" tabindex="-1" data-ui>
+      <header class="scope-heading">
+        <div><h2 id="investigation-title">Repair scope</h2>
+          <p>Train an investigator to choose a record to inspect and decide where to apply a retention rule. A pair earns a pass when both repairs satisfy every component’s contract.</p></div>
+        <a class="scope-link" href="#scope-replay">Watch the paired replay</a>
+      </header>
+      <div class="scope-work training-panel" id="scope-work" hidden>
+        <div class="session-header"><h3>Train the investigator</h3><span id="scope-phase"></span></div>
+        <div class="training-fields">
+          <div class="batch-control"><label for="scope-batch">Training batch</label>
+            <select id="scope-batch"><option value="16">16 episodes</option><option value="64">64 episodes</option><option value="all" selected>All remaining</option></select>
+          </div>
+          <div class="training-actions">
+            <button type="button" class="lab-primary" id="scope-train">Train batch</button>
+            <button type="button" id="scope-test">Freeze and test</button>
+            <button type="button" class="lab-reset" id="scope-reset">Reset session</button>
+          </div>
+        </div>
+        <div class="training-progress"><span id="scope-count"></span><progress id="scope-progress" aria-labelledby="scope-count"></progress></div>
+        <p class="session-status" id="scope-status" role="status"></p>
+        <section class="scope-results" id="scope-results" aria-labelledby="scope-results-title" hidden>
+          <h3 id="scope-results-title" tabindex="-1">Held-out pairs</h3>
+          <p id="scope-score-note"></p>
+          <table class="scope-table">
+            <caption class="sr-only">Frozen policies tested on the same matched pairs</caption>
+            <thead><tr><th scope="col">Policy</th><th scope="col">Both repaired</th><th scope="col">Sibling regressions</th></tr></thead>
+            <tbody id="scope-scores"></tbody>
+          </table>
+          <a class="scope-link" href="#my-scope-replay" id="scope-session-link">Replay my investigator</a>
+          <div class="export-actions"><button type="button" id="scope-checkpoint">Download policy</button><button type="button" id="scope-scorecard">Download scorecard</button></div>
+        </section>
+      </div>
+      <p class="notice scope-fallback">The interactive investigator needs JavaScript and the study data. <a href="https://github.com/Arhaan2/patchwork-lab#readme">Run the experiment locally</a>.</p>
+      <a class="scope-link scope-return" href="#training">Return to source-edit training</a>
+    </section>
+    <section id="scope-replay" class="scope-section" aria-labelledby="scope-replay-title" tabindex="-1" data-ui>
+      <span id="my-scope-replay"></span>
+      <header class="scope-heading">
+        <div><h2 id="scope-replay-title">Paired episode replay</h2>
+          <p id="scope-record-note">Follow the published investigator through the same failure in two systems. Step through both recordings together to see which sibling record changes the repair.</p></div>
+        <a class="scope-link" href="#investigation">Train an investigator</a>
+      </header>
+      <div id="scope-reader" class="scope-reader" hidden>
+        <div class="scope-reader-bar"><label for="scope-stage">Replay event</label><select id="scope-stage"></select><a class="scope-link" id="scope-alternate" href="#scope-replay" hidden>View published replay</a></div>
+        <fieldset class="scope-member-controls">
+          <legend class="sr-only">Compare systems at this event</legend>
+          <label><input type="radio" name="scope-member" value="a" checked> System A</label>
+          <label><input type="radio" name="scope-member" value="b"> System B</label>
+        </fieldset>
+        <div class="scope-cases" id="scope-cases" data-member="a"></div>
+        <div class="transport">
+          <button type="button" class="secondary" id="scope-prev">Previous</button>
+          <span id="scope-position"></span>
+          <button type="button" class="primary" id="scope-next">Next event</button>
+        </div>
+      </div>
+      <p class="notice scope-fallback">The paired replay needs JavaScript and the recorded episodes. <a href="https://github.com/Arhaan2/patchwork-lab#readme">Read the study and reproduction instructions</a>.</p>
+      <a class="scope-link scope-return" href="#episode">Return to the source-edit replay</a>
+    </section>
+    <section id="studies" class="study-only catalog" tabindex="-1" aria-labelledby="directory-title">
+      <h2 id="directory-title">Studies and replays</h2>
+      <search hidden>
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13" cy="13" r="10"/><path d="m20 20 10 10"/></svg>
+        <input id="query" type="search" aria-label="Search studies" placeholder="Search studies" aria-controls="directory" autocomplete="off" spellcheck="false">
+        <button type="button" hidden>Clear</button>
+        <span role="status" aria-atomic="true"></span>
+      </search>
+      <p id="empty" hidden>Try a shorter search or clear the field to see all studies.</p>
+      <div id="directory">
+        <section>
+          <h3>Partner access</h3>
+          <ul>
+            <li><a href="grant-scale.html">Find an export among 4,000 endpoints</a><a href="grant-scale.html#replay/frozen/unnamed/group-1" aria-label="Replay Find an export among 4,000 endpoints">Replay</a></li>
+            <li><a href="grant-choice.html">Choose which exports to check</a><a href="grant-choice.html#replay" aria-label="Replay Choose which exports to check">Replay</a></li>
+            <li><a href="unnamed-grant.html">Find the unnamed export among 1,000</a><a href="unnamed-grant.html#replay" aria-label="Replay Find the unnamed export among 1,000">Replay</a></li>
+            <li><a href="grant-source.html">Trace the fault to the loader or exporter</a><a href="grant-source.html#replay" aria-label="Replay Trace the fault to the loader or exporter">Replay</a></li>
+            <li><a href="filter-writing.html#study">Write the tenant filter</a><a href="filter-writing.html#replay/grants" aria-label="Replay Write the tenant filter">Replay</a></li>
+            <li><a href="tenant-isolation.html#study">Repair a tenant isolation failure</a><a href="tenant-isolation.html#replay" aria-label="Replay Repair a tenant isolation failure">Replay</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Telemetry</h3>
+          <ul>
+            <li><a href="source-patch.html#study">Write the converter patch</a><a href="source-patch.html#replay" aria-label="Replay Write the converter patch">Replay</a></li>
+            <li><a href="governing.html#scale-results">Governing contracts on 3,000 pairs</a><span>No replay</span></li>
+            <li><a href="governing.html#study">Identify the governing unit contract</a><a href="governing.html#replay/split" aria-label="Replay Identify the governing unit contract">Replay</a></li>
+            <li><a href="factor.html#study">Change the direction or the scale</a><a href="factor.html#replay/failure" aria-label="Replay Change the direction or the scale">Replay</a></li>
+            <li><a href="edit.html#study">Learn the conversion edit</a><a href="edit.html#replay/failure" aria-label="Replay Learn the conversion edit">Replay</a></li>
+            <li><a href="transfer.html#study">Transfer from retention to telemetry</a><a href="transfer.html#replay/failure" aria-label="Replay Transfer from retention to telemetry">Replay</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Export search</h3>
+          <ul>
+            <li><a href="two-clue.html#study">Test a second clue</a><a href="two-clue.html#replay/assignment" aria-label="Replay Test a second clue">Replay</a></li>
+            <li><a href="membership-scale.html#study">Compare three frozen locators on 3,000 layouts</a><a href="membership-scale.html#replay" aria-label="Replay Compare three frozen locators on 3,000 layouts">Replay</a></li>
+            <li><a href="membership.html#study">Compare three locators on 64 pairs</a><a href="membership.html#replay" aria-label="Replay Compare three locators on 64 pairs">Replay</a></li>
+            <li><a href="budget-scale.html#study">Fallback versus halving on 3,000 layouts</a><a href="budget-scale.html#replay" aria-label="Replay Fallback versus halving on 3,000 layouts">Replay</a></li>
+            <li><a href="budget.html#study">Keep both outcomes within budget</a><a href="budget.html#replay" aria-label="Replay Keep both outcomes within budget">Replay</a></li>
+            <li><a href="group-choice.html#study">Choose the next group from batch clues</a><a href="group-choice.html#replay" aria-label="Replay Choose the next group from batch clues">Replay</a></li>
+            <li><a href="localization.html#study">Find one failing export among 1,000</a><a href="localization.html#replay" aria-label="Replay Find one failing export among 1,000">Replay</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Retention</h3>
+          <ul>
+            <li><a href="scale.html#study">Eight-level repair across 3,000 layouts</a><a href="scale.html#replay" aria-label="Replay Eight-level repair across 3,000 layouts">Replay</a></li>
+            <li><a href="consumer.html?view=lab#training">Level eight · Check the consumer contract</a><a href="consumer.html?view=lab#divergence" aria-label="Replay Level eight · Check the consumer contract">Replay</a></li>
+            <li><a href="profile.html?view=lab#training">Level seven · Read the export profile</a><a href="profile.html?view=lab#divergence" aria-label="Replay Level seven · Read the export profile">Replay</a></li>
+            <li><a href="registry.html?view=lab#training">Level six · Resolve the handler</a><a href="registry.html?view=lab#divergence" aria-label="Replay Level six · Resolve the handler">Replay</a></li>
+            <li><a href="revision.html?view=lab#training">Level five · Follow the active revision</a><a href="revision.html?view=replay#divergence" aria-label="Replay Level five · Follow the active revision">Replay</a></li>
+            <li><a href="trace.html?view=lab#training">Compare four threshold and bound repairs</a><a href="trace.html?view=replay#replay" aria-label="Replay Compare four threshold and bound repairs">Replay</a></li>
+            <li><a href="#investigation">Choose a shared fix or a local override</a><a href="#scope-replay" aria-label="Replay Choose a shared fix or a local override">Replay</a></li>
+            <li><a href="#training">Train the source-edit policy</a><a href="#episode" aria-label="Replay Train the source-edit policy">Replay</a></li>
+          </ul>
+        </section>
+      </div>
+      <a class="scope-link" href="https://arhaan2.github.io/evalsim-site/patchwork-lab/#studies">Browse all replay variants on EvalSim <span aria-hidden="true">↗</span></a>
+    </section>
     <article class="study-notes study-only" id="method" aria-label="Study method and reproduction">
+      <section class="study-posters" aria-labelledby="posters-title">
+        <h2 id="posters-title">Recorded examples</h2>
+        <a class="scope-link" href="grant-scale.html">Explore the 4,000-endpoint study</a>
+        <details><summary>Preview the direction and scale replay</summary><a class="episode-preview" href="factor.html#replay/failure"><img src="factor-preview.webp" width="1508" height="568" loading="lazy" alt="Open the first failed scale repair and its unit contract."></a></details>
+        <details><summary>Preview the earlier direction-edit replay</summary><a class="episode-preview" href="edit.html#replay/failure"><img src="edit-preview.webp" width="1508" height="540" loading="lazy" alt="Open the matched telemetry direction repairs."></a></details>
+        <details><summary>Preview the frozen transfer replay</summary><a class="episode-preview" href="transfer.html#replay/failure"><img src="transfer-preview.webp" width="1508" height="550" loading="lazy" alt="Open the first failed telemetry episode before edit training."></a></details>
+        <details><summary>Preview the two-clue replay</summary><a class="episode-preview" href="two-clue.html#replay/assignment"><img src="two-clue-preview.webp" width="1526" height="490" loading="lazy" alt="Open the replay where the second clue moved the failing export from rank 4 to rank 29."></a></details>
+      </section>
       <section aria-labelledby="choice-study-title">
         <h2 id="choice-study-title">Choosing groups from batch clues</h2>
         <p>The original clue-guided locator used 72 fewer checks than halving across 64 pairs. Four misleading clues left it with the wrong export.</p>
@@ -311,8 +388,10 @@
         <p>The learned policy chooses among three local edits using the policy family and whether the current limit matches its contract. A fixed routine traces the affected component to its governing module. The experiment measures edit selection within that routine. The scripted reference reads the contract and completed all 3,000 episodes in 4–10 actions.</p>
         <p>The browser updates a fresh policy using the selected edit’s recorded simulator reward. Freezing stops updates. The published experiment uses the Python environment and the full split. Its 2,403 training, 309 validation, and 288 test seeds vary the hierarchy, governing module, and contract parameters. Each split covers retention caps, review age, evidence quorum, and label redaction.</p>
         <p class="study-links"><a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/reference-v1.json">Scripted benchmark</a><a href="https://github.com/Arhaan2/patchwork-lab/tree/main/corpus">Corpus and demonstrations</a></p>
+      </section>
+      <section aria-labelledby="source-score-title">
         <figure class="distribution scope-prior">
-          <figcaption><h3>Held-out source edits</h3><p id="published-note">Published full-corpus experiment</p></figcaption>
+          <figcaption><h2 id="source-score-title">Held-out source edits</h2><p id="published-note">Published full-corpus experiment</p></figcaption>
           <div id="published-scores" class="published-scores"><p>Of 288 held-out systems, the trained policy repaired 288, the untrained policy repaired 146, and the scripted reference repaired 288.</p></div>
           <a class="report-link" href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/learning-v1.json">View the source-edit experiment</a>
         </figure>
@@ -337,7 +416,7 @@ python3.12 -m patchwork_lab scope replay --seed 27 --checkpoint outputs/scope-po
         <pre><code>python3.12 -m patchwork_lab scope evaluate --checkpoint patchwork-scope-policy.json
 python3.12 -m patchwork_lab scope replay --seed 27 --checkpoint patchwork-scope-policy.json</code></pre>
         <p>For the source-edit study, run <code id="command">python3.12 -m patchwork_lab demo --seed 17</code> to reproduce its original episode. Score a downloaded source-edit policy with <code>python3.12 -m patchwork_lab evaluate --checkpoint patchwork-policy.json</code>.</p>
-        <p><a href="https://github.com/Arhaan2/patchwork-lab#readme">Read the agent interface and setup guide</a></p>
+        <p class="study-links"><a href="https://github.com/Arhaan2/patchwork-lab#readme">Read the agent interface and setup guide</a><a href="https://github.com/Arhaan2/patchwork-lab">GitHub</a><a href="#study-title">Back to top</a></p>
       </section>
     </article>
   </main>

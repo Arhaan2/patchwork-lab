@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="Compare two retention-repair investigators on the same held-out systems and replay their decisions from failure report to patch verdict.">
   <meta property="og:title" content="Retention repair at scale · EvalSim Patchwork Lab">
   <meta property="og:description" content="A paired study of how an eight-level investigator handles wider layouts. Inspect the recorded evidence and the patch each agent chose.">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="trace.css">
   <link rel="stylesheet" href="registry-map.css">
   <link rel="stylesheet" href="scale.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="scale-data.js" defer></script>
   <script src="profile-lookup.js" defer></script>
   <script src="consumer-contract.js" defer></script>
@@ -23,17 +24,28 @@
 </head>
 <body>
   <a class="skip" href="#study">Skip to study</a>
-  <header class="masthead">
+  <header class="lab-bar">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="./">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#replay">Replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#replay">Replay</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main class="trace-main">
     <header class="trace-intro" id="study" tabindex="-1">
       <h1>Retention repair at scale</h1>
-      <p>Two investigators trace the same failing export through eight levels. Can the original agent still choose a safe patch in a layout with a thousand consumer endpoints?</p>
+      <div class="study-overview">
+        <div class="study-question">
+          <p>Two investigators trace the same failing export through eight levels. Can the original agent still choose a safe patch in a layout with a thousand consumer endpoints?</p>
+        </div>
+        <figure class="study-comparison">
+          <figcaption>Held-out pairs repaired at 1,000 endpoints</figcaption>
+          <dl>
+              <div><dt>Frozen investigator</dt><dd>500<meter aria-hidden="true" value="500" max="500"></meter></dd></div>
+              <div><dt>Freshly trained investigator</dt><dd>500<meter aria-hidden="true" value="500" max="500"></meter></dd></div>
+          </dl>
+        </figure>
+      </div>
     </header>
     <p class="notice" id="scale-fallback">The recorded comparison and replay require JavaScript and the study data. <a href="https://github.com/Arhaan2/patchwork-lab">Read the experiment in the repository</a>.</p>
     <div id="scale-results" class="scale-grid" hidden>

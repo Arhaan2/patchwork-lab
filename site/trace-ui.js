@@ -53,6 +53,7 @@
   const compact = mode === "lab" || mode === "replay";
   if (compact) {
     document.documentElement.setAttribute("data-compact", "");
+    if (window !== window.top) document.documentElement.setAttribute("data-embedded", "");
     const back = "./?view=" + mode;
     id("home").href = back;
     id("legacy").href = back;

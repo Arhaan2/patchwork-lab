@@ -3,29 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="Two agents trace missing partner records across generated Python repositories with 1,000 endpoints. Compare their repairs with and without a file hint.">
   <title>Finding the missing partner records · EvalSim Patchwork Lab</title>
   <link rel="icon" href="evalsim-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="grant-source.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="grant-source-data.js" defer></script>
   <script src="grant-source.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#study">Skip to study</a>
-  <header class="masthead">
+  <header class="lab-bar">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="index.html">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Results</a><a href="#replay">Replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Results</a><a href="#replay">Replay</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main>
     <header class="grant-intro" id="study" tabindex="-1">
       <h1>Missing partner records</h1>
-      <p>Approved partner records have disappeared from an export. Two agents get the same bug report and a Python codebase with 1,000 endpoints. Can they find the faulty file and repair it?</p>
-      <a href="#replay" class="study-action">Open the episode replay</a>
+      <div class="study-overview">
+        <div class="study-question">
+          <p>Approved partner records have disappeared from an export. Two agents get the same bug report and a Python codebase with 1,000 endpoints. Can they find the faulty file and repair it?</p>
+          <a href="#replay" class="study-action">Open the episode replay</a>
+        </div>
+        <figure class="study-comparison">
+          <figcaption>Mean repair actions per episode for each agent</figcaption>
+          <dl>
+              <div><dt>Bug report alone</dt><dd>10.02<meter aria-hidden="true" value="10.02" max="12"></meter></dd></div>
+              <div><dt>With a file hint</dt><dd>5.02<meter aria-hidden="true" value="5.02" max="12"></meter></dd></div>
+          </dl>
+        </figure>
+      </div>
     </header>
 
     <p class="notice" id="fallback">The recorded results and episode replay require JavaScript. <a href="grant-source-data.js">Read the study data</a>.</p>

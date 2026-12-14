@@ -4,7 +4,7 @@
 .gc-links { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1rem; }
 #gc-scores tr > :first-child, #gc-repairs tr > :first-child { width:52%; }
 #gc-clues tr > :first-child { width:38%; }
-#gc-comparison { background: #f3f7f4; margin: clamp(.65rem, 2vw, 1.5rem); padding: clamp(.8rem, 2vw, 1.65rem); border-radius: .4rem; overflow-wrap: anywhere; }
+#gc-comparison { background: var(--paper); margin: clamp(.65rem, 2vw, 1.5rem); padding: clamp(.8rem, 2vw, 1.65rem); overflow-wrap: anywhere; }
 .gc-event-head h3 { font-size: clamp(1.35rem, 2.6vw, 2.1rem); font-weight: 600; line-height: 1.12; letter-spacing: -.045em; margin: 0; }
 .gc-event-head p { color: var(--secondary); margin: .35rem 0 1rem; max-width: 86ch; }
 #gc-lanes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.9rem, 2vw, 2.2rem); }
@@ -18,7 +18,7 @@
 .gc-lane dd { margin: 0; white-space: pre-line; }
 .gc-lane summary { margin: 0; }
 .gc-lane ul { margin: 0; padding-inline-start: 1.1rem; }
-.gc-lane pre, .gc-raw pre { max-height: 19rem; overflow: auto; background: white; padding: .65rem .8rem; font: .83rem/1.5 var(--code); border-radius: .3rem; }
+.gc-lane pre, .gc-raw pre { max-height: 19rem; overflow: auto; background: white; padding: .65rem .8rem; font: .83rem/1.5 var(--code); }
 .gc-legend { display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; margin: 1rem 0 0; font-size: .86rem; }
 .gc-legend span { display:inline-flex; align-items:center; gap:.3rem; margin-inline-start:.35rem; }
 .gc-legend i { width:.7rem; height:.7rem; display:inline-block; }

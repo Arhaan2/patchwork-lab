@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="Can two frozen retention-repair agents fix a telemetry unit conversion? Explore the held-out results and the first failed episode.">
   <title>From retention to telemetry · EvalSim Patchwork Lab</title>
   <link rel="icon" href="evalsim-mark.svg" type="image/svg+xml">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="budget-scale.css">
   <link rel="stylesheet" href="membership.css">
   <link rel="stylesheet" href="transfer.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="transfer-data.js" defer></script>
   <script src="locator-reader.js" defer></script>
   <script src="repair-records.js" defer></script>
@@ -21,18 +22,30 @@
 </head>
 <body class="membership transfer">
   <a class="skip" href="#study">Skip to study</a>
-  <header class="masthead">
+  <header class="lab-bar">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="./index.html">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Results</a><a href="#replay">Replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Results</a><a href="#replay">Replay</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main class="trace-main">
     <header class="trace-intro" id="study" tabindex="-1">
       <h1>From retention to telemetry</h1>
-      <p>Can agents trained to repair retention rules fix a unit conversion? A telemetry exporter applies its scale factor in the wrong direction. Both frozen agents investigate the same failure before any training on the new codebase.</p>
-      <a id="jump" class="study-action" href="#replay" hidden>Replay the first failure</a>
+      <div class="study-overview">
+        <div class="study-question">
+          <p>Can agents trained to repair retention rules fix a unit conversion? A telemetry exporter applies its scale factor in the wrong direction. Both frozen agents investigate the same failure before any training on the new codebase.</p>
+          <a id="jump" class="study-action" href="#replay" hidden>Replay the first failure</a>
+        </div>
+        <figure class="study-comparison">
+          <figcaption>Telemetry pairs repaired before edit training</figcaption>
+          <dl>
+              <div><dt>Level-eight agent</dt><dd>0<meter aria-hidden="true" value="0" max="64"></meter></dd></div>
+              <div><dt>Scale-trained agent</dt><dd>0<meter aria-hidden="true" value="0" max="64"></meter></dd></div>
+              <div><dt>Unit-aware reference</dt><dd>64<meter aria-hidden="true" value="64" max="64"></meter></dd></div>
+          </dl>
+        </figure>
+      </div>
     </header>
     <p id="fallback" class="notice">The scorecard and replay require JavaScript. <a href="transfer-data.js">Read the recorded study data</a>.</p>
     <section id="scores" class="scale-grid" aria-label="Held-out results" tabindex="-1" hidden>

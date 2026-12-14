@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="Compare three ways to locate a failing export. See how batch clues change the membership of each half and check the search bound for every export.">
   <title>Clue-guided halving · EvalSim Patchwork Lab</title>
   <link rel="icon" href="evalsim-mark.svg" type="image/svg+xml">
@@ -13,24 +13,37 @@
   <link rel="stylesheet" href="budget.css">
   <link rel="stylesheet" href="budget-scale.css">
   <link rel="stylesheet" href="membership.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="membership-data.js" defer></script>
   <script src="locator-reader.js" defer></script>
   <script src="membership.js" defer></script>
 </head>
 <body class="membership">
   <a class="skip" href="#study">Skip to study</a>
-  <header class="masthead">
+  <header class="lab-bar">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="./">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#bound">Check bound</a><a href="#replay">Replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#bound">Check bound</a><a href="#replay">Replay</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main class="trace-main">
     <header class="trace-intro" id="study" tabindex="-1">
       <h1>Clue-guided halving</h1>
-      <p>Halving 1,000 exports gives 24 of them a nine-check path. Can a batch clue put the failing export on one of those paths?</p>
-      <a id="jump" class="study-action" href="#replay" hidden>Replay the first win</a>
+      <div class="study-overview">
+        <div class="study-question">
+          <p>Halving 1,000 exports gives 24 of them a nine-check path. Can a batch clue put the failing export on one of those paths?</p>
+          <a id="jump" class="study-action" href="#replay" hidden>Replay the first win</a>
+        </div>
+        <figure class="study-comparison">
+          <figcaption>Group checks across 64 test layouts</figcaption>
+          <dl>
+              <div><dt>Ordinary halving</dt><dd>638<meter aria-hidden="true" value="638" max="640"></meter></dd></div>
+              <div><dt>Fallback</dt><dd>636<meter aria-hidden="true" value="636" max="640"></meter></dd></div>
+              <div><dt>Clue-guided halving</dt><dd>631<meter aria-hidden="true" value="631" max="640"></meter></dd></div>
+          </dl>
+        </figure>
+      </div>
     </header>
     <p id="fallback" class="notice">The interactive scorecard and replay require JavaScript. <a data-record href="../benchmarks/membership-v1.json">Read the experiment record</a>.</p>
     <div id="scores" hidden>

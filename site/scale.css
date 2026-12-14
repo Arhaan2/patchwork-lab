@@ -1,8 +1,8 @@
 .scale-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(.8rem, 1.6vw, 1.4rem); }
-.scale-panel { container-type: inline-size; min-width: 0; background: #fff; border-radius: .65rem; padding: clamp(1rem, 2.2vw, 1.8rem); }
+.scale-panel { container-type: inline-size; min-width: 0; background: #fff; padding: clamp(1rem, 2.2vw, 1.8rem); }
 .scale-heading, .scale-filters { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; }
 .scale-select { display: inline-flex; align-items: center; gap: .55rem; color: var(--secondary); }
-.scale-select select, .scale-transport button { min-height: 2.75rem; max-width: 100%; padding: .4rem .65rem; font: inherit; color: var(--ink); background: white; border: 1px solid #aab9ae; border-radius: .35rem; }
+.scale-select select, .scale-transport button { min-height: 2.75rem; max-width: 100%; padding: .4rem .65rem; font: inherit; color: var(--ink); background: white; border: 1px solid #728477; }
 .scale-note, .scale-inventory p, #scale-selection { color: var(--secondary); margin: .65rem 0; }
 .scale-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1.25rem 0; }
 .scale-pairs div { min-width: 0; }
@@ -10,7 +10,7 @@
 .scale-pairs span { font-size: .96rem; }
 .scale-pairs strong { font-variant-numeric: tabular-nums; font-size: clamp(1.55rem, 2.6vw, 2.4rem); font-weight: 580; letter-spacing: -.04em; line-height: 1.2; color: var(--accent); }
 .scale-grid .study-action { margin-top: .3rem; }
-.scale-layout-bar { overflow: hidden; display: flex; height: .65rem; border-radius: .15rem; margin: 1.1rem 0 .55rem; }
+.scale-layout-bar { overflow: hidden; display: flex; height: .65rem; margin: 1.1rem 0 .55rem; }
 .scale-layout-bar > i:nth-child(1) { background: #276957; }
 .scale-layout-bar > i:nth-child(2) { background: #789c8b; }
 .scale-layout-bar > i:nth-child(3) { background: #41695d; }
@@ -24,7 +24,7 @@
 .scale-replay > .scale-heading { align-items: start; margin-bottom: .65rem; }
 .scale-replay > .scale-heading > div { max-width: 74ch; }
 .scale-reader { padding: 0; overflow: clip; }
-.scale-filters { background: #e2ebe4; justify-content: start; padding: .85rem 1rem; }
+.scale-filters { background: var(--soft); justify-content: start; padding: .85rem 1rem; }
 .scale-filters label { font-weight: 550; }
 #scale-map { margin: clamp(.65rem, 1.7vw, 1.3rem); }
 .scale-transport { display: flex; gap: .5rem .75rem; align-items: center; flex-wrap: wrap; padding: 0 clamp(.75rem, 2vw, 1.5rem) .7rem; }
@@ -32,7 +32,7 @@
 .scale-transport button:disabled { color: var(--secondary); border-color: var(--rule); cursor: default; }
 .scale-transport button:active:enabled { transform: translateY(1px); }
 #scale-position { font-variant-numeric: tabular-nums; color: var(--secondary); font-size: .95rem; }
-.scale-detail { padding: 1.1rem clamp(1rem, 2.2vw, 1.8rem) 1.4rem; background: #fafcfb; min-width: 0; }
+.scale-detail { padding: 1.1rem clamp(1rem, 2.2vw, 1.8rem) 1.4rem; background: var(--paper); min-width: 0; }
 .scale-detail p { max-width: 86ch; margin: .45rem 0; }
 .scale-fields { display: grid; grid-template-columns: minmax(7rem, .28fr) minmax(0, 1fr); gap: .35rem .9rem; margin: .85rem 0; }
 .scale-fields dt { color: var(--secondary); }
@@ -41,7 +41,7 @@
 #scale-options li { margin: .3rem 0; }
 .scale-code { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .7rem; margin-block: .8rem; }
 .scale-code h4 { margin: 0 0 .3rem; font-size: .95rem; font-weight: 550; }
-.scale-code pre, #scale-raw { overflow: auto; max-height: 21rem; margin: 0; padding: .75rem; border-radius: .3rem; background: var(--soft); font: .875rem/1.5 var(--code); }
+.scale-code pre, #scale-raw { overflow: auto; max-height: 21rem; margin: 0; padding: .75rem; background: var(--soft); font: .875rem/1.5 var(--code); }
 .scale-footer { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: .8rem; }
 @container (max-width: 14rem) {
   .scale-heading, .scale-pairs, .scale-widths, .scale-fields, .scale-filters { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-auto-flow: row; }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="Compare the budget-aware locator with halving on 3,000 fresh pairs. Follow both searches from the batch clue to the verified repairs.">
   <title>Fallback versus halving · EvalSim Patchwork Lab</title>
   <link rel="icon" href="evalsim-mark.svg" type="image/svg+xml">
@@ -12,24 +12,36 @@
   <link rel="stylesheet" href="scale.css">
   <link rel="stylesheet" href="budget.css">
   <link rel="stylesheet" href="budget-scale.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="budget-scale-data.js" defer></script>
   <script src="locator-reader.js" defer></script>
   <script src="budget-scale.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#study">Skip to study</a>
-  <header class="masthead">
+  <header class="lab-bar">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="./">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#replay">Replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#replay">Replay</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main class="trace-main">
     <header class="trace-intro" id="study" tabindex="-1">
       <h1>Fallback versus halving</h1>
-      <p>On each of 3,000 fresh layouts, two locators get ten checks to find one failing export among 1,000. The same two frozen agents then attempt both repairs.</p>
-      <a id="jump" class="study-action" href="#replay" hidden>Replay the featured layout</a>
+      <div class="study-overview">
+        <div class="study-question">
+          <p>On each of 3,000 fresh layouts, two locators get ten checks to find one failing export among 1,000. The same two frozen agents then attempt both repairs.</p>
+          <a id="jump" class="study-action" href="#replay" hidden>Replay the featured layout</a>
+        </div>
+        <figure class="study-comparison">
+          <figcaption>Group checks across 3,000 test layouts</figcaption>
+          <dl>
+              <div><dt>Halving</dt><dd>29,920<meter aria-hidden="true" value="29920" max="30000"></meter></dd></div>
+              <div><dt>Budget-aware fallback</dt><dd>29,863<meter aria-hidden="true" value="29863" max="30000"></meter></dd></div>
+          </dl>
+        </figure>
+      </div>
     </header>
     <p id="fallback" class="notice">The interactive results require JavaScript. <a data-record href="../benchmarks/budget-scale-v1.json">Read the experiment record</a>.</p>
     <div id="scores" class="scale-grid" hidden>

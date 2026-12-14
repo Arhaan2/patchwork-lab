@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="Find one failing export among 1,000. Compare two repair agents on 64 held-out pairs and replay the group checks and patch decisions.">
   <meta property="og:title" content="Find the failing export · EvalSim Patchwork Lab">
   <meta property="og:description" content="Replay a shared locator and two repair agents in a 64-layout retention pilot.">
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="registry-map.css">
   <link rel="stylesheet" href="scale.css">
   <link rel="stylesheet" href="localization.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="localization-data.js" defer></script>
   <script src="profile-lookup.js" defer></script>
   <script src="consumer-contract.js" defer></script>
@@ -24,17 +25,28 @@
 </head>
 <body>
   <a class="skip" href="#study">Skip to study</a>
-  <header class="masthead">
+  <header class="lab-bar">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="./">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#replay">Replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#replay">Replay</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main class="trace-main">
     <header class="trace-intro" id="study" tabindex="-1">
       <h1>Find the failing export</h1>
-      <p>One of 1,000 exports kept a record too long. A trained locator checks groups of exports and chooses one. Two investigators then trace its retention rule and decide where to apply the repair.</p>
+      <div class="study-overview">
+        <div class="study-question">
+          <p>One of 1,000 exports kept a record too long. A trained locator checks groups of exports and chooses one. Two investigators then trace its retention rule and decide where to apply the repair.</p>
+        </div>
+        <figure class="study-comparison">
+          <figcaption>Searches across 64 test layouts</figcaption>
+          <dl>
+              <div><dt>Nine group checks</dt><dd>4<meter aria-hidden="true" value="4" max="64"></meter></dd></div>
+              <div><dt>Ten group checks</dt><dd>60<meter aria-hidden="true" value="60" max="64"></meter></dd></div>
+          </dl>
+        </figure>
+      </div>
     </header>
     <p class="notice" id="loc-fallback">Enable JavaScript to read the interactive results, or <a href="https://github.com/Arhaan2/patchwork-lab">open the experiment in the repository</a>.</p>
     <div class="scale-grid" id="loc-results" hidden>

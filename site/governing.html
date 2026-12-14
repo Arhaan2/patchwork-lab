@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="Can a telemetry repair agent identify which unit contract applies when two different divisors explain the same reading? Explore a matched pair and replay the repairs.">
   <title>Which contract applies? · EvalSim Patchwork Lab</title>
   <link rel="icon" href="evalsim-mark.svg" type="image/svg+xml">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="membership.css">
   <link rel="stylesheet" href="transfer.css">
   <link rel="stylesheet" href="governing.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="governing-data.js" defer></script>
   <script src="locator-reader.js" defer></script>
   <script src="repair-records.js" defer></script>
@@ -21,18 +22,29 @@
 </head>
 <body class="membership transfer governing">
   <a class="skip" href="#study">Skip to study</a>
-  <header class="masthead">
+  <header class="lab-bar">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="./index.html">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Pilot results</a><a href="#scale-results">3,000-pair results</a><a href="#replay">Pilot replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Pilot results</a><a href="#scale-results">3,000-pair results</a><a href="#replay">Pilot replay</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main class="trace-main">
     <header class="trace-intro" id="study" tabindex="-1">
       <h1>Which contract applies?</h1>
-      <p>Dividing 2,234 bytes by either 1,000 or 1,024 gives 2 whole units. To fix the converter, the agent has to trace the active consumer’s schema to the contract that defines its unit.</p>
-      <a id="jump" class="study-action" href="#replay" hidden>Open the episode replay</a>
+      <div class="study-overview">
+        <div class="study-question">
+          <p>Dividing 2,234 bytes by either 1,000 or 1,024 gives 2 whole units. To fix the converter, the agent has to trace the active consumer’s schema to the contract that defines its unit.</p>
+          <a id="jump" class="study-action" href="#replay" hidden>Open the episode replay</a>
+        </div>
+        <figure class="study-comparison">
+          <figcaption>Correct contract citations per agent in the pilot</figcaption>
+          <dl>
+              <div><dt>Before training</dt><dd>0<meter aria-hidden="true" value="0" max="128"></meter></dd></div>
+              <div><dt>After training</dt><dd>128<meter aria-hidden="true" value="128" max="128"></meter></dd></div>
+          </dl>
+        </figure>
+      </div>
     </header>
     <p id="fallback" class="notice">The interactive scorecard and replay use JavaScript. <a href="governing-data.js">Read the study data</a>.</p>
     <section id="scores" class="scale-panel" tabindex="-1" aria-labelledby="results-title" hidden>

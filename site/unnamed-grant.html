@@ -3,30 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="Can a repair agent find an unnamed export among 1,000 endpoints and restore approved partner records? Compare the group checks and source repairs.">
   <title>Find the missing export · EvalSim Patchwork Lab</title>
   <link rel="icon" href="evalsim-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="grant-source.css">
   <link rel="stylesheet" href="unnamed-grant.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="unnamed-grant-data.js" defer></script>
   <script src="unnamed-grant.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#replay">Skip to episode replay</a>
-  <header class="masthead">
+  <header class="lab-bar">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="index.html">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#scores">Results</a><a href="#replay">Replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#scores">Results</a><a href="#replay">Replay</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main>
     <header class="grant-intro" id="study" tabindex="-1">
       <h1>Find the missing export</h1>
-      <p>A nightly audit reports missing partner records. Can an agent find the failing export among 1,000 endpoints, trace the missing records to the loader or exporter, and patch the code?</p>
-      <a class="study-action" href="#replay">Replay the investigation</a>
+      <div class="study-overview">
+        <div class="study-question">
+          <p>A nightly audit reports missing partner records. Can an agent find the failing export among 1,000 endpoints, trace the missing records to the loader or exporter, and patch the code?</p>
+          <a class="study-action" href="#replay">Replay the investigation</a>
+        </div>
+        <figure class="study-comparison">
+          <figcaption>Searches per agent across 128 unnamed cases</figcaption>
+          <dl>
+              <div><dt>Nine group checks</dt><dd>4<meter aria-hidden="true" value="4" max="128"></meter></dd></div>
+              <div><dt>Ten group checks</dt><dd>124<meter aria-hidden="true" value="124" max="128"></meter></dd></div>
+          </dl>
+        </figure>
+      </div>
     </header>
     <p class="notice" id="fallback">The episode reader requires JavaScript. <a href="unnamed-grant-data.js">Read the recorded data</a>.</p>
     <section id="scores" tabindex="-1" aria-labelledby="score-heading">
