@@ -8,11 +8,15 @@ const site = path.join(__dirname, '..', 'site');
 const read = name => readFileSync(path.join(site, name), 'utf8');
 
 test('standalone studies identify EvalSim and retain their local lab navigation', () => {
-  const studies = readdirSync(site).filter(name => name.endsWith('.html') && name !== 'repair-preview.html');
+  const studies = readdirSync(site).filter(name => name.endsWith('.html'));
   for (const name of studies) {
     const html = read(name);
     assert.match(html, /<title>[^<]*EvalSim Patchwork Lab[^<]*<\/title>/, name);
     assert.match(html, /href="evalsim-mark.svg"/, name);
+    if (name === 'repair-preview.html') {
+      assert.doesNotMatch(html, /class="lab-bar/);
+      continue;
+    }
     assert.match(html, /<a class="brand" href="https:\/\/arhaan2.github.io\/evalsim-site\/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i><\/i><i><\/i><i><\/i><\/span>/, name);
     if (name !== 'index.html') {
       assert.match(html, /<a class="brand-lab"[^>]*href="(?:\.\/|(?:\.\/)?index\.html)">Patchwork Lab<\/a>/, name);
