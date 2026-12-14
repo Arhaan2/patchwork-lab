@@ -32,6 +32,8 @@ h1 { font-weight: 550; font-size: clamp(1.15rem, 3.5vw, 1.5rem); line-height: 1.
 #description { margin-top: .35rem; font-size: .9375rem; line-height: 1.45; color: #415545; }
 #controls { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; padding: .65rem clamp(.55rem, 2.5vw, 1.35rem) .6rem; }
 #controls button { display: inline-flex; align-items: center; justify-content: center; background: transparent; font-size: 1rem; }
+#controls :is(#next, #previous) { background: #e5eade; font-size: 1.25rem; }
+#controls :is(#next, #previous):disabled { background: transparent; }
 #controls button:hover:enabled { background: #e0e6d7; }
 #controls button:disabled { color: #728074; }
 #controls #play { background: #142b23; color: #f8f8f1; gap: .5rem; padding: .5rem .85rem; font-size: .875rem; font-weight: 600; }
@@ -43,6 +45,7 @@ h1 { font-weight: 550; font-size: clamp(1.15rem, 3.5vw, 1.5rem); line-height: 1.
 .standalone-link { display: inline-block; padding: .8rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 20rem) {
+  #controls #play { padding-inline: .6rem; }
   .readings { gap: .6rem; padding-inline: .5rem; }
   .readings strong { font-size: 1.45rem; }
 }
