@@ -192,6 +192,7 @@
   const mode = new URLSearchParams(location.search).get("view");
   if (mode === "lab" || mode === "replay") {
     document.documentElement.setAttribute("data-compact", "");
+    if (window !== window.top) document.documentElement.setAttribute("data-embedded", "");
     id("home").href = id("legacy").href = "./?view=" + mode;
     id("legacy").textContent = mode === "lab" ? "Return to the training lab" : "Return to the episode replay";
   }

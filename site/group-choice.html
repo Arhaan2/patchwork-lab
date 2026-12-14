@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="Two locators receive the same batch clue and ten checks to find one failing export. Compare their decisions on 64 held-out layouts.">
   <meta property="og:title" content="Choosing the next group · EvalSim Patchwork Lab">
   <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/group-choice.html">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="trace.css">
   <link rel="stylesheet" href="scale.css">
   <link rel="stylesheet" href="group-choice.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="group-choice-data.js" defer></script>
   <script src="profile-lookup.js" defer></script>
   <script src="consumer-contract.js" defer></script>
@@ -22,17 +23,28 @@
 </head>
 <body>
   <a class="skip" href="#study">Skip to study</a>
-  <header class="masthead">
+  <header class="lab-bar">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="./">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#replay">Replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#replay">Replay</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main class="trace-main">
     <header class="trace-intro" id="study" tabindex="-1">
       <h1>Choosing the next group</h1>
-      <p>One export in a batch of 1,000 failed its retention check. A trained locator can follow a batch clue. A second locator halves the remaining candidates. Each gets ten checks to choose an export for repair.</p>
+      <div class="study-overview">
+        <div class="study-question">
+          <p>One export in a batch of 1,000 failed its retention check. A trained locator can follow a batch clue. A second locator halves the remaining candidates. Each gets ten checks to choose an export for repair.</p>
+        </div>
+        <figure class="study-comparison">
+          <figcaption>Failing exports identified in 64 test layouts</figcaption>
+          <dl>
+              <div><dt>Clue-guided search</dt><dd>60<meter aria-hidden="true" value="60" max="64"></meter></dd></div>
+              <div><dt>Halving</dt><dd>64<meter aria-hidden="true" value="64" max="64"></meter></dd></div>
+          </dl>
+        </figure>
+      </div>
     </header>
     <p class="notice" id="gc-fallback">Enable JavaScript to explore the comparison and replay. <a href="https://github.com/Arhaan2/patchwork-lab/blob/main/benchmarks/group-choice-v1.json">Read the experiment record</a>.</p>
     <div class="scale-grid" id="gc-results" hidden>

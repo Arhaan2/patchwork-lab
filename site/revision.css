@@ -21,7 +21,7 @@
 .pair-member li small { display: block; color: var(--accent); font-weight: 600; }
 .pair-member code { font-family: var(--code); font-size: .86em; overflow-wrap: anywhere; }
 .pair-member pre, #raw pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
-.pair-member pre { padding: .6rem .75rem; border-radius: .3rem; background: var(--soft); font-size: .86rem; }
+.pair-member pre { padding: .6rem .75rem; background: var(--soft); font-size: .86rem; }
 #raw { margin-top: .45rem; }
 #raw summary, footer summary { min-height: 2.75rem; align-content: center; }
 #raw pre { max-height: 24rem; overflow: auto; background: var(--soft); padding: .7rem; font-size: .82rem; }
@@ -31,16 +31,15 @@
   min-width: 0;
   padding: clamp(1rem, 2.6vw, 2rem);
   background: white;
-  border-radius: .65rem;
 }
-:is([data-study="registry"], [data-study="profile"], [data-study="consumer"]) .study-grid { align-items: start; }
+:is([data-study="registry"], [data-study="profile"], [data-study="consumer"]) .study-grid { align-items: stretch; }
 .registry-preview-panel #published-metric { margin: .3rem 0 .9rem; color: var(--secondary); }
 #visual-replay { padding: clamp(.85rem, 2vw, 1.5rem); }
 #map-heading { margin: 0 0 .8rem; }
 .registry-transport { justify-content: flex-start; flex-wrap: wrap; gap: .5rem; }
 .registry-transport #map-play { min-width: 5rem; }
 .registry-transport #speed-control { display: inline-flex; align-items: center; gap: .36rem; font-size: .92rem; }
-.registry-transport select { font: inherit; min-height: 2.75rem; padding: .35rem; color: var(--ink); background: white; border: 1px solid var(--rule); border-radius: .35rem; }
+.registry-transport select { font: inherit; min-height: 2.75rem; padding: .35rem; color: var(--ink); background: white; border: 1px solid var(--rule); }
 .registry-transport #previous { margin-inline-start: auto; }
 .registry-transport #position { min-width: 4em; font-variant-numeric: tabular-nums; }
 .registry-transport [hidden] { display: none !important; }

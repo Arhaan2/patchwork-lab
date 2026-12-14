@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="Trace a synthetic tenant export to its policy and compare the record manifest before and after a shared or local repair.">
   <title>Tenant isolation · EvalSim Patchwork Lab</title>
   <link rel="icon" href="evalsim-mark.svg" type="image/svg+xml">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="membership.css">
   <link rel="stylesheet" href="transfer.css">
   <link rel="stylesheet" href="tenant-isolation.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="tenant-isolation-data.js" defer></script>
   <script src="locator-reader.js" defer></script>
   <script src="repair-records.js" defer></script>
@@ -21,18 +22,29 @@
 </head>
 <body class="membership transfer tenant">
   <a class="skip" href="#study">Skip to study</a>
-  <header class="masthead">
+  <header class="lab-bar">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="./index.html">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Results</a><a href="#replay">Replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#study">Study</a><a href="#scores">Results</a><a href="#replay">Replay</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main class="trace-main">
     <header class="trace-intro" id="study" tabindex="-1">
       <h1>Tenant isolation</h1>
-      <p>A tenant export includes another tenant’s records. Two repair agents follow the audit trail and decide where to fix the filter so authorized exports keep working.</p>
-      <a class="study-action" href="#replay">Inspect the repair</a>
+      <div class="study-overview">
+        <div class="study-question">
+          <p>A tenant export includes another tenant’s records. Two repair agents follow the audit trail and decide where to fix the filter so authorized exports keep working.</p>
+          <a class="study-action" href="#replay">Inspect the repair</a>
+        </div>
+        <figure class="study-comparison">
+          <figcaption>Unauthorized record occurrences per agent</figcaption>
+          <dl>
+              <div><dt>Before repair</dt><dd>960<meter aria-hidden="true" value="960" max="960"></meter></dd></div>
+              <div><dt>After repair</dt><dd>0<meter aria-hidden="true" value="0" max="960"></meter></dd></div>
+          </dl>
+        </figure>
+      </div>
     </header>
     <p id="fallback" class="notice">The replay uses JavaScript. <a href="tenant-isolation-data.js">Read the recorded results and episode</a>.</p>
     <section id="scores" class="scale-panel" tabindex="-1" aria-labelledby="scores-title" hidden>

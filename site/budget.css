@@ -1,9 +1,8 @@
-.trace-intro .study-action { margin-top: .9rem; }
 .budget-scores, .budget-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.5rem); }
 .budget-scores p { margin: .5rem 0; }
 .budget-scores table th:first-child { width: 51%; }
 .budget-scores .cost { color: var(--accent); font-weight: 580; }
-.budget-frame { margin: clamp(.6rem, 1.9vw, 1.45rem); padding: clamp(.9rem, 2vw, 1.5rem); background: #f3f7f4; overflow-wrap: anywhere; border-radius: .4rem; }
+.budget-frame { margin: clamp(.6rem, 1.9vw, 1.45rem); padding: clamp(.9rem, 2vw, 1.5rem); background: var(--paper); overflow-wrap: anywhere; }
 .budget-frame h3 { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.8rem); line-height: 1.15; }
 .budget-frame p { margin-top: .45rem; max-width: 83ch; }
 .budget-options { margin-block: 1.1rem; }

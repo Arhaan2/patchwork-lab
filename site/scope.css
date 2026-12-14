@@ -1,5 +1,5 @@
 .scope-section {
-  width: min(80rem, calc(100% - 2 * var(--pad)));
+  width: var(--width);
   margin-inline: auto;
   padding-block: clamp(1.15rem, 3vw, 2.85rem);
   scroll-margin-block-start: .65rem;
@@ -46,14 +46,14 @@
 .scope-table tbody tr:first-child { background: #edf4ee; }
 .scope-table tbody tr:first-child th, .scope-table tbody tr:first-child td { font-weight: 650; }
 .scope-results .export-actions { margin-top: .4rem; }
-.scope-reader { overflow: clip; border-radius: .7rem; background: #fff; border: 1px solid var(--rule); }
+.scope-reader { overflow: clip; background: #fff; border: 1px solid var(--rule); }
 .scope-reader-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .35rem .85rem;
-  background: #e4ece6;
+  background: var(--soft);
   padding: .55rem clamp(.8rem, 2.2vw, 1.55rem);
 }
 .scope-reader-bar label { font-weight: 600; }
@@ -62,10 +62,10 @@
   max-width: 100%;
   min-height: 2.75rem;
   padding: .35rem .55rem;
-  border-radius: .4rem;
+
   background: #fff;
   color: var(--ink);
-  border: 1px solid #aab9ae;
+  border: 1px solid #728477;
 }
 .scope-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .scope-member-controls { display: none; margin: 0; border: 0; padding: 0 1rem; }
@@ -84,7 +84,7 @@
 .scope-case dl { display: grid; grid-template-columns: minmax(0, auto) 1fr; gap: .25rem .85rem; font-variant-numeric: tabular-nums; }
 .scope-case dt { color: var(--secondary); }
 .scope-case dd { font-weight: 550; }
-.scope-case .scope-source { margin-top: .55rem; padding: .65rem .8rem; background: var(--soft); border-radius: .35rem; }
+.scope-case .scope-source { margin-top: .55rem; padding: .65rem .8rem; background: var(--soft); }
 .scope-case details, .scope-case summary { margin: 0; }
 .scope-case details pre { max-height: 13rem; }
 #scope-position { font-size: .93rem; color: var(--secondary); font-variant-numeric: tabular-nums; }
@@ -110,7 +110,6 @@
 [data-view] .scope-work[data-frozen] .scope-results { grid-column: 1 / -1; margin-top: .45rem; }
 [data-view="replay"] .session-header .scope-switch { display: none; }
 @media (max-width: 43rem) {
-  .scope-section { width: calc(100% - 1.5rem); }
   .scope-heading { display: block; }
   .scope-cases { grid-template-columns: minmax(0, 1fr); }
   [data-view][data-scope="scope-replay"] .scope-member-controls { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
@@ -135,5 +134,6 @@
 .case-map th { font-weight: 550; }
 .case-map thead th { color: #dbe7df; font-size: .9rem; }
 .case-map a { display: inline-flex; align-items: center; min-height: 2.75rem; text-underline-offset: .2em; }
-.trace-entry { display: none; }
-[data-view] .trace-entry { display: inline-flex; }
+.compact-studies { display: none; }
+[data-view="lab"] .compact-studies { display: block; }
+.compact-studies .trace-entry { display: flex; }

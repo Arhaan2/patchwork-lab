@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#edf2ef">
+  <meta name="theme-color" content="#f8f8f1">
   <meta name="description" content="At 4,000 endpoints, both agents repaired all 64 pairs. A search policy transferred from smaller repositories used 20% fewer endpoint calls than halving the eligible exports.">
   <link rel="canonical" href="https://arhaan2.github.io/patchwork-lab/grant-scale.html">
   <meta property="og:type" content="article">
@@ -19,24 +19,37 @@
   <link rel="stylesheet" href="grant-source.css">
   <link rel="stylesheet" href="unnamed-grant.css">
   <link rel="stylesheet" href="grant-search.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="grant-scale-data.js" defer></script>
   <script src="grant-search.js" defer></script>
   <script src="unnamed-grant.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#replay">Skip to episode replay</a>
-  <header class="masthead">
+  <header class="lab-bar">
     <div class="lab-identity">
       <a class="brand" href="https://arhaan2.github.io/evalsim-site/" aria-label="EvalSim home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>EvalSim<span class="brand-period" aria-hidden="true">.</span></span></a>
       <a class="brand-lab" href="index.html">Patchwork Lab</a>
     </div>
-    <nav class="study-nav" aria-label="Study navigation"><a href="#scores">Results</a><a href="#replay">Replay</a></nav>
+    <nav class="study-nav" aria-label="Study navigation"><a href="#scores">Results</a><a href="#replay">Replay</a><a class="all-labs" href="https://arhaan2.github.io/evalsim-site/#rl-environments">All labs <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main>
     <header class="grant-intro" id="study" tabindex="-1">
       <h1>Find an export among 4,000</h1>
-      <p>At 4,000 endpoints, both agents repaired all 64 pairs of generated Python repositories. Search learned at 1,000 endpoints used 20% fewer endpoint calls than halving the eligible exports.</p>
-      <a class="study-action" href="#replay">Replay the investigation</a>
+      <div class="study-overview">
+        <div class="study-question">
+          <p>At 4,000 endpoints, both agents repaired all 64 pairs of generated Python repositories. Search learned at 1,000 endpoints used 20% fewer endpoint calls than halving the eligible exports.</p>
+          <a class="study-action" href="#replay">Replay the investigation</a>
+        </div>
+        <figure class="study-comparison">
+          <figcaption>Endpoint calls per episode at 4,000 endpoints</figcaption>
+          <dl>
+              <div><dt>Full halving</dt><dd>3,997.70<meter aria-hidden="true" value="3997.7" max="4000"></meter></dd></div>
+              <div><dt>Manifest rule</dt><dd>2,081.41<meter aria-hidden="true" value="2081.41" max="4000"></meter></dd></div>
+              <div><dt>Learned search</dt><dd>1,655.39<meter aria-hidden="true" value="1655.39" max="4000"></meter></dd></div>
+          </dl>
+        </figure>
+      </div>
     </header>
     <p class="notice" id="fallback">The episode reader requires JavaScript. <a href="grant-scale-data.js">Read the recorded data</a>.</p>
     <section id="scores" tabindex="-1" aria-labelledby="score-heading">
